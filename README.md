@@ -16,14 +16,14 @@ captured in QEMU (KVM) from the released artifacts.
 
 ## Logs
 
-- [`smoke-i386-kvm.log`](smoke-i386-kvm.log) — i386 live ISO
-- [`smoke-amd64.log`](smoke-amd64.log) — amd64 live ISO
-- [`disk-i386.log`](disk-i386.log) — i386 raw image
-- [`disk-amd64.log`](disk-amd64.log) — amd64 raw image
-- [`persist-i386.log`](persist-i386.log) — persistence, partitioned disk
-- [`persist-flat-i386.log`](persist-flat-i386.log) — persistence, whole disk
-- [`ventoy-bios-i386.log`](ventoy-bios-i386.log) — Ventoy BIOS boot
-- [`ventoy-menu-i386.png`](ventoy-menu-i386.png) — Ventoy menu screenshot
+- [`smoke-i386-kvm.log`](verification/smoke-i386-kvm.log) — i386 live ISO
+- [`smoke-amd64.log`](verification/smoke-amd64.log) — amd64 live ISO
+- [`disk-i386.log`](verification/disk-i386.log) — i386 raw image
+- [`disk-amd64.log`](verification/disk-amd64.log) — amd64 raw image
+- [`persist-i386.log`](verification/persist-i386.log) — persistence, partitioned disk
+- [`persist-flat-i386.log`](verification/persist-flat-i386.log) — persistence, whole disk
+- [`ventoy-bios-i386.log`](verification/ventoy-bios-i386.log) — Ventoy BIOS boot
+- [`ventoy-menu-i386.png`](verification/ventoy-menu-i386.png) — Ventoy menu screenshot
 
 The logs are serial-console transcripts; they include the login, `/proc/cmdline`,
 `lsblk`, network state and service status.
