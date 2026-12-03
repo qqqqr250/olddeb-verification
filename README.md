@@ -1,8 +1,9 @@
 # OldDeb verification
 
 Boot, desktop and persistence evidence for the
-[OldDeb 12.1 release](https://github.com/qqqqr250/olddeb/releases/tag/v12.1),
-captured in QEMU (KVM) from the released artifacts.
+[OldDeb 12.2 release](https://github.com/qqqqr250/olddeb/releases/tag/v12.2)
+and the earlier 12.x media, captured in QEMU (KVM) from the released
+artifacts.
 
 | Test | Setup | Result |
 |---|---|---|
@@ -15,6 +16,9 @@ captured in QEMU (KVM) from the released artifacts.
 | i386 ISO through Ventoy 1.1.18 | Ventoy on a 6 GB loop disk, BIOS, "Boot in normal mode" | ISO detected, ISOLINUX chainloaded, live system up, clean poweroff |
 | i386 desktop (v12.1) | 512 MB RAM, `qemu32`, `startx` on tty1 | console first (no X before `startx`), then Xorg + Openbox + deshell panel, launcher and an xterm |
 | amd64 desktop (v12.1) | 512 MB RAM, `-cpu host`, `startx` on tty1 | same, 64-bit |
+| i386 raw image (v12.2) | 512 MB RAM, `qemu32`, 2.6 GB MBR/ext4 image as IDE disk | installed-system MOTD, no X before `startx`, `sudo` asks for the password; `startx` gives Xorg + Openbox + deshell, panel, launcher and an xterm |
+| amd64 raw image (v12.2) | 512 MB RAM, `-cpu host`, 2.8 GB image as IDE disk | same, 64-bit |
+| rootfs tarballs (v12.2) | content and package audit | deshell, xinitrc, launcher entries, Xorg and Openbox present; no SSH host keys or `/proc`, `/sys`, `/dev` contents |
 
 ## Logs
 
@@ -31,6 +35,16 @@ captured in QEMU (KVM) from the released artifacts.
 - [`desktop-i386.png`](verification/desktop-i386.png) — the desktop (panel, wallpaper, Openbox title bar)
 - [`launcher-i386.png`](verification/launcher-i386.png) — `Super+Space` launcher with Terminal and *Install OldDeb to disk*
 - [`desktop-amd64.png`](verification/desktop-amd64.png) — amd64 desktop
+- [`image-desktop-i386.log`](verification/image-desktop-i386.log) — v12.2 i386 raw image: console, login, `startx`, process and window checks
+- [`image-desktop-amd64.log`](verification/image-desktop-amd64.log) — the same on the v12.2 amd64 image
+- [`image-console-i386.png`](verification/image-console-i386.png) — i386 image at the tty1 login prompt, before `startx`
+- [`image-console-amd64.png`](verification/image-console-amd64.png) — the same on amd64
+- [`image-desktop-i386.png`](verification/image-desktop-i386.png) — i386 image desktop with an xterm
+- [`image-launcher-i386.png`](verification/image-launcher-i386.png) — i386 image launcher
+- [`image-desktop-amd64.png`](verification/image-desktop-amd64.png) — amd64 image desktop
+- [`image-launcher-amd64.png`](verification/image-launcher-amd64.png) — amd64 image launcher
+- [`rootfs-i386.log`](verification/rootfs-i386.log) — i386 tarball audit
+- [`rootfs-amd64.log`](verification/rootfs-amd64.log) — amd64 tarball audit
 
 The logs are serial-console transcripts; they include the login, `/proc/cmdline`,
 `lsblk`, network state and service status.
