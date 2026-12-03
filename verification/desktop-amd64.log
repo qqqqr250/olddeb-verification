@@ -1,0 +1,114 @@
+OldDeb 12 (bookworm)  olddeb  ttyS0
+
+olddeb login: user
+user
+
+
+Password: live
+
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+
+
+  OldDeb 12 (bookworm) -- live system
+
+  ------------------------------------
+
+
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+
+  Install to disk:   sudo install-to-disk
+
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+
+  Network status:    ip -br a ; cat /etc/resolv.conf
+
+  SSH (disabled):    sudo systemctl start ssh
+
+  Low-RAM status:    sudo zramctl ; free -h
+
+
+
+  Live user: user / live   (passwordless sudo)
+
+  Docs:      /usr/share/doc/olddeb/README.md
+
+
+
+user@olddeb:~$ pgrep -af 'Xorg|openbox|deshell' || echo 'no X (opt-in ok)'; echo TAG-before-END
+pgrep -af 'Xorg|openbox|deshell' || echo 'no X (opt-in ok)'; echo TAG-before-END
+
+
+no X (opt-in ok)
+
+TAG-before-END
+
+user@olddeb:~$ pgrep -a Xorg | head -1; pgrep -a openbox; pgrep -af 'python3 -m deshell'; echo ---; DISPLAY=:0 xprop -root _NET_SUPPORTING_WM_CHECK _NET_DESKTOP_NAMES; echo TAG-procs-END
+pgrep -a Xorg | head -1; pgrep -a openbox; pgrep -af 'python3 -m deshell'; echo ---; DISPLAY=:0 xprop -root _NET_SUPPORTING_WM_CHECK _NET_DESKTOP_NAMES; echo TAG-procs-END
+
+
+1311 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.PgbU4wVjK0
+
+1320 openbox
+
+1318 python3 -m deshell
+
+---
+
+_NET_SUPPORTING_WM_CHECK(WINDOW): window id # DISPLAY=:0 xwininfo -root -tree | grep -E 'deshell|Openbox' | head; echo TAG-tree-END
+0x40020b
+
+_NET_DESKTOP_NAMES(UTF8_STRING) = "desktop 1", "desktop 2", "desktop 3", "desktop 4"
+
+TAG-procs-END
+
+user@olddeb:~$ DISPLAY=:0 xwininfo -root -tree | grep -E 'deshell|Openbox' | head; echo TAG-tree-END
+
+
+     0x40020b "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+
+        0x60000c "deshell panel": ("__main__.py" "__main__.py")  1280x34+0+0  +0+0
+
+        0x600003 "deshell desktop": ("__main__.py" "__main__.py")  1280x800+0+0  +0+0
+
+TAG-tree-END
+
+user@olddeb:~$ DISPLAY=:0 xterm -title OldDeb -geometry 90x24+60+90 >/dev/null 2>&1 & sleep 4; DISPLAY=:0 xwininfo -root -tree | grep -i olddeb | head -3; echo TAG-xterm-END
+DISPLAY=:0 xterm -title OldDeb -geometry 90x24+60+90 >/dev/null 2>&1 & sleep 4; DISPLAY=:0 xwininfo -root -tree | grep -i olddeb | head -3; echo TAG-xterm-END
+
+
+[1] 1391
+
+        0xe0000c "user@olddeb: ~": ("xterm" "XTerm")  544x316+1+20  +61+110
+
+TAG-xterm-END
+
+user@olddeb:~$ tail -5 /tmp/ds.log 2>/dev/null; ls /usr/share/applications/ | head; echo TAG-files-END
+tail -5 /tmp/ds.log 2>/dev/null; ls /usr/share/applications/ | head; echo TAG-files-END
+
+
+debian-uxterm.desktop
+
+debian-xterm.desktop
+
+deshell.desktop
+
+htop.desktop
+
+links2.desktop
+
+mc.desktop
+
+mcedit.desktop
+
+mimeinfo.cache
+
+mutt.desktop
+
+olddeb-install.desktop
+
+TAG-files-END
+
+user@olddeb:~$ sudo poweroff
