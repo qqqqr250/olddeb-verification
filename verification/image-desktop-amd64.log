@@ -1,0 +1,71 @@
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login:user
+ user
+Password: live
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Low-RAM status:    sudo zramctl ; free -h
+
+  User: user / live   (sudo asks for the password)
+  Docs: /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ head -8 /etc/motd; echo ---; whoami; id -u; echo TAG-motd-END
+head -8 /etc/motd; echo ---; whoami; id -u; echo TAG-motd-END
+[?2004l
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Low-RAM status:    sudo zramctl ; free -h
+---
+user
+1000
+TAG-motd-END
+[?2004huser@olddeb:~$ pgrep -af 'Xorg|openbox|deshell' || echo 'no X (opt-in ok)'; echo TAG-before-END
+pgrep -af 'Xorg|openbox|deshell' || echo 'no X (opt-in ok)'; echo TAG-before-END
+[?2004lno X (opt-in ok)
+TAG-before-END
+[?2004huser@olddeb:~$ sudo -n true 2>&1 || echo 'sudo needs a password (expected)'; echo TAG-sudo-END
+sudo -n true 2>&1 || echo 'sudo needs a password (expected)'; echo TAG-sudo-END
+[?2004lsudo: a password is required
+sudo needs a password (expected)
+TAG-sudo-END
+[?2004huser@olddeb:~$ pgrep -a Xorg | head -1; pgrep -a openbox; pgrep -af 'python3 -m deshell'; echo ---; DISPLAY=:0 xprop -root _NET_SUPPORTING_WM_CHECK _NET_DESKTOP_NAMES; echo TAG-procs-END
+pgrep -a Xorg | head -1; pgrep -a openbox; pgrep -af 'python3 -m deshell'; echo ---; DISPLAY=:0 xprop -root _NET_SUPPORTING_WM_CHECK _NET_DESKTOP_NAMES; echo TAG-procs-END
+[?2004l777 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.sIateXiZz9
+786 openbox
+784 python3 -m deshell
+---
+_NET_SUPPORTING_WM_CHECK(WINDOW): window id # 0x40020bDISPLAY=:0 xwininfo -root -tree | grep -E 'deshell|Openbox' | head; echo TAG-tree-END
+
+_NET_DESKTOP_NAMES(UTF8_STRING) = "desktop 1", "desktop 2", "desktop 3", "desktop 4"
+TAG-procs-END
+[?2004huser@olddeb:~$ DISPLAY=:0 xwininfo -root -tree | grep -E 'deshell|Openbox' | head; echo TAG-tree-END
+[?2004l     0x40020b "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+        0x60000c "deshell panel": ("__main__.py" "__main__.py")  1280x34+0+0  +0+0
+        0x600003 "deshell desktop": ("__main__.py" "__main__.py")  1280x800+0+0  +0+0
+TAG-tree-END
+[?2004huser@olddeb:~$ DISPLAY=:0 xterm -title OldDeb -geometry 90x24+60+90 >/dev/null 2>&1 & sleep 4; DISPLAY=:0 xwininfo -root -tree | grep -i olddeb | head -3; echo TAG-xterm-END
+DISPLAY=:0 xterm -title OldDeb -geometry 90x24+60+90 >/dev/null 2>&1 & sleep 4; DISPLAY=:0 xwininfo -root -tree | grep -i olddeb | head -3; echo TAG-xterm-END
+[?2004l[1] 863
+        0xe0000c "user@olddeb: ~": ("xterm" "XTerm")  544x316+1+20  +61+110
+TAG-xterm-END
+[?2004huser@olddeb:~$ df -h /; systemctl is-system-running || true; echo TAG-system-END
+df -h /; systemctl is-system-running || true; echo TAG-system-END [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004lFilesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       2.7G  1.9G  737M  72% /
+running
+TAG-system-END
+[?2004huser@olddeb:~$ sudo poweroff
+sudo poweroff
+[?2004l[sudo] password live

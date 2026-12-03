@@ -1,0 +1,38 @@
+OldDeb 12.2 amd64 rootfs audit
+date: 2026-12-03 19:43 UTC
+file: olddeb-12-amd64-rootfs.tar.zst
+size: 534709850 bytes
+sha256: ab0d8ae79fa9d8fb0ae8cc67583a9561e3952810e729b824849487c31b6d297f  olddeb-12-amd64-rootfs.tar.zst
+zstd: olddeb-12-amd64-rootfs.tar.zst: 1900380160 bytes 
+entries: 41742
+
+== key desktop files ==
+./etc/X11/xinit/xinitrc
+./usr/bin/deshell
+./usr/lib/deshell/deshell/app.py
+./usr/lib/deshell/deshell/config.py
+./usr/lib/deshell/deshell/__main__.py
+./usr/share/applications/deshell.desktop
+./usr/share/applications/olddeb-install.desktop
+./usr/share/applications/olddeb-terminal.desktop
+
+== installed packages ==
+xserver-xorg         Status: install ok installed
+xinit                Status: install ok installed
+openbox              Status: install ok installed
+python3-gi           Status: install ok installed
+python3-gi-cairo     Status: install ok installed
+python3-cairo        Status: install ok installed
+xterm                Status: install ok installed
+
+== account and liveness ==
+user:x:1000:1000::/home/user:/bin/bash
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+
+== excluded from tarball ==
+ssh host keys: 0
+proc/sys/dev/run payload entries: 0
