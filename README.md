@@ -1,7 +1,7 @@
 # OldDeb verification
 
-Boot, desktop and persistence evidence for the
-[OldDeb 12.3 release](https://github.com/qqqqr250/olddeb/releases/tag/v12.3)
+Boot, desktop, upgrade and persistence evidence for the
+[OldDeb 12.4 release](https://github.com/qqqqr250/olddeb/releases/tag/v12.4)
 and the earlier 12.x media, captured in QEMU (KVM) from the released
 artifacts.
 
@@ -26,6 +26,11 @@ artifacts.
 | amd64 live ISO, packages + updates (v12.3) | 512 MB RAM, `-cpu core2duo`, CD-ROM | same, 64-bit packages and repository |
 | i386 live ISO, final browser (v12.3) | 512 MB RAM, `qemu32`, CD-ROM | Firefox ESR is the default for `http`/`https`, `x-www-browser` and `$BROWSER`; `xdg-open` renders the local page |
 | amd64 live ISO, final browser (v12.3) | 512 MB RAM, `-cpu core2duo`, CD-ROM | Helium is the default for `http`/`https`, `x-www-browser` and `$BROWSER`; `xdg-open` renders the local page |
+| i386 live ISO (v12.4) | 512 MB RAM, `qemu32`, CD-ROM | 12.4.1 packages, firewall active with `policy drop`, SSH listening but unreachable, repo at priority 500, clean upgrade, Firefox default, installer entry present (live only) |
+| amd64 live ISO (v12.4) | 512 MB RAM, `-cpu core2duo`, CD-ROM | same, 64-bit; Helium launcher entry and icon present |
+| i386 raw image (v12.4) | 512 MB RAM, `qemu32`, IDE disk | tty1 autologin starts Xorg + deshell; installer entry absent; firewall active/enabled; `sudo` asks for the password; Firefox ESR |
+| amd64 raw image (v12.4) | 512 MB RAM, `-cpu core2duo`, IDE disk | same, 64-bit; Helium launcher entry and icon present |
+| 12.4 → 12.4.1 upgrade (v12.4) | both chroots, live repo | `apt-cache policy` shows 12.4.1 at 500; four packages upgraded; installer entry removed; autostart file arrives; Helium entry/icon restored; ruleset parses |
 
 ## Logs
 
@@ -64,6 +69,15 @@ artifacts.
 - [`browser-iso-i386-v123.png`](verification/browser-iso-i386-v123.png) — Firefox ESR rendering the check page
 - [`browser-iso-amd64-v123.log`](verification/browser-iso-amd64-v123.log) — v12.3 amd64 ISO: Helium default and page render
 - [`browser-iso-amd64-v123.png`](verification/browser-iso-amd64-v123.png) — Helium rendering the check page
+- [`live-iso-i386-v124.log`](verification/live-iso-i386-v124.log) — v12.4 i386 ISO: packages, firewall, blocked SSH, repo, defaults
+- [`live-iso-amd64-v124.log`](verification/live-iso-amd64-v124.log) — the same on amd64
+- [`installed-image-i386-v124.log`](verification/installed-image-i386-v124.log) — v12.4 i386 image: autologin → deshell, installer entry absent, firewall
+- [`installed-image-i386-v124.png`](verification/installed-image-i386-v124.png) — the i386 image after boot, at the deshell desktop
+- [`installed-image-amd64-v124.log`](verification/installed-image-amd64-v124.log) — the same on amd64, including the Helium icon
+- [`installed-image-amd64-v124.png`](verification/installed-image-amd64-v124.png) — the amd64 image at the deshell desktop
+- [`upgrade-12.4-to-12.4.1-v124.log`](verification/upgrade-12.4-to-12.4.1-v124.log) — live-repo upgrade; browser files and installer-entry cleanup
+- [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
+- [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions
 
 The logs are serial-console transcripts; they include the login, `/proc/cmdline`,
 `lsblk`, network state and service status.

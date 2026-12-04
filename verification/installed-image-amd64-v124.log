@@ -1,0 +1,52 @@
+qemu-system-x86_64 -m 512 -smp 1 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-installed-installed-amd64.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -drive file=/tmp/opencode/olddeb-12-amd64.img,format=raw,if=ide -boot c
+
+##### waitx #####
+
+[?2004lX-RUNNING
+TAG-waitx-END
+[?2004huser@olddeb:~
+screenshot kept as /home/i/olddeb-test/shots/installed-installed-amd64.ppm (no ImageMagick)
+
+##### session #####
+
+[?2004l522 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.YdABPsSaB5
+542 python3 -m deshell
+TAG-session-END
+[?2004huser@olddeb:~
+
+##### layout #####
+
+[?2004lmarker-present
+installer-entry-absent
+TAG-layout-END
+[?2004huser@olddeb:~
+
+##### firewall #####
+
+[?2004lactive
+enabled
+TAG-firewall-END
+[?2004huser@olddeb:~
+
+##### packages #####
+
+[?2004lii  olddeb-base    12.4.1       all          OldDeb base system helpers
+ii  olddeb-browser 12.4.1       amd64        Default web browser for OldDeb
+ii  olddeb-desktop 12.4.1       all          OldDeb desktop session (Openbox + deshell)
+ii  olddeb-repo    12.4.1       all          OldDeb apt repository
+TAG-packages-END
+[?2004huser@olddeb:~
+
+##### browser #####
+
+[?2004l/usr/share/applications/helium.desktop
+/usr/share/icons/hicolor/256x256/apps/helium.png
+BROWSER=helium
+TAG-browser-END
+[?2004huser@olddeb:~
+
+##### sudo #####
+
+[?2004lsudo-needs-password
+TAG-sudo-END
+[?2004huser@olddeb:~

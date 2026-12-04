@@ -1,0 +1,50 @@
+===== i386 =====
+-- before: 12.4
+-- installer entry before: present
+-- policy
+   olddeb-base:
+     Installed: 12.4
+     Candidate: 12.4.1
+     Version table:
+        12.4.1 500
+           500 https://qqqqr250.github.io/olddeb/repo ./ Packages
+    *** 12.4 100
+           100 /var/lib/dpkg/status
+-- plan
+   4 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+   Setting up olddeb-repo (12.4.1) ...
+   Setting up olddeb-base (12.4.1) ...
+   Processing triggers for desktop-file-utils (0.26-1) ...
+-- after: 12.4.1
+-- installer entry after: absent
+-- autostart: present
+-- marker: absent
+-- firewall: missing
+-- firefox entry: present
+-- ruleset parses
+===== amd64 =====
+-- before: 12.4
+-- installer entry before: present
+-- helium files before upgrade: 0/2
+-- policy
+   olddeb-base:
+     Installed: 12.4
+     Candidate: 12.4.1
+     Version table:
+        12.4.1 500
+           500 https://qqqqr250.github.io/olddeb/repo ./ Packages
+    *** 12.4 100
+           100 /var/lib/dpkg/status
+-- plan
+   4 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+   Setting up olddeb-repo (12.4.1) ...
+   Setting up olddeb-base (12.4.1) ...
+   Processing triggers for desktop-file-utils (0.26-1) ...
+-- after: 12.4.1
+-- installer entry after: absent
+-- autostart: present
+-- marker: absent
+-- firewall: missing
+-- helium files after: 2/2
+-- ruleset parses
+===== done =====

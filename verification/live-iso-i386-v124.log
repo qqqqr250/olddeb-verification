@@ -1,0 +1,60 @@
+qemu-system-i386 -m 512 -smp 1 -enable-kvm -cpu qemu32 -vga std -serial stdio -display none -no-reboot -netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device e1000,netdev=n0 -cdrom /home/i/olddeb-build/out/olddeb-bookworm-i386-desktop.iso -boot d
+
+##### packages #####
+
+[?2004lii  olddeb-base    12.4.1       all          OldDeb base system helpers
+ii  olddeb-browser 12.4.1       i386         Default web browser for OldDeb
+ii  olddeb-desktop 12.4.1       all          OldDeb desktop session (Openbox + deshell)
+ii  olddeb-repo    12.4.1       all          OldDeb apt repository
+TAG-packages-END
+[?2004huser@olddeb:~
+
+##### firewall #####
+ [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004lactive
+enabled
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+TAG-firewall-END
+[?2004huser@olddeb:~
+
+##### ssh #####
+
+[?2004lLISTEN 0      128          0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      128             [::]:22           [::]:*          
+TAG-ssh-END
+[?2004huser@olddeb:~
+
+##### SSH banner with firewall up: '' #####
+
+##### update #####
+
+[?2004lIgn:6 https://qqqqr250.github.io/olddeb/repo ./ Release.gpg
+Fetched 34.8 kB in 2s (14.6 kB/s)
+Reading package lists...
+olddeb-base:
+  Installed: 12.4.1
+  Candidate: 12.4.1
+  Version table:
+ *** 12.4.1 100
+Calculating upgrade...
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+TAG-update-END
+[?2004huser@olddeb:~
+
+##### defaults #####
+
+[?2004lBROWSER=firefox-esr
+x-scheme-handler/http=firefox-esr.desktop
+x-scheme-handler/https=firefox-esr.desktop
+/usr/lib/firefox-esr/firefox-esr
+TAG-defaults-END
+[?2004huser@olddeb:~
+
+##### layout #####
+
+[?2004linstall-entry-present
+no-marker
+TAG-layout-END
+[?2004huser@olddeb:~

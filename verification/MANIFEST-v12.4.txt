@@ -1,0 +1,18 @@
+OldDeb 12.4 -- release artifacts (packages 12.4.1)
+generated: 2026-12-04 18:31 UTC
+
+FILE                                   SIZE  SHA256
+olddeb-12-amd64-desktop.iso            735M  eb7f22306feb9bddf2f58c468a2a20dcf56d31cbd026cfcf93602892aa7ece42
+olddeb-12-i386-desktop.iso             681M  ce89b30905be382b0d141b6f13c4e63eed60a054563b6fbea84b2fa91020b16c
+olddeb-12-amd64.img.zst                603M  de2cca983acb8ed8a740c590ab72d08534e07e1897bfd5380041b9d9273e022f
+olddeb-12-i386.img.zst                 531M  002de27dffec5a8c5b99ced0763fce11a14522255bba19ff70df2306b68e3cd4
+olddeb-12-amd64-rootfs.tar.zst         611M  d3fa907b47787c9272f33dcc8d82b10d3b6b12f6f64c3b17760e1cb1acf5b1d8
+olddeb-12-i386-rootfs.tar.zst          539M  b151c1e93f1bcc22d6e183178c14d0dcc5f0977c9a77d01b10ab4c2ef856d5ef
+olddeb-repo_12.4.1_all.deb             4.0K  ea4110ea8f36ac5de6d6b59bbcdad35bbeb739a6a627fbba92db451d9a2711a7
+
+Live ISO        : BIOS, installer and persistence; console first, desktop via startx
+Raw disk image  : zstd-compressed MBR/ext4 image with GRUB; boots to deshell
+Rootfs tarball  : zstd-compressed root filesystem (no /proc /sys /dev /run)
+Browser         : Helium 0.22.6.1 (amd64), Firefox ESR (i386)
+Firewall        : default-deny inbound (olddeb-firewall), enabled at boot
+Updates         : olddeb-repo_12.4.1_all.deb enables the OldDeb apt repository
