@@ -1,0 +1,89 @@
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login:user
+ user
+Password: live
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ echo SHELL_READY
+echo SHELL_READYpgrep -a Xorg | head -1; pgrep -a openbox; pgrep -af 'python3 -m deshell'; echo TAG-desktop-END
+
+[?2004lSHELL_READY
+[?2004huser@olddeb:~$ pgrep -a Xorg | head -1; pgrep -a openbox; pgrep -af 'python3 -m deshell'; echo TAG-desktop-END
+[?2004l1256 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.Z0CxKD14Cl
+1265 openbox
+1263 python3 -m deshell
+TAG-desktop-END
+[?2004huser@olddeb:~$ DISPLAY=:0 xdg-mime query default x-scheme-handler/https; readlink -f /usr/bin/x-www-browser; echo BROWSER=$BROWSER; grep -h . /etc/xdg/mimeapps.list | head -6; echo TAG-defaults-END
+DISPLAY=:0 xdg-mime query default x-scheme-handler/https; readlink -f /usr/bin/x-www-browser; echo BROWSER=$BROWSER; grep -h . /etc/xdg/mimeapps.list | head -6; echo TAG-defaults-END
+[?2004lhelium.desktop
+/opt/helium/helium-wrapper
+BROWSER=helium
+[Default Applications]
+text/html=helium.desktop
+application/xhtml+xml=helium.desktop
+x-scheme-handler/http=helium.desktop
+x-scheme-handler/https=helium.desktop
+TAG-defaults-END
+[?2004huser@olddeb:~$ printf '<html><body style="font:48px sans-serif;padding:40px"><h1>Default browser works</h1><p>OldDeb browser check</p></body></html>' > /tmp/hello.html && ls -l /tmp/hello.html; echo TAG-page-END
+printf '<html><body style="font:48px sans-serif;padding:40px"><h1>Default browser works</h1><p>OldDeb browser check</p></body></html>' > /tmp/hello.html && ls -l /tmp/hello.html; echo TAG-page-END
+[?2004l-rw-r--r-- 1 user user 125 Dec  4 13:35 /tmp/hello.html
+TAG-page-END
+[?2004huser@olddeb:~$ DISPLAY=:0 xdg-open file:///tmp/hello.html >/tmp/browser.log 2>&1 & echo launched; echo TAG-launch-END
+DISPLAY=:0 xdg-open file:///tmp/hello.html >/tmp/browser.log 2>&1 & echo launched; echo TAG-launch-END
+[?2004l[1] 1380
+launched
+TAG-launch-END
+[?2004huser@olddeb:~$ free -m; zramctl; journalctl -b --no-pager | grep -iE 'earlyoom|out of memory|oom-kill' | tail -5; echo TAG-mem-END
+free -m; zramctl; journalctl -b --no-pager | grep -iE 'earlyoom|out of memory|oom-kill' | tail -5; echo TAG-mem-END
+[?2004l               total        used        free      shared  buff/cache   available
+Mem:             457         201           5          18         282         256
+Swap:            228         144          84
+-bash: zramctl: command not found
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+No journal files were opened due to insufficient permissions.
+TAG-mem-END
+[?2004huser@olddeb:~$ pgrep -af 'helium|firefox' | head -5; DISPLAY=:0 xwininfo -root -tree | grep -iE 'helium|firefox|default browser' | head -5; echo TAG-browser-END
+pgrep -af 'helium|firefox' | head -5; DISPLAY=:0 xwininfo -root -tree | grep -iE 'helium|firefox|default browser' | head -5; echo TAG-browser-END [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004l1463 /opt/helium/helium /tmp/hello.html
+1467 /opt/helium/helium_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=7 --shared-client-connection
+1469 /opt/helium/helium_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=4 --shared-client-connection
+1475 /opt/helium/helium --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1467 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+1476 /opt/helium/helium --type=zygote --crashpad-handler-pid=1467 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+     0x1000001 "helium": ("helium" "Helium")  10x10+10+10  +10+10
+        0xe00002 "hello.html - Helium": ("helium" "Helium")  1193x746+0+0  +43+44
+TAG-browser-END
+[?2004huser@olddeb:~$ tail -20 /tmp/browser.log 2>/dev/null; journalctl -k -n 8 --no-pager 2>/dev/null | tail -8; echo TAG-log-END
+tail -20 /tmp/browser.log 2>/dev/null; journalctl -k -n 8 --no-pager 2>/dev/null | tail -8; echo TAG-log-END
+[?2004l[1463:1463:1204/133643.610518:ERROR:content/browser/network_service_instance_impl.cc:656] Network service crashed or was terminated, restarting service.
+TAG-log-END
+[?2004huser@olddeb:~$ if ! pgrep -f 'helium|firefox' >/dev/null; then DISPLAY=:0 x-www-browser file:///tmp/hello.html >/tmp/browser2.log 2>&1 & echo fallback-launched; else echo already-running; fi; echo TAG-fallback-END
+if ! pgrep -f 'helium|firefox' >/dev/null; then DISPLAY=:0 x-www-browser file:///tmp/hello.html >/tmp/browser2.log 2>&1 & echo fallback-launched; else echo already-running; fi; echo TAG-fallback-END
+[?2004lalready-running
+TAG-fallback-END
+[?2004huser@olddeb:~$ pgrep -af 'helium|firefox' | head -5; echo TAG-browser2-END
+pgrep -af 'helium|firefox' | head -5; echo TAG-browser2-END
+[?2004l1463 /opt/helium/helium /tmp/hello.html
+1467 /opt/helium/helium_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=7 --shared-client-connection
+1469 /opt/helium/helium_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=4 --shared-client-connection
+1475 /opt/helium/helium --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1467 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+1476 /opt/helium/helium --type=zygote --crashpad-handler-pid=1467 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+TAG-browser2-END
+[?2004huser@olddeb:~$ sudo poweroff

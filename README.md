@@ -22,6 +22,10 @@ artifacts.
 | i386 live ISO, browser (v12.3) | 512 MB RAM, `qemu-system-i386`, `-cpu core2duo`, CD-ROM | `xdg-mime`/`x-www-browser`/`$BROWSER` point at Firefox ESR; `xdg-open` on a local HTML file opens Firefox and renders it |
 | amd64 live ISO, browser (v12.3) | 1 GB RAM, `qemu-system-x86_64`, `-cpu core2duo` (no AVX), CD-ROM | `xdg-mime`/`x-www-browser`/`$BROWSER` point at Helium; `xdg-open` on a local HTML file opens Helium and renders it |
 | amd64 live ISO, browser at 512 MB (v12.3) | 512 MB RAM, `qemu-system-x86_64`, `-cpu core2duo`, CD-ROM | same checks; Helium opens and renders after about 90 s (zram swap, network service restarts once) |
+| i386 live ISO, packages + updates (v12.3) | 512 MB RAM, `qemu32`, CD-ROM | `olddeb-base`, `olddeb-desktop`, `olddeb-browser` and `olddeb-repo` 12.3 installed; repo enabled; `sudo apt-get update` fetches it at priority 500; `apt-get -s upgrade` reports nothing to do |
+| amd64 live ISO, packages + updates (v12.3) | 512 MB RAM, `-cpu core2duo`, CD-ROM | same, 64-bit packages and repository |
+| i386 live ISO, final browser (v12.3) | 512 MB RAM, `qemu32`, CD-ROM | Firefox ESR is the default for `http`/`https`, `x-www-browser` and `$BROWSER`; `xdg-open` renders the local page |
+| amd64 live ISO, final browser (v12.3) | 512 MB RAM, `-cpu core2duo`, CD-ROM | Helium is the default for `http`/`https`, `x-www-browser` and `$BROWSER`; `xdg-open` renders the local page |
 
 ## Logs
 
@@ -54,6 +58,12 @@ artifacts.
 - [`browser-amd64.png`](verification/browser-amd64.png) — Helium rendering the check page
 - [`browser-amd64-512mb.log`](verification/browser-amd64-512mb.log) — the same at 512 MB; browser launches slowly
 - [`browser-amd64-512mb.png`](verification/browser-amd64-512mb.png) — Helium rendering at 512 MB
+- [`updates-iso-i386-v123.log`](verification/updates-iso-i386-v123.log) — v12.3 i386 ISO: packages installed, repo fetch, clean upgrade
+- [`updates-iso-amd64-v123.log`](verification/updates-iso-amd64-v123.log) — the same on amd64
+- [`browser-iso-i386-v123.log`](verification/browser-iso-i386-v123.log) — v12.3 i386 ISO: Firefox ESR default and page render
+- [`browser-iso-i386-v123.png`](verification/browser-iso-i386-v123.png) — Firefox ESR rendering the check page
+- [`browser-iso-amd64-v123.log`](verification/browser-iso-amd64-v123.log) — v12.3 amd64 ISO: Helium default and page render
+- [`browser-iso-amd64-v123.png`](verification/browser-iso-amd64-v123.png) — Helium rendering the check page
 
 The logs are serial-console transcripts; they include the login, `/proc/cmdline`,
 `lsblk`, network state and service status.

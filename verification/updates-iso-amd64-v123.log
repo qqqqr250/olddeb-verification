@@ -1,0 +1,67 @@
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password:live
+ 
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ dpkg -l 'olddeb-*' 2>/dev/null | grep '^ii'; echo TAG-packages-END
+dpkg -l 'olddeb-*' 2>/dev/null | grep '^ii'; echo TAG-packages-END
+[?2004lii  olddeb-base    12.3         all          OldDeb base system helpers
+ii  olddeb-browser 12.3         amd64        Default web browser for OldDeb
+ii  olddeb-desktop 12.3         all          OldDeb desktop session (Openbox + deshell)
+ii  olddeb-repo    12.3         all          OldDeb apt repository
+TAG-packages-END
+[?2004huser@olddeb:~$ cat /etc/apt/sources.list.d/olddeb.list 2>/dev/null; apt-cache policy olddeb-browser 2>/dev/null | head -6; echo TAG-repo-END
+cat /etc/apt/sources.list.d/olddeb.list 2>/dev/null; apt-cache policy olddeb-browser 2>/dev/null | head -6; echo TAG-repo-END
+[?2004ldeb [trusted=yes] https://qqqqr250.github.io/olddeb/repo ./
+olddeb-browser:
+  Installed: 12.3
+  Candidate: 12.3
+  Version table:
+ *** 12.3 100
+        100 /var/lib/dpkg/status
+TAG-repo-END
+[?2004huser@olddeb:~$ DISPLAY=:0 true; echo BROWSER=$BROWSER; cat /etc/xdg/mimeapps.list 2>/dev/null | grep https; readlink -f /usr/bin/x-www-browser; echo TAG-defaults-END
+DISPLAY=:0 true; echo BROWSER=$BROWSER; cat /etc/xdg/mimeapps.list 2>/dev/null | grep https; readlink -f /usr/bin/x-www-browser; echo TAG-defaults-END
+[?2004lBROWSER=helium
+x-scheme-handler/https=helium.desktop
+/opt/helium/helium-wrapper
+TAG-defaults-END
+[?2004huser@olddeb:~$ sudo apt-get update -o Acquire::Retries=2 2>&1 | tail -8; apt-cache policy olddeb-browser | head -8; apt-get -s upgrade 2>&1 | tail -3; echo TAG-update-END
+sudo apt-get update -o Acquire::Retries=2 2>&1 | tail -8; apt-cache policy olddeb-browser | head -8; apt-get -s upgrade 2>&1 | tail -3; echo TAG-update-END
+[?2004lGet:16 http://deb.debian.org/debian bookworm/contrib amd64 Packages [53.5 kB]
+Get:17 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
+Get:18 http://deb.debian.org/debian bookworm/non-free-firmware amd64 Packages [6,368 B]
+Get:19 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
+Get:20 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6,924 B]
+Get:21 http://deb.debian.org/debian bookworm-updates/main Translation-en [5,448 B]
+Fetched 15.9 MB in 9s (1,753 kB/s)
+Reading package lists...
+olddeb-browser:
+  Installed: 12.3
+  Candidate: 12.3
+  Version table:
+ *** 12.3 500
+        500 https://qqqqr250.github.io/olddeb/repo ./ Packages
+        100 /var/lib/dpkg/status
+Reading state information...
+Calculating upgrade...
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+TAG-update-END
+[?2004huser@olddeb:~$ sudo poweroff
