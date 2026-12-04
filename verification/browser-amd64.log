@@ -1,0 +1,77 @@
+qemu-system-x86_64 -m 1024 -smp 1 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-browser-iso-amd64-1g.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -cdrom /home/i/olddeb-build/out/olddeb-bookworm-amd64-desktop.iso -boot d
+
+##### desktop #####
+
+[?2004l1245 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.yvzDq7ofky
+1254 openbox
+1252 python3 -m deshell
+TAG-desktop-END
+[?2004huser@olddeb:~
+screenshot /home/i/olddeb-test/shots/browser-iso-amd64-1g-desktop.png
+screenshot /home/i/olddeb-test/shots/browser-iso-amd64-1g-launcher.png
+
+##### defaults #####
+
+[?2004lhelium.desktop
+/opt/helium/helium-wrapper
+BROWSER=helium
+[Default Applications]
+text/html=helium.desktop
+application/xhtml+xml=helium.desktop
+x-scheme-handler/http=helium.desktop
+x-scheme-handler/https=helium.desktop
+TAG-defaults-END
+[?2004huser@olddeb:~
+
+##### page #####
+
+[?2004l-rw-r--r-- 1 user user 125 Dec  4 09:46 /tmp/hello.html
+TAG-page-END
+[?2004huser@olddeb:~
+
+##### launch #####
+
+[?2004l[1] 1366
+launched
+TAG-launch-END
+[?2004huser@olddeb:~
+
+##### browser #####
+ [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004l1449 /opt/helium/helium /tmp/hello.html
+1453 /opt/helium/helium_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=7 --shared-client-connection
+1455 /opt/helium/helium_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=4 --shared-client-connection
+1461 /opt/helium/helium --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1453 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+1462 /opt/helium/helium --type=zygote --crashpad-handler-pid=1453 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+     0x1000001 "helium": ("helium" "Helium")  10x10+10+10  +10+10
+        0xe00002 "hello.html - Helium": ("helium" "Helium")  1193x746+0+0  +43+44
+TAG-browser-END
+[?2004huser@olddeb:~
+
+##### log #####
+
+[?2004l[1491:1499:1204/094710.212384:ERROR:net/url_request/url_request.cc:677] Block URL in URLRequest: https://helium-services-are-disabled.qjz9zk/en-US-10-2.bdic
+[1491:1499:1204/094710.212750:ERROR:net/url_request/trk_protocol_handler.cc:17] Blocked URL in TrkProtocolHandler: trk:https://helium-services-are-disabled.qjz9zk/en-US-10-2.bdic
+[1486:1486:1204/094718.933744:ERROR:gpu/command_buffer/service/context_group.cc:148] ContextResult::kFatalFailure: WebGL2 blocklisted
+[1486:1486:1204/094719.003690:ERROR:gpu/command_buffer/service/context_group.cc:140] ContextResult::kFatalFailure: WebGL1 blocklisted
+[1449:1449:1204/094719.014098:ERROR:CONSOLE:8] "unable to create webgl context", source: chrome://setup/assets/App-CARtQYrS.js (8)
+TAG-log-END
+[?2004huser@olddeb:~
+screenshot /home/i/olddeb-test/shots/browser-iso-amd64-1g.png
+
+##### fallback #####
+
+[?2004lalready-running
+TAG-fallback-END
+[?2004huser@olddeb:~
+
+##### browser2 #####
+
+[?2004l1449 /opt/helium/helium /tmp/hello.html
+1453 /opt/helium/helium_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=7 --shared-client-connection
+1455 /opt/helium/helium_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/user/.config/net.imput.helium/Crash Reports --url=https://crash.helium.computer/crash --annotation=channel=custom --annotation=lsb-release=OldDeb 12 (bookworm) --annotation=plat=Linux --annotation=prod=Helium --annotation=ver=0.22.6.1 --initial-client-fd=4 --shared-client-connection
+1461 /opt/helium/helium --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1453 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+1462 /opt/helium/helium --type=zygote --crashpad-handler-pid=1453 --enable-crash-reporter=,custom --change-stack-guard-on-fork=enable
+TAG-browser2-END
+[?2004huser@olddeb:~
+screenshot /home/i/olddeb-test/shots/browser-iso-amd64-1g-2.png

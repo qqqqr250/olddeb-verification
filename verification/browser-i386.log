@@ -1,0 +1,70 @@
+qemu-system-i386 -m 512 -smp 1 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-browser-iso-i386-v123.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -cdrom /home/i/olddeb-build/out/olddeb-bookworm-i386-desktop.iso -boot d
+
+##### desktop #####
+
+[?2004l1232 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.6LB7QQ6QrC
+1241 openbox
+1239 python3 -m deshell
+TAG-desktop-END
+[?2004huser@olddeb:~
+
+##### defaults #####
+
+[?2004lfirefox-esr.desktop
+/usr/lib/firefox-esr/firefox-esr
+BROWSER=firefox-esr
+[Default Applications]
+text/html=firefox-esr.desktop
+application/xhtml+xml=firefox-esr.desktop
+x-scheme-handler/http=firefox-esr.desktop
+x-scheme-handler/https=firefox-esr.desktop
+TAG-defaults-END
+[?2004huser@olddeb:~
+
+##### page #####
+
+[?2004l-rw-r--r-- 1 user user 125 Dec  4 08:55 /tmp/hello.html
+TAG-page-END
+[?2004huser@olddeb:~
+
+##### launch #####
+
+[?2004l[1] 1336
+launched
+TAG-launch-END
+[?2004huser@olddeb:~
+
+##### browser #####
+ [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004l1419 /usr/lib/firefox-esr/firefox-esr /tmp/hello.html
+1424 /usr/lib/firefox-esr/crashhelper 1419 9 /tmp/ 11
+1472 /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20261117185949 -prefsHandle 0:26580 -prefMapHandle 1:287246 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {0ba03671-d9df-4d0e-998e-dd525217b66e} -parentPid 1419 -crashHelperPid 1424 -crashHelper 5 -crashReporter 6 -appDir /usr/lib/firefox-esr/browser 1 socket
+1479 /usr/lib/firefox-esr/firefox-esr -contentproc -ipcHandle 0 -signalPipe 1 -initialChannelId {6005a284-2f1b-447e-a0cb-0d685ca96b56} -parentPid 1419 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 2 forkserver
+1517 /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:27317 -prefMapHandle 1:287246 -jsInitHandle 2:156236 -parentBuildID 20261117185949 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {89fb239b-e031-42bd-9beb-a1e0d513dfb6} -parentPid 1419 -crashHelperPid 1424 -crashHelper 6 -crashReporter 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 3 tab
+     0xe00001 "Firefox": ("firefox-esr" "Firefox-esr")  10x10+10+10  +10+10
+        0xe00003 "Mozilla Firefox": ("Navigator" "firefox-esr")  1280x747+0+19  +0+53
+TAG-browser-END
+[?2004huser@olddeb:~
+
+##### log #####
+
+[?2004lTAG-log-END
+[?2004huser@olddeb:~
+screenshot /home/i/olddeb-test/shots/browser-iso-i386-v123.png
+
+##### fallback #####
+
+[?2004lalready-running
+TAG-fallback-END
+[?2004huser@olddeb:~
+
+##### browser2 #####
+
+[?2004l1419 /usr/lib/firefox-esr/firefox-esr /tmp/hello.html
+1424 /usr/lib/firefox-esr/crashhelper 1419 9 /tmp/ 11
+1472 /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20261117185949 -prefsHandle 0:26580 -prefMapHandle 1:287246 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {0ba03671-d9df-4d0e-998e-dd525217b66e} -parentPid 1419 -crashHelperPid 1424 -crashHelper 5 -crashReporter 6 -appDir /usr/lib/firefox-esr/browser 1 socket
+1479 /usr/lib/firefox-esr/firefox-esr -contentproc -ipcHandle 0 -signalPipe 1 -initialChannelId {6005a284-2f1b-447e-a0cb-0d685ca96b56} -parentPid 1419 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 2 forkserver
+1517 /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:27317 -prefMapHandle 1:287246 -jsInitHandle 2:156236 -parentBuildID 20261117185949 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {89fb239b-e031-42bd-9beb-a1e0d513dfb6} -parentPid 1419 -crashHelperPid 1424 -crashHelper 6 -crashReporter 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 3 tab
+TAG-browser2-END
+[?2004huser@olddeb:~
+screenshot /home/i/olddeb-test/shots/browser-iso-i386-v123-2.png

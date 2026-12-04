@@ -1,7 +1,7 @@
 # OldDeb verification
 
 Boot, desktop and persistence evidence for the
-[OldDeb 12.2 release](https://github.com/qqqqr250/olddeb/releases/tag/v12.2)
+[OldDeb 12.3 release](https://github.com/qqqqr250/olddeb/releases/tag/v12.3)
 and the earlier 12.x media, captured in QEMU (KVM) from the released
 artifacts.
 
@@ -19,6 +19,9 @@ artifacts.
 | i386 raw image (v12.2) | 512 MB RAM, `qemu32`, 2.6 GB MBR/ext4 image as IDE disk | installed-system MOTD, no X before `startx`, `sudo` asks for the password; `startx` gives Xorg + Openbox + deshell, panel, launcher and an xterm |
 | amd64 raw image (v12.2) | 512 MB RAM, `-cpu host`, 2.8 GB image as IDE disk | same, 64-bit |
 | rootfs tarballs (v12.2) | content and package audit | deshell, xinitrc, launcher entries, Xorg and Openbox present; no SSH host keys or `/proc`, `/sys`, `/dev` contents |
+| i386 live ISO, browser (v12.3) | 512 MB RAM, `qemu-system-i386`, `-cpu core2duo`, CD-ROM | `xdg-mime`/`x-www-browser`/`$BROWSER` point at Firefox ESR; `xdg-open` on a local HTML file opens Firefox and renders it |
+| amd64 live ISO, browser (v12.3) | 1 GB RAM, `qemu-system-x86_64`, `-cpu core2duo` (no AVX), CD-ROM | `xdg-mime`/`x-www-browser`/`$BROWSER` point at Helium; `xdg-open` on a local HTML file opens Helium and renders it |
+| amd64 live ISO, browser at 512 MB (v12.3) | 512 MB RAM, `qemu-system-x86_64`, `-cpu core2duo`, CD-ROM | same checks; Helium opens and renders after about 90 s (zram swap, network service restarts once) |
 
 ## Logs
 
@@ -45,6 +48,12 @@ artifacts.
 - [`image-launcher-amd64.png`](verification/image-launcher-amd64.png) — amd64 image launcher
 - [`rootfs-i386.log`](verification/rootfs-i386.log) — i386 tarball audit
 - [`rootfs-amd64.log`](verification/rootfs-amd64.log) — amd64 tarball audit
+- [`browser-i386.log`](verification/browser-i386.log) — v12.3 i386: Firefox ESR default and page render
+- [`browser-i386.png`](verification/browser-i386.png) — Firefox ESR rendering the check page
+- [`browser-amd64.log`](verification/browser-amd64.log) — v12.3 amd64: Helium default and page render
+- [`browser-amd64.png`](verification/browser-amd64.png) — Helium rendering the check page
+- [`browser-amd64-512mb.log`](verification/browser-amd64-512mb.log) — the same at 512 MB; browser launches slowly
+- [`browser-amd64-512mb.png`](verification/browser-amd64-512mb.png) — Helium rendering at 512 MB
 
 The logs are serial-console transcripts; they include the login, `/proc/cmdline`,
 `lsblk`, network state and service status.
