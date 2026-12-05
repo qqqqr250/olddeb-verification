@@ -1,0 +1,46 @@
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: live
+
+Linux olddeb 6.1.0-57-686 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) i686
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Firefox ESR
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ wget -q -O /tmp/olddeb-base.deb http://10.0.2.2:8000/olddeb-base_12.4.2_all.deb && wget -q -O /tmp/olddeb-fetch.deb http://10.0.2.2:8000/olddeb-fetch_2.3.0+olddeb2_all.deb && sudo dpkg -i /tmp/olddeb-base.deb /tmp/olddeb-fetch.deb; echo TAG-install-END
+wget -q -O /tmp/olddeb-base.deb http://10.0.2.2:8000/olddeb-base_12.4.2_all.deb && wget -q -O /tmp/olddeb-fetch.deb http://10.0.2.2:8000/olddeb-fetch_2.3.0+olddeb2_all.deb && sudo dpkg -i /tmp/olddeb-base.deb /tmp/olddeb-fetch.deb; echo TAG-install-END
+[?2004l(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 37445 files and directories currently installed.)
+Preparing to unpack /tmp/olddeb-base.deb ...
+Unpacking olddeb-base (12.4.2) over (12.4.1) ...
+Selecting previously unselected package olddeb-fetch.
+Preparing to unpack /tmp/olddeb-fetch.deb ...
+Unpacking olddeb-fetch (2.3.0+olddeb2) ...
+Setting up olddeb-base (12.4.2) ...
+Setting up olddeb-fetch (2.3.0+olddeb2) ...
+TAG-install-END
+[?2004huser@olddeb:~$ fetch --version; fetch --benchmark --frames 3 | tail -3; echo TAG-fetch-END
+fetch --version; fetch --benchmark --frames 3 | tail -3; echo TAG-fetch-END
+[?2004lfetch 2.3.0 "Overclocked ASCII" (i686, Linux)
+Rendered 3 frames in 0.000421 seconds
+7127.08 FPS, 0.140310 ms/frame
+Canvas: 60x19, points: 2362, bytes: 4288, final-frame checksum: dcace6e0
+TAG-fetch-END
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; cat /etc/fetch/logo.txt | head -3; echo TAG-logo-END
+dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; cat /etc/fetch/logo.txt | head -3; echo TAG-logo-END
+[?2004linstall ok installed 12.4.2
+install ok installed 2.3.0+olddeb2
+# distro: olddebsudo poweroff

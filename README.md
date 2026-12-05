@@ -31,6 +31,9 @@ artifacts.
 | i386 raw image (v12.4) | 512 MB RAM, `qemu32`, IDE disk | tty1 autologin starts Xorg + deshell; installer entry absent; firewall active/enabled; `sudo` asks for the password; Firefox ESR |
 | amd64 raw image (v12.4) | 512 MB RAM, `-cpu core2duo`, IDE disk | same, 64-bit; Helium launcher entry and icon present |
 | 12.4 → 12.4.1 upgrade (v12.4) | both chroots, live repo | `apt-cache policy` shows 12.4.1 at 500; four packages upgraded; installer entry removed; autostart file arrives; Helium entry/icon restored; ruleset parses |
+| LUKS install (12.4.2 installer) | amd64, 8 GB blank disk, v12.4 ISO plus live 12.4.2 packages | LUKS2/PBKDF2 root, unencrypted `/boot`, `crypttab`/`fstab` written, GRUB loads the kernel, initramfs unlocks root at boot |
+| 12.4.1 → 12.4.2 upgrade | installed encrypted system, local 12.4.2 repo | plain `apt upgrade` installs `olddeb-base` 12.4.2 with `fetch`; MOTD and autologin setting preserved |
+| fetch, amd64 + i386 (12.4.2) | live ISOs, 12.4.2 packages | static binaries run; `fetch --version`/benchmark work; transitional `olddeb-fetch` still installs |
 
 ## Logs
 
@@ -76,6 +79,11 @@ artifacts.
 - [`installed-image-amd64-v124.log`](verification/installed-image-amd64-v124.log) — the same on amd64, including the Helium icon
 - [`installed-image-amd64-v124.png`](verification/installed-image-amd64-v124.png) — the amd64 image at the deshell desktop
 - [`upgrade-12.4-to-12.4.1-v124.log`](verification/upgrade-12.4-to-12.4.1-v124.log) — live-repo upgrade; browser files and installer-entry cleanup
+- [`luks-verify-amd64-v1242.log`](verification/luks-verify-amd64-v1242.log) — boot the encrypted install, unlock it, and check LUKS2, `crypttab`, GRUB and initramfs
+- [`upgrade-12.4.1-to-12.4.2-v1242.log`](verification/upgrade-12.4.1-to-12.4.2-v1242.log) — plain `apt upgrade` pulls `olddeb-base` 12.4.2 and `fetch`
+- [`fetch-i386-v1242.log`](verification/fetch-i386-v1242.log) — i386 static `fetch` and logo
+- [`fetch-alias-amd64-v1242.log`](verification/fetch-alias-amd64-v1242.log) — amd64 `fetch` and the transitional `olddeb-fetch` package
+- [`SHA256SUMS-v12.4.2`](verification/SHA256SUMS-v12.4.2) — checksums of the six 12.4.2 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
 - [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions
 

@@ -1,0 +1,107 @@
+Please unlock disk crylukspass
+ptroot: 
+cryptsetup: cryptroot: set up successfully
+olddeb-root: recovering journal
+olddeb-root: clean, 42549/490560 files, 621782/1961472 blocks
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login:user
+ user
+Password: testpass
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+  Updates:           sudo apt update && sudo apt upgrade
+
+  User: user   (sudo asks for the password)
+  Docs: /usr/share/doc/olddeb/README.md
+
+Last login: Sat Dec  5 12:18:43 UTC 2026 on ttyS0
+[?2004huser@olddeb:~$ findmnt -no SOURCE,FSTYPE / ; lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT; echo TAG-layout-END
+findmnt -no SOURCE,FSTYPE / ; lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT; echo TAG-layout-END
+[?2004l/dev/mapper/cryptroot ext4
+NAME          TYPE  FSTYPE        SIZE MOUNTPOINT
+fd0           disk                  4K 
+sda           disk                  8G 
+├─sda1        part  ext4          512M /boot
+└─sda2        part  crypto_LUKS   7.5G 
+  └─cryptroot crypt ext4          7.5G /
+sr0           rom                1024M 
+zram0         disk              480.3M [SWAP]
+TAG-layout-END
+[?2004huser@olddeb:~$ sudo cryptsetup status cryptroot; echo TAG-cryptstatus-END
+sudo cryptsetup status cryptroot; echo TAG-cryptstatus-END
+[?2004l[sudo] password for user: testpass
+
+/dev/mapper/cryptroot is active and is in use.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 bits
+  key location: keyring
+  device:  /dev/sda2
+  sector size:  512
+  offset:  32768 sectors
+  size:    15691776 sectors
+  mode:    read/write
+TAG-cryptstatus-END
+[?2004huser@olddeb:~$ cat /etc/crypttab; grep -E 'cryptroot|sda1' /etc/fstab; echo TAG-fstab-END
+cat /etc/crypttab; grep -E 'cryptroot|sda1' /etc/fstab; echo TAG-fstab-END
+[?2004lcryptroot UUID=b91ac37f-bbd7-441b-9294-db17a173b812 none luks
+/dev/mapper/cryptroot  /      ext4  errors=remount-ro  0  1
+TAG-fstab-END
+[?2004huser@olddeb:~$ grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+[?2004l  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+TAG-motd-END
+[?2004huser@olddeb:~$ systemctl is-enabled ssh 2>&1; systemctl is-enabled olddeb-firewall 2>&1; echo TAG-services-END
+systemctl is-enabled ssh 2>&1; systemctl is-enabled olddeb-firewall 2>&1; echo TAG-services-END
+[?2004ldisabled
+enabled
+TAG-services-END
+[?2004huser@olddeb:~$ sudo cryptsetup luksDump /dev/sda2 | grep -E 'Version|PBKDF|Cipher|UUID'; echo TAG-luksdump-END
+sudo cryptsetup luksDump /dev/sda2 | grep -E 'Version|PBKDF|Cipher|UUID'; echo TAG-luksdump-END
+[?2004lVersion:       	2
+UUID:          	b91ac37f-bbd7-441b-9294-db17a173b812
+	Cipher:     aes-xts-plain64
+	Cipher key: 512 bits
+	PBKDF:      pbkdf2
+TAG-luksdump-END
+[?2004huser@olddeb:~$ sudo dd if=/dev/sda2 bs=1M count=1 2>/dev/null | head -c 6 | od -An -c; echo TAG-rawheader-END
+sudo dd if=/dev/sda2 bs=1M count=1 2>/dev/null | head -c 6 | od -An -c; echo TAG-rawheader-END
+[?2004l   L   U   K   S 272 276
+TAG-rawheader-END
+[?2004huser@olddeb:~$ sudo grep -E '^[[:space:]]*linux' /boot/grub/grub.cfg | head -2; echo TAG-grub-END
+sudo grep -E '^[[:space:]]*linux' /boot/grub/grub.cfg | head -2; echo TAG-grub-END
+[?2004l	linux	/vmlinuz-6.1.0-57-amd64 root=UUID=d9c2109f-53af-495a-a8a5-f48651222d02 ro  quiet console=tty0 console=ttyS0,115200
+		linux	/vmlinuz-6.1.0-57-amd64 root=UUID=d9c2109f-53af-495a-a8a5-f48651222d02 ro  quiet console=tty0 console=ttyS0,115200
+TAG-grub-END
+[?2004huser@olddeb:~$ sudo lsinitramfs /boot/initrd.img-* 2>/dev/null | grep -E 'cryptsetup|dm-crypt|aes' | head -8; echo TAG-initramfs-END
+sudo lsinitramfs /boot/initrd.img-* 2>/dev/null | grep -E 'cryptsetup|dm-crypt|aes' | head -8; echo TAG-initramfs-END
+[?2004lusr/lib/cryptsetup
+usr/lib/cryptsetup/askpass
+usr/lib/cryptsetup/functions
+usr/lib/modules/6.1.0-57-amd64/kernel/arch/x86/crypto/aegis128-aesni.ko
+usr/lib/modules/6.1.0-57-amd64/kernel/arch/x86/crypto/aesni-intel.ko
+usr/lib/modules/6.1.0-57-amd64/kernel/arch/x86/crypto/camellia-aesni-avx-x86_64.ko
+usr/lib/modules/6.1.0-57-amd64/kernel/arch/x86/crypto/camellia-aesni-avx2.ko
+usr/lib/modules/6.1.0-57-amd64/kernel/crypto/aes_ti.ko
+TAG-initramfs-END
+[?2004huser@olddeb:~$ fetch --version; dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; echo TAG-packages-END
+fetch --version; dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; echo TAG-packages-END
+[?2004l-bash: fetch: command not found
+install ok installed 12.4.1
+[1mdpkg-query:[0m no packages found matching olddeb-fetch
+TAG-packages-END
+[?2004huser@olddeb:~$ sudo poweroff

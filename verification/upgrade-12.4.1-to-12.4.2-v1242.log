@@ -1,0 +1,114 @@
+Please unlock disk cryptrootlukspass
+: 
+cryptsetup: cryptroot: set up successfully
+olddeb-root: clean, 42549/490560 files, 603087/1961472 blocks
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: testpass
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+  Updates:           sudo apt update && sudo apt upgrade
+
+  User: user   (sudo asks for the password)
+  Docs: /usr/share/doc/olddeb/README.md
+
+Last login: Sat Dec  5 12:27:05 UTC 2026 on ttyS0
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Status} ${Version}\n' olddeb-base; test -e /etc/systemd/system/getty@tty1.service.d/autologin.conf && echo autologin-present || echo autologin-absent; echo TAG-before-END
+dpkg-query -W -f='${Status} ${Version}\n' olddeb-base; test -e /etc/systemd/system/getty@tty1.service.d/autologin.conf && echo autologin-present || echo autologin-absent; echo TAG-before-END
+[?2004linstall ok installed 12.4.1
+autologin-absent
+TAG-before-END
+[?2004huser@olddeb:~$ printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list && sudo apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/olddeb-local.list -o Dir::Etc::sourceparts=-; echo TAG-aptupdate-END
+printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list && sudo apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/olddeb-local.list -o Dir::Etc::sourceparts=-; echo TAG-aptupdate-END
+[?2004l[sudo] password for user: testpass
+
+deb [trusted=yes] http://10.0.2.2:8000 ./
+0% [Working]            Ign:1 http://10.0.2.2:8000 ./ InRelease
+0% [Working]0% [Working]0% [Working]0% [Working]            Ign:1 http://10.0.2.2:8000 ./ InRelease
+0% [Working]0% [Working]0% [Working]0% [Working]0% [Working]0% [Working]            Ign:1 http://10.0.2.2:8000 ./ InRelease
+0% [Working]            Get:2 http://10.0.2.2:8000 ./ Release [922 B]
+0% [2 Release 0 B/922 B 0%]                           0% [Working]            Ign:3 http://10.0.2.2:8000 ./ Release.gpg
+38% [Working]             Get:4 http://10.0.2.2:8000 ./ Packages [2,604 B]
+38% [4 Packages 0 B/2,604 B 0%]                               97% [Working]97% [4 Packages store 0 B]                          100% [Working]              Fetched 3,526 B in 3s (1,115 B/s)
+Reading package lists... 0%Reading package lists... 0%Reading package lists... 1%Reading package lists... 1%Reading package lists... 1%Reading package lists... Done
+TAG-aptupdate-END
+[?2004huser@olddeb:~$ apt-cache policy olddeb-base olddeb-fetch; echo TAG-policy-END
+apt-cache policy olddeb-base olddeb-fetch; echo TAG-policy-END
+[?2004lolddeb-base:
+  Installed: 12.4.1
+  Candidate: 12.4.2
+  Version table:
+     12.4.2 500
+        500 http://10.0.2.2:8000 ./ Packages
+ *** 12.4.1 500
+        500 http://10.0.2.2:8000 ./ Packages
+        100 /var/lib/dpkg/status
+olddeb-fetch:
+  Installed: (none)
+  Candidate: 2.3.0+olddeb2
+  Version table:
+     2.3.0+olddeb2 500
+        500 http://10.0.2.2:8000 ./ Packages
+TAG-policy-END
+[?2004huser@olddeb:~$ sudo apt-get -y upgrade -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/olddeb-local.list -o Dir::Etc::sourceparts=-; echo TAG-upgrade-END
+sudo apt-get -y upgrade -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/olddeb-local.list -o Dir::Etc::sourceparts=-; echo TAG-upgrade-END
+[?2004lReading package lists... 0%Reading package lists... 100%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+Calculating upgrade... 0%Calculating upgrade... 50%Calculating upgrade... Done
+The following packages will be upgraded:
+  olddeb-base
+1 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Need to get 881 kB of archives.
+After this operation, 2,331 kB of additional disk space will be used.
+0% [Working]            Get:1 http://10.0.2.2:8000 ./ olddeb-base 12.4.2 [881 kB]
+0% [1 olddeb-base 0 B/881 kB 0%]                                100% [Working]              Fetched 881 kB in 0s (9,107 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 37477 files and directories currently installed.)
+Preparing to unpack .../olddeb-base_12.4.2_all.deb ...
+Unpacking olddeb-base (12.4.2) over (12.4.1) ...
+Setting up olddeb-base (12.4.2) ...
+TAG-upgrade-END
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; echo TAG-after-END
+dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; echo TAG-after-END
+[?2004linstall ok installed 12.4.2
+unknown ok not-installed 
+TAG-after-END
+[?2004huser@olddeb:~$ fetch --version; fetch --benchmark --frames 3 | tail -2; echo TAG-fetch-END
+fetch --version; fetch --benchmark --frames 3 | tail -2; echo TAG-fetch-END
+[?2004lfetch 2.3.0 "Overclocked ASCII" (x86_64, Linux)
+7599.36 FPS, 0.131590 ms/frame
+Canvas: 60x19, points: 2362, bytes: 4288, final-frame checksum: dcace6e0
+TAG-fetch-END
+[?2004huser@olddeb:~$ grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+[?2004l  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+TAG-motd-END
+[?2004huser@olddeb:~$ test -e /etc/systemd/system/getty@tty1.service.d/autologin.conf && echo autologin-present || echo autologin-absent; echo TAG-autologin-END
+test -e /etc/systemd/system/getty@tty1.service.d/autologin.conf && echo autologin-present || echo autologin-absent; echo TAG-autologin-END
+[?2004lautologin-absent
+TAG-autologin-END
+[?2004huser@olddeb:~$ apt-cache policy olddeb-base olddeb-fetch | grep -E '^[a-z]|Installed|Candidate'; echo TAG-candidates-END
+apt-cache policy olddeb-base olddeb-fetch | grep -E '^[a-z]|Installed|Candidate'; echo TAG-candidates-END
+[?2004lolddeb-base:
+  Installed: 12.4.2
+  Candidate: 12.4.2
+olddeb-fetch:
+  Installed: (none)
+  Candidate: 2.3.0+olddeb2
+TAG-candidates-END
+[?2004huser@olddeb:~$ sudo poweroff
