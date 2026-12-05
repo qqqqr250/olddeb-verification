@@ -35,6 +35,7 @@ artifacts.
 | Encrypted boot + public upgrade | installed disk, unlock at the initramfs prompt, public GitHub Pages repo | passphrase unlocks the root; plain `apt upgrade` installs `olddeb-base` 12.4.2 with `fetch`; MOTD reports LUKS |
 | 12.4.1 → 12.4.2 upgrade | installed encrypted system, local 12.4.2 repo | plain `apt upgrade` installs `olddeb-base` 12.4.2 with `fetch`; MOTD and autologin setting preserved |
 | fetch, amd64 + i386 (12.4.2) | live ISOs, 12.4.2 packages | static binaries run; `fetch --version`/benchmark work; transitional `olddeb-fetch` still installs |
+| PCManFM (12.4.3) | amd64 live ISO, local 12.4.3 repo | `olddeb-desktop` 12.4.3 pulls `pcmanfm` 1.3.2 + libfm/GTK2; the desktop entry validates with `MimeType=inode/directory` |
 
 ## Logs
 
@@ -87,6 +88,8 @@ artifacts.
 - [`fetch-i386-v1242.log`](verification/fetch-i386-v1242.log) — i386 static `fetch` and logo
 - [`fetch-alias-amd64-v1242.log`](verification/fetch-alias-amd64-v1242.log) — amd64 `fetch` and the transitional `olddeb-fetch` package
 - [`SHA256SUMS-v12.4.2`](verification/SHA256SUMS-v12.4.2) — checksums of the six 12.4.2 packages
+- [`pcmanfm-1243.log`](verification/pcmanfm-1243.log) — 12.4.3 upgrade on the live ISO; PCManFM install and desktop entry
+- [`SHA256SUMS-v12.4.3`](verification/SHA256SUMS-v12.4.3) — checksums of the six 12.4.3 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
 - [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions
 
