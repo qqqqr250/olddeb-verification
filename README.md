@@ -35,7 +35,7 @@ artifacts.
 | Encrypted boot + public upgrade | installed disk, unlock at the initramfs prompt, public GitHub Pages repo | passphrase unlocks the root; plain `apt upgrade` installs `olddeb-base` 12.4.2 with `fetch`; MOTD reports LUKS |
 | 12.4.1 → 12.4.2 upgrade | installed encrypted system, local 12.4.2 repo | plain `apt upgrade` installs `olddeb-base` 12.4.2 with `fetch`; MOTD and autologin setting preserved |
 | fetch, amd64 + i386 (12.4.2) | live ISOs, 12.4.2 packages | static binaries run; `fetch --version`/benchmark work; transitional `olddeb-fetch` still installs |
-| PCManFM (12.4.3) | amd64 live ISO, local 12.4.3 repo | `olddeb-desktop` 12.4.3 pulls `pcmanfm` 1.3.2 + libfm/GTK2; the desktop entry validates with `MimeType=inode/directory` |
+| PCManFM (12.4.3) | amd64 live ISO, public repo | plain `sudo apt update && sudo apt upgrade` installs `olddeb-desktop` 12.4.3 and `pcmanfm` 1.3.2 + libfm/GTK2; after a session restart the launcher shows it with the Adwaita `system-file-manager` icon |
 
 ## Logs
 
@@ -88,7 +88,9 @@ artifacts.
 - [`fetch-i386-v1242.log`](verification/fetch-i386-v1242.log) — i386 static `fetch` and logo
 - [`fetch-alias-amd64-v1242.log`](verification/fetch-alias-amd64-v1242.log) — amd64 `fetch` and the transitional `olddeb-fetch` package
 - [`SHA256SUMS-v12.4.2`](verification/SHA256SUMS-v12.4.2) — checksums of the six 12.4.2 packages
-- [`pcmanfm-1243.log`](verification/pcmanfm-1243.log) — 12.4.3 upgrade on the live ISO; PCManFM install and desktop entry
+- [`pcmanfm-1243.log`](verification/pcmanfm-1243.log) — 12.4.3 install on the live ISO; PCManFM packages and desktop entry
+- [`aptupgrade-1243.log`](verification/aptupgrade-1243.log) — the exact `sudo apt update && sudo apt upgrade` flow installs PCManFM
+- [`aptupgrade-1243-launcher.png`](verification/aptupgrade-1243-launcher.png) — launcher after the upgrade, PCManFM with its icon
 - [`SHA256SUMS-v12.4.3`](verification/SHA256SUMS-v12.4.3) — checksums of the six 12.4.3 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
 - [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions
