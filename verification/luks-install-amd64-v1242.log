@@ -1,0 +1,264 @@
+/init: line 1487: can't open /tmp/custom_mounts.list: no such file
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: live
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ wget -q -O /tmp/olddeb-base_12.4.2_all.deb http://10.0.2.2:8000/olddeb-base_12.4.2_all.deb && wget -q -O /tmp/olddeb-fetch.deb http://10.0.2.2:8000/olddeb-fetch_2.3.0+olddeb1_amd64.deb && sudo dpkg -i /tmp/olddeb-fetch.deb /tmp/olddeb-base_12.4.2_all.deb; echo TAG-pkg-END
+wget -q -O /tmp/olddeb-base_12.4.2_all.deb http://10.0.2.2:8000/olddeb-base_12.4.2_all.deb && wget -q -O /tmp/olddeb-fetch.deb http://10.0.2.2:8000/olddeb-fetch_2.3.0+olddeb1_amd64.deb && sudo dpkg -i /tmp/olddeb-fetch.deb /tmp/olddeb-base_12.4.2_all.deb; echo TAG-pkg-END
+[?2004lSelecting previously unselected package olddeb-fetch.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 37276 files and directories currently installed.)
+Preparing to unpack /tmp/olddeb-fetch.deb ...
+Unpacking olddeb-fetch (2.3.0+olddeb1) ...
+Preparing to unpack .../tmp/olddeb-base_12.4.2_all.deb ...
+Unpacking olddeb-base (12.4.2) over (12.4.1) ...
+Setting up olddeb-fetch (2.3.0+olddeb1) ...
+Setting up olddeb-base (12.4.2) ...
+TAG-pkg-END
+[?2004huser@olddeb:~$ fetch --version; fetch --benchmark --frames 3 | tail -2; echo TAG-fetch-END
+fetch --version; fetch --benchmark --frames 3 | tail -2; echo TAG-fetch-END
+[?2004lfetch 2.3.0 "Overclocked ASCII" (x86_64, Linux)
+8259.41 FPS, 0.121074 ms/frame
+Canvas: 60x19, points: 2362, bytes: 4288, final-frame checksum: dcace6e0
+TAG-fetch-END
+[?2004huser@olddeb:~$ sudo install-to-disk
+sudo install-to-disk
+[?2004l[1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[2;2H┌────────────────────────────┤ OldDeb installer ├────────────────────────────┐[3;2H│ Select the disk to install OldDeb on.[38C│[4;2H│[76C│[5;2H│ ALL DATA ON THE SELECTED DISK WILL BE ERASED.[30C│[6;2H│[76C│[7;2H│[27C[1m[7msda 8G  QEMU HARDDISK[28C[m(B│[8;2H│[76C│[9;2H│[76C│[10;2H│[76C│[11;2H│[76C│[12;2H│[76C│[13;2H│[76C│[14;2H│[76C│[15;2H│[76C│[16;2H│[76C│[17;2H│[76C│[18;2H│[76C│[19;2H│[76C│[20;2H│[76C│[21;2H│[20C<Ok>[24C<Cancel>[20C│[22;2H│[76C│[23;2H└────────────────────────────────────────────────────────────────────────────┘[7;30H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[7;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[8;11H│ Type ERASE to confirm formatting /dev/sda:[15C│ERASE[9;11H│[58C│[10;11H│ ________________________________________________________ │[11;11H│[58C│[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[58C│[16;11H│[14C<Ok>[18C<Cancel>[14C│[17;11H│[58C│[18;11H└──────────────────────────────────────────────────────────┘[10;13HERASE[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│ Hostname:[48C│[10;11H│[58C│[11;11H│ olddeb__________________________________________________ │[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[14C<Ok>[18C<Cancel>[14C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[11;19H[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│ New password for user 'testpassuser':[28C│[10;11H│[58C│[11;11H│ ________________________________________________________ │[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[14C<Ok>[18C<Cancel>[14C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[11;13H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│ Repeat password:[testpass41C│[10;11H│[58C│[11;11H│ ________________________________________________________ │[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[14C<Ok>[18C<Cancel>[14C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[11;13H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[7;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[8;6H│[68C│[9;6H│ Start the desktop	 automatically at boot?[27C│[10;6H│[68C│[11;6H│ This enables automatic login on tty1 and starts the graphical[6C│[12;6H│ session. Ctrl+Alt+F2 still gives a console.[24C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H│[18C[7m<Yes>[21C[m(B<No>[20C│[17;6H│[68C│[18;6H└────────────────────────────────────────────────────────────────────┘[16;26H<Yes>[21C[7m<No>[20C[16;52H[?25h[24;1H[m(B[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│[58C│[10;11H│ Enable the SSH	 server on boot?[27C│[11;11H│[58C│[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[15C[7m<Yes>[18C[m(B<No>[16C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[15;28H<Yes>[18C[7m<No>[16C[15;51H[?25h[24;1H[m(B[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[5;4H┌──────────────────────────┤ OldDeb installer ├──────────────────────────┐[6;4H│[72C│[7;4H│ Encrypt the disk with LUKS?[44C│[8;4H│[72C│[9;4H│ /boot stays unencrypted so GRUB can load the kernel; the rest of the   │[10;4H│ system is encrypted and asks for a passphrase at every boot.[11C│[11;4H│[72C│[12;4H│ The passphrase is separate from the user password.[21C│[13;4H│[72C│[14;4H│[72C│[15;4H│[72C│[16;4H│[72C│[17;4H│[72C│[18;4H│[19C[7m<Yes>[22C[m(B<No>[22C│[19;4H│[72C│[20;4H└────────────────────────────────────────────────────────────────────────┘[18;25H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;9H┌─────────────────────┤ OldDeb installer ├─────────────────────┐[9;9H│ Encryption passphrase (alukspasssked at every boot):[17C│[10;9H│[62C│[11;9H│ ____________________________________________________________ │[12;9H│[62C│[13;9H│[62C│[14;9H│[62C│[15;9H│[15C<Ok>[19C<Cancel>[16C│[16;9H│[62C│[17;9H└──────────────────────────────────────────────────────────────┘[11;11H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;9H┌─────────────────────┤ OldDeb installer ├─────────────────────┐[9;9H│ Repeat the encryption passphrase:[2lukspass8C│[10;9H│[62C│[11;9H│ ____________________________________________________________ │[12;9H│[62C│[13;9H│[62C│[14;9H│[62C│[15;9H│[15C<Ok>[19C<Cancel>[16C│[16;9H│[62C│[17;9H└──────────────────────────────────────────────────────────────┘[11;11H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[7;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[8;6H│[68C│[9;6H│ Encryption needs the cryptsetup package.[27C│[10;6H│[68C│[11;6H│ Install it now from the network?[35C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H│[18C[7m<Yes>[21C[m(B<No>[20C│[17;6H│[68C│[18;6H└────────────────────────────────────────────────────────────────────┘[16;26H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Installing cryptsetup ...[42C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Partitioning /dev/sda ...[42C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Formatting /dev/sda1 and the encrypted root ...[20C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               mke2fs 1.47.0 (5-Feb-2023)
+mke2fs 1.47.0 (5-Feb-2023)
+[1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Copying the system to the encrypted root on /dev/sda2 (several[5C│[12;6H│ minutes) ...[55C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Installing encryption support in the installed system ...[10C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Building the initramfs for the encrypted root ...[18C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               Installing for i386-pc platform.
+Installation finished. No error reported.
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.1.0-57-amd64
+Found initrd image: /boot/initrd.img-6.1.0-57-amd64
+done
+[1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[7;5H┌─────────────────────────┤ OldDeb installer ├─────────────────────────┐[8;5H│[70C│[9;5H│ Installation complete. The 	disk will ask for the encryption[10C│[10;5H│ passphrase at boot.[50C│[11;5H│[70C│[12;5H│ Remove the live medium and reboot now?[31C│[13;5H│[70C│[14;5H│[70C│[15;5H│[70C│[16;5H│[19C[7m<Yes>[22C[m(B<No>[20C│[17;5H│[70C│[18;5H└──────────────────────────────────────────────────────────────────────┘[16;26H<Yes>[22C[7m<No>[20C[16;53H[?25h[24;1H[m(B[m(B                                                                               [?2004huser@olddeb:~$ lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT; echo TAG-layout-END
+lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT; echo TAG-layout-END
+[?2004lNAME   TYPE FSTYPE        SIZE MOUNTPOINT
+fd0    disk                 4K 
+loop0  loop squashfs    677.3M /usr/lib/live/mount/rootfs/filesystem.squashfs
+sda    disk                 8G 
+├─sda1 part ext4          512M 
+└─sda2 part crypto_LUKS   7.5G 
+sr0    rom  iso9660       735M /usr/lib/live/mount/medium
+zram0  disk             480.3M [SWAP]
+TAG-layout-END
+[?2004huser@olddeb:~$ sudo cryptsetup luksDump /dev/sda2 | grep -E 'Version|PBKDF|UUID'; echo TAG-luksdump-END
+sudo cryptsetup luksDump /dev/sda2 | grep -E 'Version|PBKDF|UUID'; echo TAG-luksdump-END
+[?2004lVersion:       	2
+UUID:          	b91ac37f-bbd7-441b-9294-db17a173b812
+	PBKDF:      pbkdf2
+TAG-luksdump-END
+[?2004huser@olddeb:~$ sudo cryptsetup open /dev/sda2 cryptroot <<<'lukspass' && sudo mkdir -p /mnt/check && sudo mount /dev/mapper/cryptroot /mnt/check && sudo mount /dev/sda1 /mnt/check/boot && grep -E 'cryptroot|sda1' /mnt/check/etc/fstab; cat /mnt/check/etc/crypttab; grep -E '^[[:space:]]*linux' /mnt/check/boot/grub/grub.cfg | head -2; sudo umount /mnt/check/boot /mnt/check; sudo cryptsetup close cryptroot; echo TAG-inspect-END
+sudo cryptsetup open /dev/sda2 cryptroot <<<'lukspass' && sudo mkdir -p /mnt/check && sudo mount /dev/mapper/cryptroot /mnt/check && sudo mount /dev/sda1 /mnt/check/boot && grep -E 'cryptroot|sda1' /mnt/check/etc/fstab; cat /mnt/check/etc/crypttab; grep -E '^[[:space:]]*linux' /mnt/check/boot/grub/grub.cfg | head -2; sudo umount /mnt/check/boot /mnt/check; sudo cryptsetup close cryptroot; echo TAG-inspect-END
+[?2004l/dev/mapper/cryptroot  /      ext4  errors=remount-ro  0  1
+cryptroot UUID=b91ac37f-bbd7-441b-9294-db17a173b812 none luks
+grep: /mnt/check/boot/grub/grub.cfg: Permission denied
+TAG-inspect-END
+[?2004huser@olddeb:~$ sudo poweroff
+Please unlock disk cryptroot: lukspass
+cryptsetup: cryptroot: set up successfully
+olddeb-root: clean, 42520/490560 files, 621756/1961472 blocks
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: testpass
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+  Updates:           sudo apt update && sudo apt upgrade
+
+  User: user   (sudo asks for the password)
+  Docs: /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ findmnt -no SOURCE,FSTYPE / ; lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT; echo TAG-mounted-END
+findmnt -no SOURCE,FSTYPE / ; lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT; echo TAG-mounted-END
+[?2004l/dev/mapper/cryptroot ext4
+NAME          TYPE  FSTYPE      MOUNTPOINT
+fd0           disk              
+sda           disk              
+├─sda1        part  ext4        /boot
+└─sda2        part  crypto_LUKS 
+  └─cryptroot crypt ext4        /
+sr0           rom               
+zram0         disk              [SWAP]
+TAG-mounted-END
+[?2004huser@olddeb:~$ sudo cryptsetup status cryptroot; echo TAG-cryptstatus-END
+sudo cryptsetup status cryptroot; echo TAG-cryptstatus-END
+[?2004l[sudo] password for user: /init: line 1487: can't open /tmp/custom_mounts.list: no such file
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login:user
+ user
+Password: live
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ wget -q -O /tmp/olddeb-base_12.4.2_all.deb http://10.0.2.2:8000/olddeb-base_12.4.2_all.deb && wget -q -O /tmp/olddeb-fetch.deb http://10.0.2.2:8000/olddeb-fetch_2.3.0+olddeb2_all.deb && sudo dpkg -i /tmp/olddeb-base_12.4.2_all.deb /tmp/olddeb-fetch.deb; echo TAG-pkg-END
+wget -q -O /tmp/olddeb-base_12.4.2_all.deb http://10.0.2.2:8000/olddeb-base_12.4.2_all.deb && wget -q -O /tmp/olddeb-fetch.deb http://10.0.2.2:8000/olddeb-fetch_2.3.0+olddeb2_all.deb && sudo dpkg -i /tmp/olddeb-base_12.4.2_all.deb /tmp/olddeb-fetch.deb; echo TAG-pkg-END
+[?2004l(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 37276 files and directories currently installed.)
+Preparing to unpack .../tmp/olddeb-base_12.4.2_all.deb ...
+Unpacking olddeb-base (12.4.2) over (12.4.1) ...
+Selecting previously unselected package olddeb-fetch.
+Preparing to unpack /tmp/olddeb-fetch.deb ...
+Unpacking olddeb-fetch (2.3.0+olddeb2) ...
+Setting up olddeb-base (12.4.2) ...
+Setting up olddeb-fetch (2.3.0+olddeb2) ...
+TAG-pkg-END
+[?2004huser@olddeb:~$ fetch --version; fetch --benchmark --frames 3 | tail -2; echo TAG-fetch-END
+fetch --version; fetch --benchmark --frames 3 | tail -2; echo TAG-fetch-END
+[?2004lfetch 2.3.0 "Overclocked ASCII" (x86_64, Linux)
+7616.09 FPS, 0.131301 ms/frame
+Canvas: 60x19, points: 2362, bytes: 4288, final-frame checksum: dcace6e0
+TAG-fetch-END
+[?2004huser@olddeb:~$ sudo install-to-disk
+sudo install-to-disk
+[?2004l[1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[2;2H┌────────────────────────────┤ OldDeb installer ├────────────────────────────┐[3;2H│ Select the disk to install OldDeb on.[38C│[4;2H│[76C│[5;2H│ ALL DATA ON THE SELECTED DISK WILL BE ERASED.[30C│[6;2H│[76C│[7;2H│[27C[1m[7msda 8G  QEMU HARDDISK[28C[m(B│[8;2H│[76C│[9;2H│[76C│[10;2H│[76C│[11;2H│[76C│[12;2H│[76C│[13;2H│[76C│[14;2H│[76C│[15;2H│[76C│[16;2H│[76C│[17;2H│[76C│[18;2H│[76C│[19;2H│[76C│[20;2H│[76C│[21;2H│[20C<Ok>[24C<Cancel>[20C│[22;2H│[76C│[23;2H└────────────────────────────────────────────────────────────────────────────┘[7;30H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[7;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[8;11H│ Type ERASE to confirm formattERASEing /dev/sda:[15C│[9;11H│[58C│[10;11H│ ________________________________________________________ │[11;11H│[58C│[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[58C│[16;11H│[14C<Ok>[18C<Cancel>[14C│[17;11H│[58C│[18;11H└──────────────────────────────────────────────────────────┘[10;13HERASE[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│ Hostname:[48C│[10;11H│[58C│[11;11H│ olddeb__________________________________________________ │[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[14C<Ok>[18C<Cancel>[14C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[11;19H[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│ New password for usertestpass 'user':[28C│[10;11H│[58C│[11;11H│ ________________________________________________________ │[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[14C<Ok>[18C<Cancel>[14C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[11;13H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│ Repeat password:[testpass41C│[10;11H│[58C│[11;11H│ ________________________________________________________ │[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[14C<Ok>[18C<Cancel>[14C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[11;13H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[7;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[8;6H│[68C│[9;6H│ Start the desktop automat	ically at boot?[27C│[10;6H│[68C│[11;6H│ This enables automatic login on tty1 and starts the graphical[6C│[12;6H│ session. Ctrl+Alt+F2 still gives a console.[24C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H│[18C[7m<Yes>[21C[m(B<No>[20C│[17;6H│[68C│[18;6H└────────────────────────────────────────────────────────────────────┘[16;26H<Yes>[21C[7m<No>[20C[16;52H[?25h[24;1H[m(B[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[8;11H┌───────────────────┤ OldDeb installer ├───────────────────┐[9;11H│[58C│[10;11H│ Enable the SSH	 server on boot?[27C│[11;11H│[58C│[12;11H│[58C│[13;11H│[58C│[14;11H│[58C│[15;11H│[15C[7m<Yes>[18C[m(B<No>[16C│[16;11H│[58C│[17;11H└──────────────────────────────────────────────────────────┘[15;28H<Yes>[18C[7m<No>[16C[15;51H[?25h[24;1H[m(B[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[5;4H┌──────────────────────────┤ OldDeb installer ├──────────────────────────┐[6;4H│[72C│[7;4H│ Encrypt the disk with LUKS?[44C│[8;4H│[72C│[9;4H│ /boot stays unencrypted so GRUB can load the kernel; the rest of the   │[10;4H│ system is encrypted and asks for a passphrase at every boot.[11C│[11;4H│[72C│[12;4H│ The passphrase is separate from the user password.[21C│[13;4H│[72C│[14;4H│[72C│[15;4H│[72C│[16;4H│[72C│[17;4H│[72C│[18;4H│[19C[7m<Yes>[22C[m(B<No>[22C│[19;4H│[72C│[20;4H└────────────────────────────────────────────────────────────────────────┘[18;25H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;9H┌─────────────────────┤ OldDeb installer ├─────────────────────┐[9;9H│ Encryption passphrase (asked at every boot):[17C│[10;9H│[62C│[lukspass11;9H│ ____________________________________________________________ │[12;9H│[62C│[13;9H│[62C│[14;9H│[62C│[15;9H│[15C<Ok>[19C<Cancel>[16C│[16;9H│[62C│[17;9H└──────────────────────────────────────────────────────────────┘[11;11H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[?25l[?25h[8;9H┌─────────────────────┤ OldDeb installer ├─────────────────────┐[9;9H│ Repeat the encryption passphrase:[28C│[10;9H│[62C│[11;9H│ ________________lukspass____________________________________________ │[12;9H│[62C│[13;9H│[62C│[14;9H│[62C│[15;9H│[15C<Ok>[19C<Cancel>[16C│[16;9H│[62C│[17;9H└──────────────────────────────────────────────────────────────┘[11;11H********[?25l[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[7;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[8;6H│[68C│[9;6H│ Encryption needs the cryptsetup package.[27C│[10;6H│[68C│[11;6H│ Install it now from the network?[35C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H│[18C[7m<Yes>[21C[m(B<No>[20C│[17;6H│[68C│[18;6H└────────────────────────────────────────────────────────────────────┘[16;26H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Installing cryptsetup ...[42C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Partitioning /dev/sda ...[42C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Formatting /dev/sda1 and the encrypted root ...[20C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               mke2fs 1.47.0 (5-Feb-2023)
+mke2fs 1.47.0 (5-Feb-2023)
+[1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Copying the system to the encrypted root on /dev/sda2 (several[5C│[12;6H│ minutes) ...[55C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Installing encryption support in the installed system ...[10C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               [1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[9;6H┌────────────────────────┤ OldDeb installer ├────────────────────────┐[10;6H│[68C│[11;6H│ Building the initramfs for the encrypted root ...[18C│[12;6H│[68C│[13;6H│[68C│[14;6H│[68C│[15;6H│[68C│[16;6H└────────────────────────────────────────────────────────────────────┘[11;8H[?25h[24;1H[m(B                                                                               Installing for i386-pc platform.
+Installation finished. No error reported.
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.1.0-57-amd64
+Found initrd image: /boot/initrd.img-6.1.0-57-amd64
+done
+[1;24r[4l)0[?25l[m(B[1;24r[H[J[1;1H[7;5H┌─────────────────────────┤ OldDeb installer ├─────────────────────────┐[8;5H│[70C│[9;5H│ Installation complete. Th	e disk will ask for the encryption[10C│[10;5H│ passphrase at boot.[50C│[11;5H│[70C│[12;5H│ Remove the live medium and reboot now?[31C│[13;5H│[70C│[14;5H│[70C│[15;5H│[70C│[16;5H│[19C[7m<Yes>[22C[m(B<No>[20C│[17;5H│[70C│[18;5H└──────────────────────────────────────────────────────────────────────┘[16;26H<Yes>[22C[7m<No>[20C[16;53H[?25h[24;1H[m(B[m(B                                                                               [?2004huser@olddeb:~$ lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT; echo TAG-layout-END
+lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT; echo TAG-layout-END
+[?2004lNAME   TYPE FSTYPE        SIZE MOUNTPOINT
+fd0    disk                 4K 
+loop0  loop squashfs    677.3M /usr/lib/live/mount/rootfs/filesystem.squashfs
+sda    disk                 8G 
+├─sda1 part ext4          512M 
+└─sda2 part crypto_LUKS   7.5G 
+sr0    rom  iso9660       735M /usr/lib/live/mount/medium
+zram0  disk             480.3M [SWAP]
+TAG-layout-END
+[?2004huser@olddeb:~$ sudo cryptsetup luksDump /dev/sda2 | grep -E 'Version|PBKDF|UUID'; echo TAG-luksdump-END
+sudo cryptsetup luksDump /dev/sda2 | grep -E 'Version|PBKDF|UUID'; echo TAG-luksdump-END
+[?2004lVersion:       	2
+UUID:          	36c30d36-b903-4661-97b2-954eac46d40b
+	PBKDF:      pbkdf2
+TAG-luksdump-END
+[?2004huser@olddeb:~$ sudo cryptsetup open /dev/sda2 cryptroot <<<'lukspass' && sudo mkdir -p /mnt/check && sudo mount /dev/mapper/cryptroot /mnt/check && sudo mount /dev/sda1 /mnt/check/boot && grep -E 'cryptroot|sda1' /mnt/check/etc/fstab; cat /mnt/check/etc/crypttab; grep -E '^[[:space:]]*linux' /mnt/check/boot/grub/grub.cfg | head -2; sudo umount /mnt/check/boot /mnt/check; sudo cryptsetup close cryptroot; echo TAG-inspect-END
+sudo cryptsetup open /dev/sda2 cryptroot <<<'lukspass' && sudo mkdir -p /mnt/check && sudo mount /dev/mapper/cryptroot /mnt/check && sudo mount /dev/sda1 /mnt/check/boot && grep -E 'cryptroot|sda1' /mnt/check/etc/fstab; cat /mnt/check/etc/crypttab; grep -E '^[[:space:]]*linux' /mnt/check/boot/grub/grub.cfg | head -2; sudo umount /mnt/check/boot /mnt/check; sudo cryptsetup close cryptroot; echo TAG-inspect-END
+[?2004l/dev/mapper/cryptroot  /      ext4  errors=remount-ro  0  1
+cryptroot UUID=36c30d36-b903-4661-97b2-954eac46d40b none luks
+grep: /mnt/check/boot/grub/grub.cfg: Permission denied
+TAG-inspect-END
+[?2004huser@olddeb:~$ sudo poweroff
+Please unlock disk clukspassryptroot: 
+cryptsetup: cryptroot: set up successfully
+olddeb-root: clean, 42520/490560 files, 621770/1961472 blocks
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login:user
+ user
+Password: testpass
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+  Updates:           sudo apt update && sudo apt upgrade
+
+  User: user   (sudo asks for the password)
+  Docs: /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ findmnt -no SOURCE,FSTYPE / ; lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT; echo TAG-mounted-END
+findmnt -no SOURCE,FSTYPE / ; lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT; echo TAG-mounted-END
+[?2004l/dev/mapper/cryptroot ext4
+NAME          TYPE  FSTYPE      MOUNTPOINT
+fd0           disk              
+sda           disk              
+├─sda1        part  ext4        /boot
+└─sda2        part  crypto_LUKS 
+  └─cryptroot crypt ext4        /
+sr0           rom               
+zram0         disk              [SWAP]
+TAG-mounted-END
+[?2004huser@olddeb:~$ sudo cryptsetup status cryptroot; echo TAG-cryptstatus-END
+sudo cryptsetup status cryptroot; echo TAG-cryptstatus-END
+[?2004l[sudo] password for user: testpass
+
+/dev/mapper/cryptroot is active and is in use.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 bits
+  key location: keyring
+  device:  /dev/sda2
+  sector size:  512
+  offset:  32768 sectors
+  size:    15691776 sectors
+  mode:    read/write
+TAG-cryptstatus-END
+[?2004huser@olddeb:~$ cat /etc/crypttab; grep -E 'cryptroot|sda1' /etc/fstab; echo TAG-crypttab-END
+cat /etc/crypttab; grep -E 'cryptroot|sda1' /etc/fstab; echo TAG-crypttab-END
+[?2004lcryptroot UUID=36c30d36-b903-4661-97b2-954eac46d40b none luks
+/dev/mapper/cryptroot  /      ext4  errors=remount-ro  0  1
+TAG-crypttab-END
+[?2004huser@olddeb:~$ grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+[?2004l  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+TAG-motd-END
+[?2004huser@olddeb:~$ systemctl is-enabled ssh 2>&1; systemctl is-enabled olddeb-firewall; echo TAG-services-END
+systemctl is-enabled ssh 2>&1; systemctl is-enabled olddeb-firewall; echo TAG-services-END
+[?2004ldisabled
+enabled
+TAG-services-END
+[?2004huser@olddeb:~$ sudo dd if=/dev/sda2 bs=1M count=1 2>/dev/null | head -c 6 | od -An -c; echo TAG-rawheader-END
+sudo dd if=/dev/sda2 bs=1M count=1 2>/dev/null | head -c 6 | od -An -c; echo TAG-rawheader-END
+[?2004l   L   U   K   S 272 276
+TAG-rawheader-END
+[?2004huser@olddeb:~$ sudo poweroff

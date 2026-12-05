@@ -1,0 +1,125 @@
+Please unlock disk crylukspass
+ptroot: 
+cryptsetup: cryptroot: set up successfully
+olddeb-root: clean, 42542/490560 files, 621787/1961472 blocks
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: testpass
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm)
+  --------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+  Updates:           sudo apt update && sudo apt upgrade
+
+  User: user   (sudo asks for the password)
+  Docs: /usr/share/doc/olddeb/README.md
+
+Last login: Sat Dec  5 13:02:50 UTC 2026 on ttyS0
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Status} ${Version}\n' olddeb-base; command -v fetch || echo fetch-not-installed; echo TAG-before-END
+dpkg-query -W -f='${Status} ${Version}\n' olddeb-base; command -v fetch || echo fetch-not-installed; echo TAG-before-END
+[?2004linstall ok installed 12.4.1
+fetch-not-installed
+TAG-before-END
+[?2004huser@olddeb:~$ cat /etc/apt/sources.list.d/olddeb.list; echo TAG-source-END
+cat /etc/apt/sources.list.d/olddeb.list; echo TAG-source-END
+[?2004ldeb [trusted=yes] https://qqqqr250.github.io/olddeb/repo ./
+TAG-source-END
+[?2004huser@olddeb:~$ sudo apt-get update; echo TAG-aptupdate-END
+sudo apt-get update; echo TAG-aptupdate-END
+[?2004l[sudo] password for user: testpass
+
+0% [Working]            Ign:1 https://qqqqr250.github.io/olddeb/repo ./ InRelease
+0% [Connecting to security.debian.org]                                      Ign:2 http://security.debian.org/debian-security bookworm-security InRelease
+                                      0% [Working]            Ign:3 http://deb.debian.org/debian bookworm InRelease
+0% [Working]            Ign:4 http://deb.debian.org/debian bookworm-updates InRelease
+0% [Working]0% [Working]0% [Working]0% [Working]            Ign:1 https://qqqqr250.github.io/olddeb/repo ./ InRelease
+0% [Working]0% [Working]0% [Working]            Ign:3 http://deb.debian.org/debian bookworm InRelease
+            Ign:2 http://security.debian.org/debian-security bookworm-security InRelease
+0% [Working]            Ign:4 http://deb.debian.org/debian bookworm-updates InRelease
+0% [Working]0% [Working]0% [Working]0% [Working]0% [Working]0% [Working]0% [Working]0% [Working]            Hit:3 http://deb.debian.org/debian bookworm InRelease
+0% [Waiting for headers] [Connected to qqqqr250.github.io (185.199.109.153)]                                                                            Hit:4 http://deb.debian.org/debian bookworm-updates InRelease
+0% [Waiting for headers] [Connected to qqqqr250.github.io (185.199.109.153)]                                                                            Ign:1 https://qqqqr250.github.io/olddeb/repo ./ InRelease
+                                                                            0% [Waiting for headers]0% [Waiting for headers] [Waiting for headers]0% [Waiting for headers] [Waiting for headers]                                              Hit:2 http://security.debian.org/debian-security bookworm-security InRelease
+                                              0% [Waiting for headers]                        Hit:5 https://qqqqr250.github.io/olddeb/repo ./ Release
+                        0% [Working]0% [Waiting for headers]                        Ign:6 https://qqqqr250.github.io/olddeb/repo ./ Release.gpg
+                        20% [Working]             Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 17%Reading package lists... 34%Reading package lists... 50%Reading package lists... 56%Reading package lists... 56%Reading package lists... 71%Reading package lists... 93%Reading package lists... 93%Reading package lists... 93%Reading package lists... 93%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 97%Reading package lists... 97%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+TAG-aptupdate-END
+[?2004huser@olddeb:~$ apt-cache policy olddeb-base olddeb-fetch; echo TAG-policy-END
+apt-cache policy olddeb-base olddeb-fetch; echo TAG-policy-END
+[?2004lolddeb-base:
+  Installed: 12.4.1
+  Candidate: 12.4.2
+  Version table:
+     12.4.2 500
+        500 https://qqqqr250.github.io/olddeb/repo ./ Packages
+ *** 12.4.1 500
+        500 https://qqqqr250.github.io/olddeb/repo ./ Packages
+        100 /var/lib/dpkg/status
+olddeb-fetch:
+  Installed: (none)
+  Candidate: 2.3.0+olddeb2
+  Version table:
+     2.3.0+olddeb2 500
+        500 https://qqqqr250.github.io/olddeb/repo ./ Packages
+TAG-policy-END
+[?2004huser@olddeb:~$ sudo apt-get -y upgrade; echo TAG-upgrade-END
+sudo apt-get -y upgrade; echo TAG-upgrade-END
+[?2004lReading package lists... 0%Reading package lists... 100%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+Calculating upgrade... 0%Calculating upgrade... 50%Calculating upgrade... Done
+The following packages will be upgraded:
+  libheif1 olddeb-base olddeb-browser olddeb-desktop olddeb-repo
+5 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Need to get 1,147 kB of archives.
+After this operation, 2,343 kB of additional disk space will be used.
+0% [Working]            Get:1 http://security.debian.org/debian-security bookworm-security/main amd64 libheif1 amd64 1.15.1-1+deb12u3 [228 kB]
+0% [1 libheif1 4,284 B/228 kB 2%] [Connected to qqqqr250.github.io (185.199.111                                                                               6% [1 libheif1 92.8 kB/228 kB 41%] [Waiting for headers]14% [1 libheif1 196 kB/228 kB 86%] [Waiting for headers]                                                        Get:2 https://qqqqr250.github.io/olddeb/repo ./ olddeb-base 12.4.2 [881 kB]
+14% [1 libheif1 204 kB/228 kB 89%] [2 olddeb-base 0 B/881 kB 0%]                                                                29% [2 olddeb-base 131 kB/881 kB 15%]43% [2 olddeb-base 328 kB/881 kB 37%]45% [2 olddeb-base 360 kB/881 kB 41%]50% [2 olddeb-base 426 kB/881 kB 48%]53% [2 olddeb-base 475 kB/881 kB 54%]55% [2 olddeb-base 508 kB/881 kB 58%]58% [2 olddeb-base 541 kB/881 kB 61%]63% [2 olddeb-base 617 kB/881 kB 70%]66% [2 olddeb-base 667 kB/881 kB 76%]69% [2 olddeb-base 699 kB/881 kB 79%]                               153 kB/s 1s71% [2 olddeb-base 732 kB/881 kB 83%]                               153 kB/s 1s72% [2 olddeb-base 749 kB/881 kB 85%]                               153 kB/s 1s74% [2 olddeb-base 781 kB/881 kB 89%]                               153 kB/s 0s77% [2 olddeb-base 814 kB/881 kB 92%]                               153 kB/s 0s80% [2 olddeb-base 857 kB/881 kB 97%]                               153 kB/s 0s85% [Working]                                                       153 kB/s 0s                                                                               Get:3 https://qqqqr250.github.io/olddeb/repo ./ olddeb-browser 12.4.2 [4,078 B]
+85% [3 olddeb-browser 0 B/4,078 B 0%]                               153 kB/s 0s90% [Waiting for headers]                                           153 kB/s 0s                                                                               Get:4 https://qqqqr250.github.io/olddeb/repo ./ olddeb-desktop 12.4.2 [32.1 kB]
+90% [4 olddeb-desktop 0 B/32.1 kB 0%]                               153 kB/s 0s96% [Working]                                                       153 kB/s 0s                                                                               Get:5 https://qqqqr250.github.io/olddeb/repo ./ olddeb-repo 12.4.2 [2,478 B]
+96% [5 olddeb-repo 0 B/2,478 B 0%]                                  153 kB/s 0s100% [Working]                                                      153 kB/s 0s                                                                               Fetched 1,147 kB in 10s (117 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 37477 files and directories currently installed.)
+Preparing to unpack .../libheif1_1.15.1-1+deb12u3_amd64.deb ...
+Unpacking libheif1:amd64 (1.15.1-1+deb12u3) over (1.15.1-1+deb12u2) ...
+Preparing to unpack .../olddeb-base_12.4.2_all.deb ...
+Unpacking olddeb-base (12.4.2) over (12.4.1) ...
+Preparing to unpack .../olddeb-browser_12.4.2_amd64.deb ...
+Unpacking olddeb-browser (12.4.2) over (12.4.1) ...
+Preparing to unpack .../olddeb-desktop_12.4.2_all.deb ...
+Unpacking olddeb-desktop (12.4.2) over (12.4.1) ...
+Preparing to unpack .../olddeb-repo_12.4.2_all.deb ...
+Unpacking olddeb-repo (12.4.2) over (12.4.1) ...
+Setting up olddeb-desktop (12.4.2) ...
+Setting up olddeb-browser (12.4.2) ...
+Helium 0.22.6.1 is already installed
+Setting up olddeb-repo (12.4.2) ...
+Setting up libheif1:amd64 (1.15.1-1+deb12u3) ...
+Setting up olddeb-base (12.4.2) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+Processing triggers for desktop-file-utils (0.26-1) ...
+TAG-upgrade-END
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; fetch --version; echo TAG-after-END
+dpkg-query -W -f='${Status} ${Version}\n' olddeb-base olddeb-fetch; fetch --version; echo TAG-after-END
+[?2004linstall ok installed 12.4.2
+unknown ok not-installed 
+fetch 2.3.0 "Overclocked ASCII" (x86_64, Linux)
+TAG-after-END
+[?2004huser@olddeb:~$ grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+grep -E 'Desktop:|SSH:|Encryption:' /etc/motd; echo TAG-motd-END
+[?2004l  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  SSH:               disabled (sudo systemctl start ssh)
+  Encryption:        LUKS (passphrase at boot)
+TAG-motd-END
+[?2004huser@olddeb:~$ sudo poweroff
