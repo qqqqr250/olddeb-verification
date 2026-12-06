@@ -37,6 +37,7 @@ artifacts.
 | fetch, amd64 + i386 (12.4.2) | live ISOs, 12.4.2 packages | static binaries run; `fetch --version`/benchmark work; transitional `olddeb-fetch` still installs |
 | PCManFM (12.4.3) | amd64 live ISO, public repo | plain `sudo apt update && sudo apt upgrade` installs `olddeb-desktop` 12.4.3 and `pcmanfm` 1.3.2 + libfm/GTK2; after a session restart the launcher shows it with the Adwaita `system-file-manager` icon |
 | Trash / GVFS (12.4.4) | amd64 live ISO, local 12.4.4 repo | plain `apt upgrade` installs `gvfs` + `gvfsd-trash`; `trash:///` lists discarded files, and PCManFM's Trash view loads without the "Operation not supported" error |
+| PCManFM helpers (12.4.5) | amd64 + i386 live ISOs, local 12.4.5 repo | plain `apt upgrade` installs `gvfs-backends`, `gvfs-fuse`, `lxpolkit`, `xarchiver`, `p7zip-full`, `xdg-user-dirs`; `archive://` and `network:///` list, Trash still works; USB stick auto-mounts at `/media/user/OLDTEST`, PCManFM shows it with a thumbnail; zip menu offers Extract; lxpolkit runs and the XDG folders are seeded into Places |
 
 ## Logs
 
@@ -96,6 +97,12 @@ artifacts.
 - [`trash-1243.log`](verification/trash-1243.log) — `trash:///` before and after installing `gvfs` on a 12.4.3 system
 - [`trash-1244.log`](verification/trash-1244.log) — 12.4.4 `apt upgrade` installs `gvfs`; `trash:///` lists a discarded file
 - [`trash-1244.png`](verification/trash-1244.png) — PCManFM showing the Trash can after the 12.4.4 upgrade
+- [`pcmanfm-1245-amd64.log`](verification/pcmanfm-1245-amd64.log) — 12.4.5: upgrade, archives, network, trash, USB mount, Places, thumbnails, extract menu
+- [`pcmanfm-1245-i386.log`](verification/pcmanfm-1245-i386.log) — the same upgrade and session checks on i386
+- [`pcmanfm-1245-home.png`](verification/pcmanfm-1245-home.png) — home window with the XDG folders in Places
+- [`pcmanfm-1245-mounted.png`](verification/pcmanfm-1245-mounted.png) — the USB stick under Places after mounting
+- [`pcmanfm-1245-usb.png`](verification/pcmanfm-1245-usb.png) — USB contents with the image thumbnail
+- [`pcmanfm-1245-menu.png`](verification/pcmanfm-1245-menu.png) — zip context menu with Xarchiver's extract entries
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
 - [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions

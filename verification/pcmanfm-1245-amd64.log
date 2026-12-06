@@ -1,0 +1,167 @@
+/init: line 1487: can't open /tmp/custom_mounts.list: no such file
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: live
+
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; echo TAG-source-END
+printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; echo TAG-source-END
+[?2004ldeb [trusted=yes] http://10.0.2.2:8000 ./
+TAG-source-END
+[?2004huser@olddeb:~$ sudo apt update 2>&1 | tail -3; apt-cache policy olddeb-desktop | head -6; echo TAG-policy-END
+sudo apt update 2>&1 | tail -3; apt-cache policy olddeb-desktop | head -6; echo TAG-policy-END
+[?2004lBuilding dependency tree...
+Reading state information...
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+olddeb-desktop:
+  Installed: 12.4.1
+  Candidate: 12.4.5
+  Version table:
+     12.4.5 500
+        500 http://10.0.2.2:8000 ./ Packages
+TAG-policy-END
+[?2004huser@olddeb:~$ sudo apt -y upgrade 2>&1 | tail -12; echo TAG-upgrade-END
+sudo apt -y upgrade 2>&1 | tail -12; echo TAG-upgrade-END
+[?2004lSetting up gvfs:amd64 (1.50.3-1+deb12u1) ...
+Setting up gvfs-backends (1.50.3-1+deb12u1) ...
+Setting up gvfs-fuse (1.50.3-1+deb12u1) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up polkitd (122-3) ...
+Creating group 'polkitd' with GID 997.
+Creating user 'polkitd' (polkit) with UID 997 and GID 997.
+Setting up pkexec (122-3) ...
+Setting up policykit-1 (122-3) ...
+Setting up lxpolkit (0.5.5-2+b1) ...
+Setting up olddeb-desktop (12.4.5) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+TAG-upgrade-END
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Package}\t${Version}\n' olddeb-desktop gvfs gvfs-backends gvfs-fuse lxpolkit xarchiver p7zip-full xdg-user-dirs | sort; echo TAG-versions-END
+dpkg-query -W -f='${Package}\t${Version}\n' olddeb-desktop gvfs gvfs-backends gvfs-fuse lxpolkit xarchiver p7zip-full xdg-user-dirs | sort; echo TAG-versions-END
+[?2004lgvfs	1.50.3-1+deb12u1
+gvfs-backends	1.50.3-1+deb12u1
+gvfs-fuse	1.50.3-1+deb12u1
+lxpolkit	0.5.5-2+b1
+olddeb-desktop	12.4.5
+p7zip-full	16.02+really26.02+dfsg-0+deb12u1
+xarchiver	1:0.5.4.20-2
+xdg-user-dirs	0.18-1
+TAG-versions-END
+[?2004huser@olddeb:~$ grep -n 'lxpolkit\|xdg-user-dirs-update' /etc/X11/xinit/xinitrc; command -v xarchiver lxpolkit xdg-user-dirs-update p7zip; echo TAG-xinitrc-tools-END
+grep -n 'lxpolkit\|xdg-user-dirs-update' /etc/X11/xinit/xinitrc; command -v xarchiver lxpolkit xdg-user-dirs-update p7zip; echo TAG-xinitrc-tools-END
+[?2004l33:if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+34:    xdg-user-dirs-update >/dev/null 2>&1 || true
+56:if command -v lxpolkit >/dev/null 2>&1; then
+57:    lxpolkit >/dev/null 2>&1 &
+/usr/bin/xarchiver
+/usr/bin/lxpolkit
+/usr/bin/xdg-user-dirs-update
+/usr/bin/p7zip
+TAG-xinitrc-tools-END
+[?2004huser@olddeb:~$ printf 'hello from archive\n' > /tmp/hello.txt && cd /tmp && rm -f archive-test.zip && zip -q archive-test.zip hello.txt && ls -l /tmp/archive-test.zip; echo TAG-zipmake-END
+printf 'hello from archive\n' > /tmp/hello.txt && cd /tmp && rm -f archive-test.zip && zip -q archive-test.zip hello.txt && ls -l /tmp/archive-test.zip; echo TAG-zipmake-END
+[?2004l-rw-r--r-- 1 user user 187 Dec  6 11:04 /tmp/archive-test.zip
+TAG-zipmake-END
+[?2004huser@olddeb:/tmp$ sudo apt-get -y install libglib2.0-bin xdotool >/dev/null 2>&1; command -v gio xdotool; echo TAG-tools-END
+sudo apt-get -y install libglib2.0-bin xdotool >/dev/null 2>&1; command -v gio xdotool; echo TAG-tools-END
+[?2004l/usr/bin/gio
+/usr/bin/xdotool
+TAG-tools-END
+[?2004huser@olddeb:/tmp$ gio mount 'archive://file%3A%2F%2F%2Ftmp%2Farchive-test.zip' 2>&1 | head -4; gio list 'archive://file%253A%252F%252F%252Ftmp%252Farchive-test.zip/' 2>&1 | head -5; pgrep -a gvfsd-archive | head -1; echo TAG-archive-list-END
+gio mount 'archive://file%3A%2F%2F%2Ftmp%2Farchive-test.zip' 2>&1 | head -4; gio list 'archive://file%253A%252F%252F%252Ftmp%252Farchive-test. zip/' 2>&1 | head -5; pgrep -a gvfsd-archive | head -1; echo TAG-archive-list-END
+[?2004lhello.txt
+3573 /usr/libexec/gvfsd-archive --spawner :1.2 /org/gtk/gvfs/exec_spaw/0
+TAG-archive-list-END
+[?2004huser@olddeb:/tmp$ systemctl is-active polkitd udisks2; pgrep -a polkitd | head -1; pgrep -a udisksd | head -1; echo TAG-polkit-END
+systemctl is-active polkitd udisks2; pgrep -a polkitd | head -1; pgrep -a udisksd | head -1; echo TAG-polkit-END
+[?2004linactive
+active
+3426 /usr/lib/polkit-1/polkitd --no-debug
+3435 /usr/libexec/udisks2/udisksd
+TAG-polkit-END
+[?2004huser@olddeb:/tmp$ timeout 60 gio list 'network:///' 2>&1 | head -12; echo TAG-network-list-END
+timeout 60 gio list 'network:///' 2>&1 | head -12; echo TAG-network-list-END
+[?2004lsmb-root
+TAG-network-list-END
+[?2004huser@olddeb:/tmp$ mkdir -p ~/t && echo hi > ~/t/a.txt && python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; Gio.File.new_for_path('$HOME/t/a.txt').trash(None); print('trash-ok')"; echo TAG-trash-move-END
+mkdir -p ~/t && echo hi > ~/t/a.txt && python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; Gio.File.new_for_path('$HOME/t/a.txt').trash(None); print('trash-ok')"; echo TAG-trash-move-END
+[?2004ltrash-ok
+TAG-trash-move-END
+[?2004huser@olddeb:/tmp$ python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; e=Gio.File.new_for_uri('trash:///').enumerate_children('standard::name',0,None); print('trash-list', [i.get_name() for i in e])"; echo TAG-trash-list-END
+python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; e=Gio.File.new_for_uri('trash:///').enumerate_children('standard::name',0,None); print('trash-list', [i.get_name() for i in e])"; echo TAG-trash-list-END
+[?2004ltrash-list ['a.txt']
+TAG-trash-list-END
+[?2004huser@olddeb:/tmp$ echo aW1wb3J0IGdpCmdpLnJlcXVpcmVfdmVyc2lvbignR2lvJywgJzIuMCcpCmZyb20gZ2kucmVwb3NpdG9yeSBpbXBvcnQgR2lvLCBHTGliCgptID0gR2lvLlZvbHVtZU1vbml0b3IuZ2V0KCkKdm9scyA9IFt2IGZvciB2IGluIG0uZ2V0X3ZvbHVtZXMoKSBpZiB2LmdldF9pZGVudGlmaWVyKCd1bml4LWRldmljZScpXQpmb3IgdiBpbiB2b2xzOgogICAgcHJpbnQoJ1ZPTCcsIHYuZ2V0X25hbWUoKSwgdi5nZXRfaWRlbnRpZmllcigndW5peC1kZXZpY2UnKSwKICAgICAgICAgICdjYW5tb3VudCcsIHYuY2FuX21vdW50KCkpCmNhbmQgPSBbdiBmb3IgdiBpbiB2b2xzIGlmIHYuZ2V0X2lkZW50aWZpZXIoJ3VuaXgtZGV2aWNlJykuc3RhcnRzd2l0aCgnL2Rldi9zZCcpXQppZiBub3QgY2FuZDoKICAgIHJhaXNlIFN5c3RlbUV4aXQoJ25vIFVTQiB2b2x1bWUgZm91bmQnKQp2ID0gY2FuZFswXQpsb29wID0gR0xpYi5NYWluTG9vcCgpCgoKZGVmIGRvbmUodm9sLCByZXN1bHQsIGRhdGE9Tm9uZSk6CiAgICB0cnk6CiAgICAgICAgcHJpbnQoJ01PVU5ULU9LJywgdm9sLm1vdW50X2ZpbmlzaChyZXN1bHQpKQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOgogICAgICAgIHByaW50KCdNT1VOVC1FUlInLCBlKQogICAgbG9vcC5xdWl0KCkKCgpkZWYgdGltZW91dCgpOgogICAgcHJpbnQoJ01PVU5ULVRJTUVPVVQnKQogICAgbG9vcC5xdWl0KCkKICAgIHJldHVybiBGYWxzZQoKCnYubW91bnQoR2lvLk1vdW50TW91bnRGbGFncy5OT05FLCBHaW8uTW91bnRPcGVyYXRpb24oKSwgTm9uZSwgZG9uZSkKR0xpYi50aW1lb3V0X2FkZF9zZWNvbmRzKDQ1LCB0aW1lb3V0KQpsb29wLnJ1bigpCmZvciBtbSBpbiBtLmdldF9tb3VudHMoKToKICAgIHIgPSBtbS5nZXRfcm9vdCgpCiAgICBwcmludCgnTU9VTlRFRCcsIHIuZ2V0X3VyaSgpIGlmIHIgZWxzZSBOb25lLAogICAgICAgICAgci5nZXRfcGF0aCgpIGlmIHIgZWxzZSBOb25lKQo= | base64 -d > /tmp/mount_usb.py; echo TAG-mountscript-put-END
+echo aW1wb3J0IGdpCmdpLnJlcXVpcmVfdmVyc2lvbignR2lvJywgJzIuMCcpCmZyb20gZ2kucmVwb3NpdG9yeSBpbXBvcnQgR2lvLCBHTGliCgptID0gR2lvLlZvbHVtZU1vbml0b3IuZ2V0KCkKdm9scyA9IFt2IGZvciB2IGluIG0uZ2V0X3ZvbHVtZXMoKSBpZiB2LmdldF9pZGVudGlmaWVyKCd1bml4LWRldmljZScpXQpmb3IgdiBpbiB2b2xzOgogICAgcHJpbnQoJ1ZPTCcsIHYuZ2V0X25hbWUoKSwgdi5nZXRfaWRlbnRpZmllcigndW5peC1kZXZpY2UnKSwKICAgICAgICAgICdjYW5tb3VudCcsIHYuY2FuX21vdW50KCkpCmNhbmQgPSBbdiBmb3IgdiBpbiB2b2xzIGlmIHYuZ2V0X2lkZW50aWZpZXIoJ3VuaXgtZGV2aWNlJykuc3RhcnRzd2l0aCgnL2Rldi9zZCcpXQppZiBub3QgY2FuZDoKICAgIHJhaXNlIFN5c3RlbUV4aXQoJ25vIFVTQiB2b2x1bWUgZm91bmQnKQp2ID0gY2FuZFswXQpsb29wID0gR0xpYi5NYWluTG9vcCgpCgoKZGVmIGRvbmUodm9sLCByZXN1bHQsIGRhdGE9Tm9uZSk6CiAgICB0cnk6CiAgICAgICAgcHJpbnQoJ01PVU5ULU9LJywgdm9sLm1vdW50X2ZpbmlzaChyZXN1bHQpKQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOgogICAgICAgIHByaW50KCdNT1VOVC1FUlInLCBlKQogICAgbG9vcC5xdWl0KCkKCgpkZWYgdGltZW91dCgpOgogICAgcHJpbnQoJ01PVU5ULVRJTUVPVVQnKQogICAgbG9vcC5xdWl0KCkKICAgIHJldHVybiBGYWxzZQoKCnYubW91bnQoR2lvLk1vdW50TW91bnRGbGFncy5OT05FLCBHaW8uTW91bnRPcGVyYXRpb24oKSwgTm9uZSwgZG9uZSkKR0xpYi50aW1lb3V0X2FkZF9zZWNvbmRzKDQ1LCB0aW1lb3V0KQpsb29wLnJ1bigpCmZvciBtbSBpbiBtLmdldF9tb3VudHMoKToKICAgIHIgPSBtbS5nZXRfcm9vdCgpCiAgICBwcmludCgnTU9VTlRFRCcsIHIuZ2V0X3VyaSgpIGlmIHIgZWxzZSBOb25lLAogICAgICAgICAgci5nZXRfcGF0aCgpIGlmIHIgZWxzZSBOb25lKQo= | base64 -d > /tmp/mount_usb.py; echo TAG-mountscript-put-END
+[?2004lTAG-mountscript-put-END
+[?2004huser@olddeb:/tmp$ echo IyEvYmluL3NoCiMgUnVucyBpbnNpZGUgdGhlIFggc2Vzc2lvbiAodHR5MSwgdGhlIGFjdGl2ZSBzZWF0KSBzbyBHVkZTL1VEaXNrczIgc2VlIHRoZQojIHNhbWUgc2Vzc2lvbiBQQ01hbkZNIHVzZXMuCnNsZWVwIDUKcGNtYW5mbSAiJEhPTUUiID4vdG1wL3BjbWFuZm0taG9tZS5sb2cgMj4mMSAmCmk9MAp3aGlsZSBbICIkaSIgLWx0IDMwIF07IGRvCiAgICBESVNQTEFZPTowIHhkb3Rvb2wgc2VhcmNoIC0tbmFtZSAnXnVzZXIkJyA+L2Rldi9udWxsIDI+JjEgJiYgYnJlYWsKICAgIGk9JCgoaSArIDEpKQogICAgc2xlZXAgMQpkb25lCnNsZWVwIDIKdG91Y2ggL3RtcC9ob21lLXJlYWR5CiMgTGVhdmUgdGhlIGhvbWUgd2luZG93IGFsb25lIGJyaWVmbHkgc28gdGhlIHRlc3QgaGFybmVzcyBjYW4gc2NyZWVuc2hvdCBpdAojIGJlZm9yZSB0aGUgcmVtb3ZhYmxlIHZvbHVtZSBpcyBtb3VudGVkIGFuZCBhIHNlY29uZCB0YWIgb3BlbnMuCnNsZWVwIDYKcHl0aG9uMyAvdG1wL21vdW50X3VzYi5weSA+L3RtcC9tb3VudC5sb2cgMj4mMQp0b3VjaCAvdG1wL21vdW50LWRvbmUKc2xlZXAgMgpwY21hbmZtIC9tZWRpYS91c2VyL09MRFRFU1QgPi90bXAvcGNtYW5mbS11c2IubG9nIDI+JjEgJgpzbGVlcCA4CnRvdWNoIC90bXAvdXNiLXJlYWR5Cg== | base64 -d > /tmp/test-session.sh; echo TAG-sessionhook-put-END
+echo IyEvYmluL3NoCiMgUnVucyBpbnNpZGUgdGhlIFggc2Vzc2lvbiAodHR5MSwgdGhlIGFjdGl2ZSBzZWF0KSBzbyBHVkZTL1VEaXNrczIgc2VlIHRoZQojIHNhbWUgc2Vzc2lvbiBQQ01hbkZNIHVzZXMuCnNsZWVwIDUKcGNtYW5mbSAiJEhPTUUiID4vdG1wL3BjbWFuZm0taG9tZS5sb2cgMj4mMSAmCmk9MAp3aGlsZSBbICIkaSIgLWx0IDMwIF07IGRvCiAgICBESVNQTEFZPTowIHhkb3Rvb2wgc2VhcmNoIC0tbmFtZSAnXnVzZXIkJyA+L2Rldi9udWxsIDI+JjEgJiYgYnJlYWsKICAgIGk9JCgoaSArIDEpKQogICAgc2xlZXAgMQpkb25lCnNsZWVwIDIKdG91Y2ggL3RtcC9ob21lLXJlYWR5CiMgTGVhdmUgdGhlIGhvbWUgd2luZG93IGFsb25lIGJyaWVmbHkgc28gdGhlIHRlc3QgaGFybmVzcyBjYW4gc2NyZWVuc2hvdCBpdAojIGJlZm9yZSB0aGUgcmVtb3ZhYmxlIHZvbHVtZSBpcyBtb3VudGVkIGFuZCBhIHNlY29uZCB0YWIgb3BlbnMuCnNsZWVwIDYKcHl0aG9uMyAvdG1wL21vdW50X3VzYi5weSA+L3RtcC9tb3VudC5sb2cgMj4mMQp0b3VjaCAvdG1wL21vdW50LWRvbmUKc2xlZXAgMgpwY21hbmZtIC9tZWRpYS91c2VyL09MRFRFU1QgPi90bXAvcGNtYW5mbS11c2IubG9nIDI+JjEgJgpzbGVlcCA4CnRvdWNoIC90bXAvdXNiLXJlYWR5Cg== | base64 -d > /tmp/test-session.sh; echo TAG-sessionhook-put-END
+[?2004lTAG-sessionhook-put-END
+[?2004huser@olddeb:/tmp$ chmod 0755 /tmp/test-session.sh && sudo sed -i '/^exec deshell/i /tmp/test-session.sh \&' /etc/X11/xinit/xinitrc && tail -4 /etc/X11/xinit/xinitrc; echo TAG-hook-END
+chmod 0755 /tmp/test-session.sh && sudo sed -i '/^exec deshell/i /tmp/test-session.sh \&' /etc/X11/xinit/xinitrc && tail -4 /etc/X11/xinit/xinitrc; echo TAG-hook-END
+[?2004ldone
+
+/tmp/test-session.sh &
+exec deshell
+TAG-hook-END
+[?2004huser@olddeb:/tmp$ for i in $(seq 1 90); do [ -e /tmp/home-ready ] && break; sleep 1; done; ls /tmp/home-ready 2>&1; pgrep -x Xorg >/dev/null && echo X-RUNNING || echo X-DOWN; cat ~/.config/gtk-3.0/bookmarks 2>&1; echo TAG-home-ready-END
+for i in $(seq 1 90); do [ -e /tmp/home-ready ] && break; sleep 1; done; ls /tmp/home-ready 2>&1; pgrep -x Xorg >/dev/null && echo X-RUNNING || echo X-DOWN; cat ~/.config/gtk-3.0/bookmarks 2>&1; echo TAG-home-ready-END
+[?2004l/tmp/home-ready
+X-RUNNING
+file:///home/user/Documents Documents
+file:///home/user/Downloads Downloads
+file:///home/user/Music Music
+file:///home/user/Pictures Pictures
+file:///home/user/Videos Videos
+TAG-home-ready-END
+[?2004huser@olddeb:/tmp$ for i in $(seq 1 90); do [ -e /tmp/mount-done ] && break; sleep 1; done; cat /tmp/mount.log 2>&1; ls -l /media/user/OLDTEST 2>&1; echo TAG-mount-END
+for i in $(seq 1 90); do [ -e /tmp/mount-done ] && break; sleep 1; done; cat /tmp/mount.log 2>&1; ls -l /media/user/OLDTEST 2>&1; echo TAG-mount-END
+[?2004lVOL OLDTEST /dev/sda canmount False
+VOL Floppy Disk /dev/fd0 canmount True
+MOUNT-ERR g-io-error-quark: Device /dev/sda is already mounted at `/media/user/OLDTEST'.
+ (0)
+MOUNTED file:///media/user/OLDTEST /media/user/OLDTEST
+total 36
+-rw-rw-r-- 1 user user    19 Dec  6 10:23 archived.txt
+-rw-rw-r-- 1 user user   193 Dec  6 10:23 archive-test.zip
+-rw-rw-r-- 1 user user    25 Dec  6 10:23 hello.txt
+drwx------ 2 root root 16384 Dec  6 10:23 lost+found
+-rw-rw-r-- 1 user user  6226 Dec  6 10:23 photo.png
+TAG-mount-END
+[?2004huser@olddeb:/tmp$ cat /media/user/OLDTEST/hello.txt 2>&1; echo TAG-usb-files-END
+cat /media/user/OLDTEST/hello.txt 2>&1; echo TAG-usb-files-END [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004lhello from the USB stick
+TAG-usb-files-END
+[?2004huser@olddeb:/tmp$ for i in $(seq 1 60); do [ -e /tmp/usb-ready ] && break; sleep 1; done; DISPLAY=:0 xdotool search --name OLDTEST 2>&1 | tail -2; tail -3 /tmp/pcmanfm-usb.log 2>/dev/null; echo TAG-usb-ready-END
+for i in $(seq 1 60); do [ -e /tmp/usb-ready ] && break; sleep 1; done; DISPLAY=:0 xdotool search --name OLDTEST 2>&1 | tail -2; tail -3 /tmp/pcmanfm-usb.log 2>/dev/null; echo TAG-usb-ready-END
+[?2004l10485763
+TAG-usb-ready-END
+[?2004huser@olddeb:/tmp$ pgrep -a lxpolkit | head -1; ls -d ~/Documents ~/Downloads ~/Pictures ~/Videos ~/Music 2>&1; echo TAG-session-END
+pgrep -a lxpolkit | head -1; ls -d ~/Documents ~/Downloads ~/Pictures ~/Videos ~/Music 2>&1; echo TAG-session-END
+[?2004l3680 lxpolkit
+/home/user/Documents  /home/user/Music	   /home/user/Videos
+/home/user/Downloads  /home/user/Pictures
+TAG-session-END
+[?2004huser@olddeb:/tmp$ W=$(DISPLAY=:0 xdotool search --name OLDTEST | tail -1); echo win=$W; [ -n "$W" ] || exit 0; DISPLAY=:0 xdotool mousemove --window $W 400 135 click 3; sleep 2; echo menu-sent; echo TAG-ctxmenu-END
+W=$(DISPLAY=:0 xdotool search --name OLDTEST | tail -1); echo win=$W; [ -n "$W" ] || exit 0; DISPLAY=:0 xdotool mousemove --window $W 400 135 click 3; sleep 2; echo menu-sent; echo TAG-ctxmenu-END
+[?2004lwin=10485763
+menu-sent
+TAG-ctxmenu-END
+[?2004huser@olddeb:/tmp$ sudo poweroff
