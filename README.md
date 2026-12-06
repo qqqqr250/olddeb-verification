@@ -36,6 +36,7 @@ artifacts.
 | 12.4.1 → 12.4.2 upgrade | installed encrypted system, local 12.4.2 repo | plain `apt upgrade` installs `olddeb-base` 12.4.2 with `fetch`; MOTD and autologin setting preserved |
 | fetch, amd64 + i386 (12.4.2) | live ISOs, 12.4.2 packages | static binaries run; `fetch --version`/benchmark work; transitional `olddeb-fetch` still installs |
 | PCManFM (12.4.3) | amd64 live ISO, public repo | plain `sudo apt update && sudo apt upgrade` installs `olddeb-desktop` 12.4.3 and `pcmanfm` 1.3.2 + libfm/GTK2; after a session restart the launcher shows it with the Adwaita `system-file-manager` icon |
+| Trash / GVFS (12.4.4) | amd64 live ISO, local 12.4.4 repo | plain `apt upgrade` installs `gvfs` + `gvfsd-trash`; `trash:///` lists discarded files, and PCManFM's Trash view loads without the "Operation not supported" error |
 
 ## Logs
 
@@ -92,6 +93,10 @@ artifacts.
 - [`aptupgrade-1243.log`](verification/aptupgrade-1243.log) — the exact `sudo apt update && sudo apt upgrade` flow installs PCManFM
 - [`aptupgrade-1243-launcher.png`](verification/aptupgrade-1243-launcher.png) — launcher after the upgrade, PCManFM with its icon
 - [`SHA256SUMS-v12.4.3`](verification/SHA256SUMS-v12.4.3) — checksums of the six 12.4.3 packages
+- [`trash-1243.log`](verification/trash-1243.log) — `trash:///` before and after installing `gvfs` on a 12.4.3 system
+- [`trash-1244.log`](verification/trash-1244.log) — 12.4.4 `apt upgrade` installs `gvfs`; `trash:///` lists a discarded file
+- [`trash-1244.png`](verification/trash-1244.png) — PCManFM showing the Trash can after the 12.4.4 upgrade
+- [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
 - [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions
 

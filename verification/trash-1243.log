@@ -1,0 +1,78 @@
+/init: line 1487: can't open /tmp/custom_mounts.list: no such file
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password:live
+ 
+Linux olddeb 6.1.0-57-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) x86_64
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Helium
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ sudo apt update >/dev/null && sudo apt -y install olddeb-desktop 2>&1 | tail -2; echo TAG-install-END
+sudo apt update >/dev/null && sudo apt -y install olddeb-desktop 2>&1 | tail -2; echo TAG-install-END
+[?2004l
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Processing triggers for shared-mime-info (2.2-1) ...
+Processing triggers for desktop-file-utils (0.26-1) ...
+TAG-install-END
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Status} ${Version}\n' olddeb-desktop pcmanfm gvfs; echo TAG-pkgs-END
+dpkg-query -W -f='${Status} ${Version}\n' olddeb-desktop pcmanfm gvfs; echo TAG-pkgs-END
+[?2004lunknown ok not-installed 
+install ok installed 12.4.3
+install ok installed 1.3.2-1
+TAG-pkgs-END
+[?2004huser@olddeb:~$ mkdir -p ~/t && echo hi > ~/t/a.txt && python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; Gio.File.new_for_path('$HOME/t/a.txt').trash(None); print('trash-ok')"; echo TAG-trash-move-nogvfs-END
+mkdir -p ~/t && echo hi > ~/t/a.txt && python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; Gio.File.new_for_path('$HOME/t/a.txt').trash(None); print('trash-ok')"; echo TAG-trash-move-nogvfs-END
+[?2004ltrash-ok
+TAG-trash-move-nogvfs-END
+[?2004huser@olddeb:~$ ls -l ~/.local/share/Trash/files 2>&1; cat ~/.local/share/Trash/info/*.trashinfo 2>&1; echo TAG-trashdir-nogvfs-END
+ls -l ~/.local/share/Trash/files 2>&1; cat ~/.local/share/Trash/info/*.trashinfo 2>&1; echo TAG-trashdir-nogvfs-END
+[?2004ltotal 4
+-rw-r--r-- 1 user user 3 Dec  5 15:16 a.txt
+[Trash Info]
+Path=/home/user/t/a.txt
+DeletionDate=2026-12-05T15:16:46
+TAG-trashdir-nogvfs-END
+[?2004huser@olddeb:~$ python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; e=Gio.File.new_for_uri('trash:///').enumerate_children('standard::name',0,None); print('trash-list', [i.get_name() for i in e])"; echo TAG-trash-list-nogvfs-END
+python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; e=Gio.File.new_for_uri('trash:///').enumerate_children('standard::name',0,None); print('trash-list', [i.get_name() for i in e])"; echo TAG-trash-list-nogvfs-END
+[?2004lTraceback (most recent call last):
+  File "<string>", line 1, in <module>
+gi.repository.GLib.GError: g-io-error-quark: Operation not supported (15)
+TAG-trash-list-nogvfs-END
+[?2004huser@olddeb:~$ apt-get -s install gvfs 2>/dev/null | tail -3; echo TAG-gvfs-size-END
+apt-get -s install gvfs 2>/dev/null | tail -3; echo TAG-gvfs-size-END
+[?2004lConf libbluray2 (1:1.3.4-1 Debian:12.15/oldstable [amd64])
+Conf gvfs-daemons (1.50.3-1+deb12u1 Debian:12.15/oldstable [amd64])
+Conf gvfs (1.50.3-1+deb12u1 Debian:12.15/oldstable [amd64])
+TAG-gvfs-size-END
+[?2004huser@olddeb:~$ sudo apt -y install gvfs 2>&1 | tail -3; echo TAG-gvfs-install-END
+sudo apt -y install gvfs 2>&1 | tail -3; echo TAG-gvfs-install-END
+[?2004lSetting up gvfs-libs:amd64 (1.50.3-1+deb12u1) ...
+Setting up gvfs-daemons (1.50.3-1+deb12u1) ...
+Setting up gvfs:amd64 (1.50.3-1+deb12u1) ...
+TAG-gvfs-install-END
+[?2004huser@olddeb:~$ echo hi2 > ~/t/b.txt && python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; Gio.File.new_for_path('$HOME/t/b.txt').trash(None); print('trash-ok')"; echo TAG-trash-move-gvfs-END
+echo hi2 > ~/t/b.txt && python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; Gio.File.new_for_path('$HOME/t/b.txt').trash(None); print('trash-ok')"; echo TAG-trash-move-gvfs-END
+[?2004ltrash-ok
+TAG-trash-move-gvfs-END
+[?2004huser@olddeb:~$ sleep 2; python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; e=Gio.File.new_for_uri('trash:///').enumerate_children('standard::name',0,None); print('trash-list', [i.get_name() for i in e])"; pgrep -a gvfsd-trash; echo TAG-trash-list-gvfs-END
+sleep 2; python3 -c "import gi; gi.require_version('Gio','2.0'); from gi.repository import Gio; e=Gio.File.new_for_uri('trash:///').enumerate_children('standard::name',0,None); print('trash-list', [i.get_name() for i in e])"; pgrep -a gvfsd-trash; echo TAG-trash-list-gvfs-END
+[?2004ltrash-list ['b.txt', 'a.txt']
+2102 /usr/libexec/gvfsd-trash --spawner :1.2 /org/gtk/gvfs/exec_spaw/0
+TAG-trash-list-gvfs-END
+[?2004huser@olddeb:~$ sudo poweroff
