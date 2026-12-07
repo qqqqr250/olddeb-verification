@@ -40,6 +40,7 @@ artifacts.
 | PCManFM helpers (12.4.5) | amd64 + i386 live ISOs, local 12.4.5 repo | plain `apt upgrade` installs `gvfs-backends`, `gvfs-fuse`, `lxpolkit`, `xarchiver`, `p7zip-full`, `xdg-user-dirs`; `archive://` and `network:///` list, Trash still works; USB stick auto-mounts at `/media/user/OLDTEST`, PCManFM shows it with a thumbnail; zip menu offers Extract; lxpolkit runs and the XDG folders are seeded into Places |
 | Languages (12.4.6) | amd64 + i386 live ISOs, local 12.4.6 repo | plain `apt upgrade` installs `locales-all` (502 locales), Noto Core/UI/CJK/emoji/mono and IBus; `olddeb-language de_DE.UTF-8 de` writes the locale and keyboard; the X session starts with `de_DE.UTF-8`, keyboard `de`, IBus (1424 engines) and PCManFM menus in German |
 | Settings (12.4.7) | amd64 + i386 live ISOs, local 12.4.7 repo | plain `apt upgrade` installs `olddeb-settings`, `policykit-1` and `systemd-timesyncd`; all six pages render with the packaged gear icon; the session's lxpolkit agent authorises `timedatectl set-timezone Europe/Berlin` through `pkexec`, and the clock switches to CET |
+| Display (12.4.7) | amd64 live ISO, local 12.4.7 repo | the Display page applied 1024x768 and wrote `~/.config/olddeb/display.conf`; reopening showed that mode and rotation selected; a left rotation survived an X restart through `xinitrc`; Reset to Automatic removed the file and restored 1280x800 |
 
 ## Logs
 
@@ -114,6 +115,8 @@ artifacts.
 - [`settings-1247-amd64-appearance.png`](verification/settings-1247-amd64-appearance.png) — the Appearance page: wallpaper, accent colour and panel controls
 - [`settings-1247-i386.log`](verification/settings-1247-i386.log) — the same upgrade and session checks on i386
 - [`settings-1247-i386.png`](verification/settings-1247-i386.png) — i386 Language page with the packaged icon
+- [`display-1247.log`](verification/display-1247.log) — amd64: apply 1024x768, reopen the page, save a left rotation, restart X, reset to automatic
+- [`display-1247.png`](verification/display-1247.png) — Display page with the saved 1024x768 mode and left rotation
 - [`SHA256SUMS-v12.4.7`](verification/SHA256SUMS-v12.4.7) — checksums of the six 12.4.7 packages
 - [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages

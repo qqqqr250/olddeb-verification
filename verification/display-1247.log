@@ -1,0 +1,131 @@
+qemu-system-x86_64 -m 2560 -smp 1 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-display-1247.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -cdrom /home/i/olddeb-test/release-v12.4-media/olddeb-12-amd64-desktop.iso -boot d
+
+##### source #####
+printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; echo TAG-source-END
+[?2004ldeb [trusted=yes] http://10.0.2.2:8000 ./
+TAG-source-END
+[?2004h
+
+##### policy #####
+sudo apt update 2>&1 | tail -2; apt-cache policy olddeb-desktop | head -4; echo TAG-policy-END
+[?2004lReading state information...
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+olddeb-desktop:
+  Installed: 12.4.1
+  Candidate: 12.4.7
+  Version table:
+TAG-policy-END
+[?2004h
+
+##### upgrade #####
+sudo apt -y upgrade > /tmp/up.log 2>&1; echo RC=$?; grep -E 'upgraded,|newly installed' /tmp/up.log | tail -2; tail -2 /tmp/up.log; echo TAG-upgrade-END
+[?2004lRC=0
+5 upgraded, 129 newly installed, 0 to remove and 0 not upgraded.
+Setting up olddeb-desktop (12.4.7) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+TAG-upgrade-END
+[?2004h
+
+##### packages #####
+dpkg-query -W -f='${Version}\n' olddeb-desktop; md5sum /usr/lib/olddeb/olddeb_settings/pages.py; echo TAG-packages-END
+[?2004l12.4.7
+34f1fe037b5591dc1c2bb96f31320f45  /usr/lib/olddeb/olddeb_settings/pages.py
+TAG-packages-END
+[?2004h
+
+##### session #####
+pgrep -af deshell | head -1; DISPLAY=:0 xrandr --query | head -2; echo TAG-session-END
+[?2004l3972 python3 -m deshell
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+TAG-session-END
+[?2004h
+
+##### write-/tmp/display-test.py #####
+echo CmltcG9ydCBnaQpnaS5yZXF1aXJlX3ZlcnNpb24oIkd0ayIsICIzLjAiKQpmcm9tIGdpLnJlcG9zaXRvcnkgaW1wb3J0IEd0awpHdGsuaW5pdChbXSkKZnJvbSBvbGRkZWJfc2V0dGluZ3MgaW1wb3J0IHN5c3RlbQpmcm9tIG9sZGRlYl9zZXR0aW5ncy5wYWdlcyBpbXBvcnQgRGlzcGxheVBhZ2UKCnBhZ2UgPSBEaXNwbGF5UGFnZSgpCm91dCA9IHBhZ2Uub3V0cHV0c1swXQpwcmludCgiT1VUUFVUIiwgb3V0WyJuYW1lIl0sIGZsdXNoPVRydWUpCnByaW50KCJDVVJSRU5UIiwgb3V0WyJjdXJyZW50Il0sIGZsdXNoPVRydWUpCnByaW50KCJNT0RFUyIsICIgIi5qb2luKG91dFsibW9kZXMiXVs6OF0pLCBmbHVzaD1UcnVlKQp0YXJnZXQgPSAiMTAyNHg3NjgiIGlmICIxMDI0eDc2OCIgaW4gb3V0WyJtb2RlcyJdIGVsc2Ugb3V0WyJtb2RlcyJdWzBdCnBhZ2UubW9kZS5zZXRfYWN0aXZlKG91dFsibW9kZXMiXS5pbmRleCh0YXJnZXQpKQpwYWdlLnJvdGF0ZS5zZXRfYWN0aXZlKDApCnBhZ2UuX2FwcGx5KE5vbmUpCnByaW50KCJTVEFUVVMiLCBwYWdlLnN0YXR1cy5nZXRfdGV4dCgpLCBmbHVzaD1UcnVlKQpwcmludCgiU0FWRUQiLCBzeXN0ZW0uZGlzcGxheV9zdGF0ZSgpLCBmbHVzaD1UcnVlKQpwcmludCgiTk9XIiwgc3lzdGVtLnhyYW5kcl9vdXRwdXRzKClbMF1bImN1cnJlbnQiXSwgZmx1c2g9VHJ1ZSkKCnJlb3BlbmVkID0gRGlzcGxheVBhZ2UoKQpwcmludCgiUkVPUEVOX01PREUiLCByZW9wZW5lZC5tb2RlLmdldF9hY3RpdmVfdGV4dCgpLCBmbHVzaD1UcnVlKQpwcmludCgiUkVPUEVOX1JPVCIsIHJlb3BlbmVkLnJvdGF0ZS5nZXRfYWN0aXZlX3RleHQoKSwgZmx1c2g9VHJ1ZSkKYXNzZXJ0IHJlb3BlbmVkLm1vZGUuZ2V0X2FjdGl2ZV90ZXh0KCkgPT0gdGFyZ2V0LCAibW9kZSBub3QgcHJlc2VsZWN0ZWQiCmFzc2VydCByZW9wZW5lZC5yb3RhdGUuZ2V0X2FjdGl2ZV90ZXh0KCkgPT0gIm5vcm1hbCIsICJyb3RhdGlvbiBub3Qgbm9ybWFsIgphc3NlcnQgc3lzdGVtLmRpc3BsYXlfc3RhdGUoKS5nZXQoIk1PREUiKSA9PSB0YXJnZXQsICJkaXNwbGF5LmNvbmYgbm90IHdyaXR0ZW4iCgpyZW9wZW5lZC5yb3RhdGUuc2V0X2FjdGl2ZSgxKSAgIyBsZWZ0CnJlb3BlbmVkLl9hcHBseShOb25lKQpzdGF0ZSA9IHN5c3RlbS5kaXNwbGF5X3N0YXRlKCkKcHJpbnQoIlJPVEFURURfU1RBVFVTIiwgcmVvcGVuZWQuc3RhdHVzLmdldF90ZXh0KCksIGZsdXNoPVRydWUpCnByaW50KCJST1RBVEVEX1NBVkVEIiwgc3RhdGUsIGZsdXNoPVRydWUpCnJvdGF0ZWQgPSBEaXNwbGF5UGFnZSgpCnByaW50KCJST1RBVEVEX1JFT1BFTiIsIHJvdGF0ZWQubW9kZS5nZXRfYWN0aXZlX3RleHQoKSwKICAgICAgcm90YXRlZC5yb3RhdGUuZ2V0X2FjdGl2ZV90ZXh0KCksIGZsdXNoPVRydWUpCmFzc2VydCByb3RhdGVkLnJvdGF0ZS5nZXRfYWN0aXZlX3RleHQoKSA9PSAibGVmdCIsICJyb3RhdGlvbiBub3QgcHJlc2VsZWN0ZWQiCmFzc2VydCBzdGF0ZS5nZXQoIlJPVEFURSIpID09ICJsZWZ0IiwgInJvdGF0aW9uIG5vdCBzYXZlZCIKcHJpbnQoIkRJU1BMQVktQVBQTFktT0siLCBmbHVzaD1UcnVlKQo= | base64 -d > /tmp/display-test.py; wc -l /tmp/display-test.py; echo TAG-write-/tmp/display-test.py-END
+[?2004l39 /tmp/display-test.py
+TAG-write-/tmp/display-test.py-END
+[?2004h
+
+##### display-test #####
+DISPLAY=:0 PYTHONPATH=/usr/lib/olddeb python3 /tmp/display-test.py; echo TAG-display-test-END
+[?2004l
+(display-test.py:4133): dbind-[1;33mWARNING[0m **: [34m08:57:49.514[0m: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+OUTPUT Virtual-1
+CURRENT 1280x800
+MODES 1280x800 1920x1080 1600x1200 1680x1050 1400x1050 1280x1024 1440x900 1280x960
+STATUS Virtual-1 set to 1024x768 (normal). Saved for the next login.
+SAVED {'OUTPUT': 'Virtual-1', 'MODE': '1024x768', 'ROTATE': 'normal'}
+NOW 1024x768
+REOPEN_MODE 1024x768
+REOPEN_ROT normal
+ROTATED_STATUS Virtual-1 set to 1024x768 (left). Saved for the next login.
+ROTATED_SAVED {'OUTPUT': 'Virtual-1', 'MODE': '1024x768', 'ROTATE': 'left'}
+ROTATED_REOPEN 1024x768 left
+DISPLAY-APPLY-OK
+TAG-display-test-END
+[?2004h
+
+##### open-display #####
+DISPLAY=:0 olddeb-settings display >/tmp/settings-display.log 2>&1 & sleep 4; pgrep -af 'python3 -m olddeb_settings display' | head -1; echo TAG-open-display-END
+[?2004l[1] 4153
+4153 python3 -m olddeb_settings display
+TAG-open-display-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/display-1247-page.png
+
+##### close-display #####
+pkill -f -- '-m olddeb_settings display' || true; sleep 1; cat /tmp/settings-display.log; echo TAG-close-display-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings display > /tmp/settings-display.log 2>&1
+
+(__main__.py:4153): dbind-WARNING **: 08:57:51.183: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-close-display-END
+[?2004h
+
+##### after-apply #####
+cat ~/.config/olddeb/display.conf; DISPLAY=:0 xrandr --query | grep -E '^(Virtual|HDMI|VGA|eDP|DP)'; echo TAG-after-apply-END
+[?2004lOUTPUT='Virtual-1'
+MODE='1024x768'
+ROTATE='left'
+Virtual-1 connected primary 768x1024+0+0 left (normal left inverted right x axis y axis) 325mm x 203mm
+TAG-after-apply-END
+[?2004h
+
+##### stop-x #####
+sudo pkill -x Xorg || true; sleep 6; pgrep -x Xorg || echo X-stopped; echo TAG-stop-x-END
+[?2004lX-stopped
+TAG-stop-x-END
+[?2004h
+
+##### restart-x #####
+pgrep -af deshell | head -1; DISPLAY=:0 xrandr --query | grep -E '^(Virtual|HDMI|VGA|eDP|DP)' | head -2; echo TAG-restart-x-END
+[?2004l4310 python3 -m deshell
+Virtual-1 connected primary 768x1024+0+0 left (normal left inverted right x axis y axis) 325mm x 203mm
+TAG-restart-x-END
+[?2004h
+
+##### write-/tmp/display-reset.py #####
+echo CmltcG9ydCBnaQpnaS5yZXF1aXJlX3ZlcnNpb24oIkd0ayIsICIzLjAiKQpmcm9tIGdpLnJlcG9zaXRvcnkgaW1wb3J0IEd0awpHdGsuaW5pdChbXSkKZnJvbSBvbGRkZWJfc2V0dGluZ3MgaW1wb3J0IHN5c3RlbQpmcm9tIG9sZGRlYl9zZXR0aW5ncy5wYWdlcyBpbXBvcnQgRGlzcGxheVBhZ2UKCnBhZ2UgPSBEaXNwbGF5UGFnZSgpCnBhZ2UuX3Jlc2V0KE5vbmUpCnByaW50KCJSRVNFVF9TVEFUVVMiLCBwYWdlLnN0YXR1cy5nZXRfdGV4dCgpLCBmbHVzaD1UcnVlKQpwcmludCgiUkVTRVRfU0FWRUQiLCBzeXN0ZW0uZGlzcGxheV9zdGF0ZSgpLCBmbHVzaD1UcnVlKQpwcmludCgiUkVTRVRfQ1VSUkVOVCIsIHN5c3RlbS54cmFuZHJfb3V0cHV0cygpWzBdWyJjdXJyZW50Il0sIGZsdXNoPVRydWUpCmFzc2VydCBzeXN0ZW0uZGlzcGxheV9zdGF0ZSgpID09IHt9LCAiZGlzcGxheS5jb25mIHN0aWxsIHByZXNlbnQiCnByaW50KCJESVNQTEFZLVJFU0VULU9LIiwgZmx1c2g9VHJ1ZSkK | base64 -d > /tmp/display-reset.py; wc -l /tmp/display-reset.py; echo TAG-write-/tmp/display-reset.py-END
+[?2004l15 /tmp/display-reset.py
+TAG-write-/tmp/display-reset.py-END
+[?2004h
+
+##### display-reset #####
+DISPLAY=:0 PYTHONPATH=/usr/lib/olddeb python3 /tmp/display-reset.py; echo TAG-display-reset-END
+[?2004l
+(display-reset.py:4443): dbind-[1;33mWARNING[0m **: [34m08:58:41.424[0m: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+RESET_STATUS Virtual-1 reset to its automatic mode.
+RESET_SAVED {}
+RESET_CURRENT 1280x800
+DISPLAY-RESET-OK
+TAG-display-reset-END
+[?2004h
+
+##### final #####
+test -e ~/.config/olddeb/display.conf && echo CONF-PRESENT || echo CONF-REMOVED; DISPLAY=:0 xrandr --query | grep -E '^(Virtual|HDMI|VGA|eDP|DP)' | head -2; echo TAG-final-END
+[?2004lCONF-REMOVED
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+TAG-final-END
+[?2004h
+
+display test finished
