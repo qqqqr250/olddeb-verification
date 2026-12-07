@@ -38,6 +38,7 @@ artifacts.
 | PCManFM (12.4.3) | amd64 live ISO, public repo | plain `sudo apt update && sudo apt upgrade` installs `olddeb-desktop` 12.4.3 and `pcmanfm` 1.3.2 + libfm/GTK2; after a session restart the launcher shows it with the Adwaita `system-file-manager` icon |
 | Trash / GVFS (12.4.4) | amd64 live ISO, local 12.4.4 repo | plain `apt upgrade` installs `gvfs` + `gvfsd-trash`; `trash:///` lists discarded files, and PCManFM's Trash view loads without the "Operation not supported" error |
 | PCManFM helpers (12.4.5) | amd64 + i386 live ISOs, local 12.4.5 repo | plain `apt upgrade` installs `gvfs-backends`, `gvfs-fuse`, `lxpolkit`, `xarchiver`, `p7zip-full`, `xdg-user-dirs`; `archive://` and `network:///` list, Trash still works; USB stick auto-mounts at `/media/user/OLDTEST`, PCManFM shows it with a thumbnail; zip menu offers Extract; lxpolkit runs and the XDG folders are seeded into Places |
+| Languages (12.4.6) | amd64 + i386 live ISOs, local 12.4.6 repo | plain `apt upgrade` installs `locales-all` (502 locales), Noto Core/UI/CJK/emoji/mono and IBus; `olddeb-language de_DE.UTF-8 de` writes the locale and keyboard; the X session starts with `de_DE.UTF-8`, keyboard `de`, IBus (1424 engines) and PCManFM menus in German |
 
 ## Logs
 
@@ -103,6 +104,11 @@ artifacts.
 - [`pcmanfm-1245-mounted.png`](verification/pcmanfm-1245-mounted.png) — the USB stick under Places after mounting
 - [`pcmanfm-1245-usb.png`](verification/pcmanfm-1245-usb.png) — USB contents with the image thumbnail
 - [`pcmanfm-1245-menu.png`](verification/pcmanfm-1245-menu.png) — zip context menu with Xarchiver's extract entries
+- [`language-1246-amd64.log`](verification/language-1246-amd64.log) — amd64: upgrade to 12.4.6, 502 locales, Noto fonts, IBus engines, German session
+- [`language-1246-amd64.png`](verification/language-1246-amd64.png) — amd64 desktop with PCManFM menus in German
+- [`language-1246-i386.log`](verification/language-1246-i386.log) — the same on i386
+- [`language-1246-i386.png`](verification/language-1246-i386.png) — i386 desktop with PCManFM menus in German
+- [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
 - [`MANIFEST-v12.4.txt`](verification/MANIFEST-v12.4.txt) — sizes and artifact descriptions

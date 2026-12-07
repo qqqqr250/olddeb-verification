@@ -1,0 +1,173 @@
+/init: line 1487: can't open /tmp/custom_mounts.list: no such file
+
+OldDeb 12 (bookworm)  olddeb  ttyS0
+olddeb login: user
+user
+Password: live
+
+Linux olddeb 6.1.0-57-686 #1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26) i686
+
+  OldDeb 12 (bookworm) -- live system
+  ------------------------------------
+
+  Desktop:           startx   (Openbox + deshell, needs 512 MB RAM)
+  Browser:           Firefox ESR
+  Install to disk:   sudo install-to-disk
+  Wi-Fi:             sudo wifi-connect "SSID" "password"
+  Network status:    ip -br a ; cat /etc/resolv.conf
+  SSH (disabled):    sudo systemctl start ssh
+  Firewall:          default-deny inbound (olddeb-firewall)
+  Low-RAM status:    sudo zramctl ; free -h
+
+  Live user: user / live   (passwordless sudo)
+  Docs:      /usr/share/doc/olddeb/README.md
+
+[?2004huser@olddeb:~$ printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; echo TAG-source-END
+printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; echo TAG-source-END
+[?2004ldeb [trusted=yes] http://10.0.2.2:8000 ./
+TAG-source-END
+[?2004huser@olddeb:~$ sudo apt update 2>&1 | tail -2; apt-cache policy olddeb-base | head -5; df -h / | tail -1; echo TAG-policy-END
+sudo apt update 2>&1 | tail -2; apt-cache policy olddeb-base | head -5; df -h / | tail -1; echo TAG-policy-END
+[?2004lReading state information...
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+olddeb-base:
+  Installed: 12.4.1
+  Candidate: 12.4.6
+  Version table:
+     12.4.6 500
+overlay         1.3G   84M  1.2G   7% /
+TAG-policy-END
+[?2004huser@olddeb:~$ sudo apt -y upgrade > /tmp/up.log 2>&1; echo RC=$?; grep -E 'upgraded,|newly installed|disk space|Need to get|After this operation' /tmp/up.log | tail -4; tail -4 /tmp/up.log; echo TAG-upgrade-END
+sudo apt -y upgrade > /tmp/up.log 2>&1; echo RC=$?; grep -E 'upgraded,|newly installed|disk space|Need to get|After this operation' /tmp/up.log | tail -4; tail -4 /tmp/up.log; echo TAG-upgrade-END
+[?2004lRC=0
+5 upgraded, 128 newly installed, 0 to remove and 0 not upgraded.
+Need to get 155 MB of archives.
+After this operation, 735 MB of additional disk space will be used.
+Setting up policykit-1 (122-3) ...
+Setting up lxpolkit (0.5.5-2+b1) ...
+Setting up olddeb-desktop (12.4.6) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+TAG-upgrade-END
+[?2004huser@olddeb:~$ dpkg-query -W -f='${Package}\t${Version}\n' olddeb-base olddeb-desktop locales-all fonts-noto-core fonts-noto-cjk | sort; echo TAG-versions-END
+dpkg-query -W -f='${Package}\t${Version}\n' olddeb-base olddeb-desktop locales-all fonts-noto-core fonts-noto-cjk | sort; echo TAG-versions-END
+[?2004lfonts-noto-cjk	1:20220127+repack1-1
+fonts-noto-core	20201225-1
+locales-all	2.36-9+deb12u14
+olddeb-base	12.4.6
+olddeb-desktop	12.4.6
+TAG-versions-END
+[?2004huser@olddeb:~$ locale -a | wc -l; locale -a | grep -Ei '^(de_DE|fr_FR|es_ES|ar_SA|hi_IN|th_TH|zh_CN|ja_JP|ru_RU)\.utf8$'; echo TAG-locales-END
+locale -a | wc -l; locale -a | grep -Ei '^(de_DE|fr_FR|es_ES|ar_SA|hi_IN|th_TH|zh_CN|ja_JP|ru_RU)\.utf8$'; echo TAG-locales-END
+[?2004l502
+ar_SA.utf8
+de_DE.utf8
+es_ES.utf8
+fr_FR.utf8
+ja_JP.utf8
+ru_RU.utf8
+th_TH.utf8
+zh_CN.utf8
+TAG-locales-END
+[?2004huser@olddeb:~$ for l in zh ar hi th ja ko el he ru; do printf '%-3s ' "$l"; fc-list :lang=$l | wc -l; done; echo TAG-fonts-END
+for l in zh ar hi th ja ko el he ru; do printf '%-3s ' "$l"; fc-list :lang=$l | wc -l; done; echo TAG-fonts-END
+[?2004lzh  30
+ar  16
+hi  6
+th  8
+ja  30
+ko  30
+el  124
+he  8
+ru  154
+TAG-fonts-END
+[?2004huser@olddeb:~$ olddeb-language --current; sudo olddeb-language xx_YY.UTF-8 us 2>&1 | tail -1; echo TAG-lang-invalid-END
+olddeb-language --current; sudo olddeb-language xx_YY.UTF-8 us 2>&1 | tail -1; echo TAG-lang-invalid-END
+[?2004llocale: en_US.UTF-8
+keyboard: us
+olddeb-language: locale xx_YY.UTF-8 is not installed; see olddeb-language --list
+TAG-lang-invalid-END
+[?2004huser@olddeb:~$ sudo olddeb-language de_DE.UTF-8 de; cat /etc/default/locale; grep -E 'XKBMODEL|XKBLAYOUT|XKBVARIANT' /etc/default/keyboard; LANG=de_DE.UTF-8 locale | head -3; LANG=de_DE.UTF-8 locale charmap; echo TAG-lang-set-END
+sudo olddeb-language de_DE.UTF-8 de; cat /etc/default/locale; grep -E 'XKBMODEL|XKBLAYOUT|XKBVARIANT' /etc/default/keyboard; LANG=de_DE.UTF-8 locale | head -3; LANG=de_DE.UTF-8 locale charmap; echo TAG-lang-set-END
+[?2004lLanguage: de_DE.UTF-8
+Keyboard: de
+
+The current terminal keeps its old language. Log out and log in again (or
+reboot) so the desktop and console use the new locale. The keyboard layout is
+applied immediately inside a running X session.
+
+IBus input methods start with the graphical session. Add or switch engines in
+IBus Preferences (ibus-setup).
+LANG=de_DE.UTF-8
+XKBMODEL="pc105"
+XKBLAYOUT="de"
+XKBVARIANT=""
+LANG=de_DE.UTF-8
+LANGUAGE=
+LC_CTYPE="de_DE.UTF-8"
+UTF-8
+TAG-lang-set-END
+[?2004huser@olddeb:~$ LANG=de_DE.UTF-8 pcmanfm --help 2>&1 | head -4; echo TAG-pcmanfm-de-END
+LANG=de_DE.UTF-8 pcmanfm --help 2>&1 | head -4; echo TAG-pcmanfm-de-END
+[?2004lUsage:
+  pcmanfm [OPTION…] [DATEI1, DATEI2, …]  
+
+Help Options:
+TAG-pcmanfm-de-END
+[?2004huser@olddeb:~$ sudo olddeb-language --list | head -3; sudo olddeb-language --list | tail -3; echo TAG-lang-list-END
+sudo olddeb-language --list | head -3; sudo olddeb-language --list | tail -3; echo TAG-lang-list-END
+[?2004lLocales:
+aa_DJ.utf8
+af_ZA.utf8
+
+Keyboard layouts:
+af al am ara at au az ba bd be bg br brai bt bw by ca cd ch cm cn custom cz de dk dz ee epo es et fi fo fr gb ge gh gn gr hr hu id ie il in iq ir is it jp jv ke kg kh kr kz la latam lk lt lv ma mao md me mk ml mm mn mt mv my ng nl no np ph pk pl pt ro rs ru se si sk sn sy tg th tj tm tr tw tz ua us uz vn za 
+TAG-lang-list-END
+[?2004huser@olddeb:~$ echo IyEvYmluL3NoCnNsZWVwIDUKewogICAgZWNobyAiTEFORz0kTEFORyIKICAgIGVjaG8gIkdUS19JTV9NT0RVTEU9JEdUS19JTV9NT0RVTEUiCiAgICBlY2hvICJRVF9JTV9NT0RVTEU9JFFUX0lNX01PRFVMRSIKICAgIGVjaG8gIlhNT0RJRklFUlM9JFhNT0RJRklFUlMiCiAgICBzZXR4a2JtYXAgLXF1ZXJ5CiAgICBsb2NhbGUgfCBoZWFkIC0zCn0gPiAvdG1wL3Nlc3Npb24tZW52LnR4dCAyPiYxCmlidXMgbGlzdC1lbmdpbmUgPiAvdG1wL2lidXMtZW5naW5lcy50eHQgMj4mMQpwY21hbmZtICIkSE9NRSIgPi90bXAvcGNtYW5mbS1kZS5sb2cgMj4mMSAmCnNsZWVwIDUKdG91Y2ggL3RtcC9zZXNzaW9uLXJlYWR5Cg== | base64 -d > /tmp/session-language.sh; chmod 0755 /tmp/session-language.sh; sudo sed -i '/^exec deshell/i /tmp/session-language.sh \&' /etc/X11/xinit/xinitrc; tail -3 /etc/X11/xinit/xinitrc; echo TAG-hook-END
+echo IyEvYmluL3NoCnNsZWVwIDUKewogICAgZWNobyAiTEFORz0kTEFORyIKICAgIGVjaG8gIkdUS19JTV9NT0RVTEU9JEdUS19JTV9NT0RVTEUiCiAgICBlY2hvICJRVF9JTV9NT0RVTEU9JFFUX0lNX01PRFVMRSIKICAgIGVjaG8gIlhNT0RJRklFUlM9JFhNT0RJRklFUlMiCiAgICBzZXR4a2JtYXAgLXF1ZXJ5CiAgICBsb2NhbGUgfCBoZWFkIC0zCn0gPiAvdG1wL3Nlc3Npb24tZW52LnR4dCAyPiYxCmlidXMgbGlzdC1lbmdpbmUgPiAvdG1wL2lidXMtZW5naW5lcy50eHQgMj4mMQpwY21hbmZtICIkSE9NRSIgPi90bXAvcGNtYW5mbS1kZS5sb2cgMj4mMSAmCnNsZWVwIDUKdG91Y2ggL3RtcC9zZXNzaW9uLXJlYWR5Cg== | base64 -d > /tmp/session-language.sh; chmod 0755 /tmp/session-language.sh; sudo sed -i '/^exec deshell/i /tmp/session-language.sh \&' /etc/X11/xinit/xinitrc; tail -3 /etc/X11/xinit/xinitrc; echo TAG-hook-END
+[?2004l
+/tmp/session-language.sh &
+exec deshell
+TAG-hook-END
+[?2004huser@olddeb:~$ export LANG=de_DE.UTF-8; echo exported-$LANG; echo TAG-export-END
+export LANG=de_DE.UTF-8; echo exported-$LANG; echo TAG-export-END [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004lexported-de_DE.UTF-8
+TAG-export-END
+[?2004huser@olddeb:~$ for i in $(seq 1 120); do [ -e /tmp/session-ready ] && break; sleep 1; done; cat /tmp/session-env.txt; echo ---; head -12 /tmp/ibus-engines.txt; pgrep -a ibus-daemon | head -1; pgrep -a pcmanfm | head -1; echo TAG-session-END
+for i in $(seq 1 120); do [ -e /tmp/session-ready ] && break; sleep 1; done; cat /tmp/session-env.txt; echo ---; head -12 /tmp/ibus-engines.txt; pgrep -a ibus-daemon | head -1; pgrep -a pcmanfm | head -1; echo TAG-session-END [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[KD
+[?2004lLANG=de_DE.UTF-8
+GTK_IM_MODULE=ibus
+QT_IM_MODULE=ibus
+XMODIFIERS=@im=ibus
+rules:      evdev
+model:      pc105
+layout:     de
+LANG=de_DE.UTF-8
+LANGUAGE=
+LC_CTYPE="de_DE.UTF-8"
+---
+
+(ibus list-engine:4218): IBUS-WARNING **: 05:15:50.814: Can not get stat of file /usr/share/xml/iso-codes/iso_639_3.xml
+Sprache: Sonstige
+  xkb:cm:qwerty:ass - Cameroon Multilingual (QWERTY, intl.)
+  xkb:cm:azerty:ass - Cameroon (AZERTY, intl.)
+Sprache: Sonstige
+  xkb:gh:akan:aka - Akan
+Sprache: Sonstige
+  xkb:us:haw:haw - Hawaiian
+Sprache: Sonstige
+  xkb:cm:qwerty:yas - Cameroon Multilingual (QWERTY, intl.)
+  xkb:cm:azerty:yas - Cameroon (AZERTY, intl.)
+4098 ibus-daemon -drx
+4231 pcmanfm /home/user
+TAG-session-END
+[?2004huser@olddeb:~$ grep -c . /tmp/ibus-engines.txt; grep -Ei 'pinyin|anthy|hangul|m17n' /tmp/ibus-engines.txt | head -6; echo TAG-engines-END
+grep -c . /tmp/ibus-engines.txt; grep -Ei 'pinyin|anthy|hangul|m17n' /tmp/ibus-engines.txt | head -6; echo TAG-engines-END
+[?2004l1424
+  m17n:sr:kbd - sr-kbd (m17n)
+  m17n:oj:phonetic - oj-phonetic (m17n)
+  m17n:hi:vedmata - hi-vedmata (m17n)
+  m17n:hi:inscript2 - hi-inscript2 (m17n)
+  m17n:hi:remington - hi-remington (m17n)
+  m17n:hi:typewriter - hi-typewriter (m17n)
+TAG-engines-END
+[?2004huser@olddeb:~$ sudo poweroff
