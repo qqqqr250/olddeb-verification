@@ -1,0 +1,234 @@
+qemu-system-x86_64 -m 2560 -smp 1 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-settings-1247.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -cdrom /home/i/olddeb-test/release-v12.4-media/olddeb-12-amd64-desktop.iso -boot d
+
+##### source #####
+printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; echo TAG-source-END
+[?2004ldeb [trusted=yes] http://10.0.2.2:8000 ./
+TAG-source-END
+[?2004h
+
+##### policy #####
+sudo apt update 2>&1 | tail -2; apt-cache policy olddeb-desktop | head -4; df -h / | tail -1; echo TAG-policy-END
+[?2004lReading state information...
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+olddeb-desktop:
+  Installed: 12.4.1
+  Candidate: 12.4.7
+  Version table:
+overlay         1.3G  165M  1.1G  14% /
+TAG-policy-END
+[?2004h
+
+##### upgrade #####
+sudo apt -y upgrade > /tmp/up.log 2>&1; echo RC=$?; grep -E 'upgraded,|newly installed' /tmp/up.log | tail -2; tail -3 /tmp/up.log; echo TAG-upgrade-END
+[?2004lRC=0
+5 upgraded, 129 newly installed, 0 to remove and 0 not upgraded.
+Setting up lxpolkit (0.5.5-2+b1) ...
+Setting up olddeb-desktop (12.4.7) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+TAG-upgrade-END
+[?2004h
+
+##### packages #####
+dpkg-query -W -f='${Package}\t${Version}\n' olddeb-base olddeb-desktop systemd-timesyncd policykit-1 | sort; command -v pkexec olddeb-settings; ls -l /usr/lib/olddeb/olddeb_settings | head -5; grep -c 'olddeb-settings' /usr/share/applications/olddeb-settings.desktop; echo TAG-packages-END
+[?2004lolddeb-base	12.4.7
+olddeb-desktop	12.4.7
+policykit-1	122-3
+systemd-timesyncd	252.39-1~deb12u2
+/usr/bin/pkexec
+/usr/bin/olddeb-settings
+total 56
+-rw-r--r-- 1 root root  4055 Dec  7 07:28 app.py
+-rw-r--r-- 1 root root    54 Dec  7 06:50 __init__.py
+-rw-r--r-- 1 root root   138 Dec  7 06:50 __main__.py
+-rw-r--r-- 1 root root 27668 Dec  7 07:12 pages.py
+2
+TAG-packages-END
+[?2004h
+
+##### installed #####
+grep -A3 'display.conf' /etc/X11/xinit/xinitrc | head -6; olddeb-settings --version 2>&1 | head -2; echo rc=$?; echo TAG-installed-END
+[?2004lif [ -r "$HOME/.config/olddeb/display.conf" ]; then
+    OUTPUT=""
+    MODE=""
+    ROTATE="normal"
+--
+    . "$HOME/.config/olddeb/display.conf"
+olddeb-settings 1.0.0
+rc=0
+TAG-installed-END
+[?2004h
+
+##### hook #####
+echo IyEvYmluL3NoCndoaWxlIFsgISAtZSAvdG1wL3BrZXhlYy1nbyBdOyBkbyBzbGVlcCAxOyBkb25lCnBrZXhlYyB0aW1lZGF0ZWN0bCBzZXQtdGltZXpvbmUgRXVyb3BlL0JlcmxpbiA+IC90bXAvcGtleGVjLWd1aS5sb2cgMj4mMQp0aW1lZGF0ZWN0bCBzaG93IC1wIFRpbWV6b25lIC0tdmFsdWUgPj4gL3RtcC9wa2V4ZWMtZ3VpLmxvZwp0b3VjaCAvdG1wL3BrZXhlYy1ndWktZG9uZQo= | base64 -d > /tmp/pkexec-hook.sh; chmod 0755 /tmp/pkexec-hook.sh; sudo sed -i '/^exec deshell/i /tmp/pkexec-hook.sh &' /etc/X11/xinit/xinitrc; tail -3 /etc/X11/xinit/xinitrc; echo TAG-hook-END
+[?2004l
+/tmp/pkexec-hook.sh &
+exec deshell
+TAG-hook-END
+[?2004h
+
+##### session #####
+pgrep -af deshell | head -2; pgrep -a lxpolkit | head -1; DISPLAY=:0 xrandr --query | grep -E 'connected|Screen' | head -4; DISPLAY=:0 python3 -c "import gi; gi.require_version('Gtk','3.0'); from gi.repository import Gtk; Gtk.init([]); t=Gtk.IconTheme.get_default(); print('settings icon:', t.has_icon('olddeb-settings'), t.lookup_icon('olddeb-settings', 48, 0).get_filename())"; echo TAG-session-END
+[?2004l3977 python3 -m deshell
+3994 lxpolkit
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+
+(-c:4150): dbind-[1;33mWARNING[0m **: [34m07:33:43.141[0m: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+settings icon: True /usr/share/icons/hicolor/scalable/apps/olddeb-settings.svg
+TAG-session-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-launcher.png
+
+##### open-language #####
+DISPLAY=:0 olddeb-settings language >/tmp/settings-language.log 2>&1 & sleep 1; pgrep -af 'python3 -m olddeb_settings' | head -1; echo TAG-open-language-END
+[?2004l[1] 4171
+4171 python3 -m olddeb_settings language
+TAG-open-language-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-language.png
+
+##### close-language #####
+pkill -f -- '-m olddeb_settings language' || true; sleep 1; echo TAG-close-language-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings language > /tmp/settings-language.log 2>&1
+TAG-close-language-END
+[?2004h
+
+##### log-language #####
+cat /tmp/settings-language.log; echo TAG-log-language-END
+[?2004l
+(__main__.py:4171): dbind-WARNING **: 07:33:52.641: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-log-language-END
+[?2004h
+WARNING: language wrote to stderr
+
+##### open-appearance #####
+DISPLAY=:0 olddeb-settings appearance >/tmp/settings-appearance.log 2>&1 & sleep 1; pgrep -af 'python3 -m olddeb_settings' | head -1; echo TAG-open-appearance-END
+[?2004l[1] 4269
+4269 python3 -m olddeb_settings appearance
+TAG-open-appearance-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-appearance.png
+
+##### close-appearance #####
+pkill -f -- '-m olddeb_settings appearance' || true; sleep 1; echo TAG-close-appearance-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings appearance > /tmp/settings-appearance.log 2>&1
+TAG-close-appearance-END
+[?2004h
+
+##### log-appearance #####
+cat /tmp/settings-appearance.log; echo TAG-log-appearance-END
+[?2004l
+(__main__.py:4269): dbind-WARNING **: 07:34:01.466: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-log-appearance-END
+[?2004h
+WARNING: appearance wrote to stderr
+
+##### open-display #####
+DISPLAY=:0 olddeb-settings display >/tmp/settings-display.log 2>&1 & sleep 1; pgrep -af 'python3 -m olddeb_settings' | head -1; echo TAG-open-display-END
+[?2004l[1] 4321
+4321 python3 -m olddeb_settings display
+TAG-open-display-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-display.png
+
+##### close-display #####
+pkill -f -- '-m olddeb_settings display' || true; sleep 1; echo TAG-close-display-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings display > /tmp/settings-display.log 2>&1
+TAG-close-display-END
+[?2004h
+
+##### log-display #####
+cat /tmp/settings-display.log; echo TAG-log-display-END
+[?2004l
+(__main__.py:4321): dbind-WARNING **: 07:34:10.279: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-log-display-END
+[?2004h
+WARNING: display wrote to stderr
+
+##### open-network #####
+DISPLAY=:0 olddeb-settings network >/tmp/settings-network.log 2>&1 & sleep 1; pgrep -af 'python3 -m olddeb_settings' | head -1; echo TAG-open-network-END
+[?2004l[1] 4372
+4372 python3 -m olddeb_settings network
+TAG-open-network-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-network.png
+
+##### close-network #####
+pkill -f -- '-m olddeb_settings network' || true; sleep 1; echo TAG-close-network-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings network > /tmp/settings-network.log 2>&1
+TAG-close-network-END
+[?2004h
+
+##### log-network #####
+cat /tmp/settings-network.log; echo TAG-log-network-END
+[?2004l
+(__main__.py:4372): dbind-WARNING **: 07:34:19.100: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-log-network-END
+[?2004h
+WARNING: network wrote to stderr
+
+##### open-time #####
+DISPLAY=:0 olddeb-settings time >/tmp/settings-time.log 2>&1 & sleep 1; pgrep -af 'python3 -m olddeb_settings' | head -1; echo TAG-open-time-END
+[?2004l[1] 4423
+4423 python3 -m olddeb_settings time
+TAG-open-time-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-time.png
+
+##### close-time #####
+pkill -f -- '-m olddeb_settings time' || true; sleep 1; echo TAG-close-time-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings time > /tmp/settings-time.log 2>&1
+TAG-close-time-END
+[?2004h
+
+##### log-time #####
+cat /tmp/settings-time.log; echo TAG-log-time-END
+[?2004l
+(__main__.py:4423): dbind-WARNING **: 07:34:27.875: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-log-time-END
+[?2004h
+WARNING: time wrote to stderr
+
+##### open-about #####
+DISPLAY=:0 olddeb-settings about >/tmp/settings-about.log 2>&1 & sleep 1; pgrep -af 'python3 -m olddeb_settings' | head -1; echo TAG-open-about-END
+[?2004l[1] 4474
+4474 python3 -m olddeb_settings about
+TAG-open-about-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/settings-1247-about.png
+
+##### close-about #####
+pkill -f -- '-m olddeb_settings about' || true; sleep 1; echo TAG-close-about-END
+[?2004l[1]+  Terminated              DISPLAY=:0 olddeb-settings about > /tmp/settings-about.log 2>&1
+TAG-close-about-END
+[?2004h
+
+##### log-about #####
+cat /tmp/settings-about.log; echo TAG-log-about-END
+[?2004l
+(__main__.py:4474): dbind-WARNING **: 07:34:36.675: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-log-about-END
+[?2004h
+WARNING: about wrote to stderr
+
+##### auth-go #####
+touch /tmp/pkexec-go; echo TAG-auth-go-END
+[?2004lTAG-auth-go-END
+[?2004h
+
+##### auth-result #####
+for i in $(seq 1 30); do [ -e /tmp/pkexec-gui-done ] && break; sleep 1; done; cat /tmp/pkexec-gui.log; echo TAG-auth-result-END
+[?2004lEurope/Berlin
+TAG-auth-result-END
+[?2004h
+
+##### after-auth #####
+timedatectl show -p Timezone --value; date; cat /tmp/settings-network.log 2>/dev/null | head -5; echo TAG-after-auth-END
+[?2004lEurope/Berlin
+Mon Dec  7 08:34:51 AM CET 2026
+
+(__main__.py:4372): dbind-WARNING **: 07:34:19.100: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-after-auth-END
+[?2004h
+
+12.4.7 settings test finished

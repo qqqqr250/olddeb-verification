@@ -39,6 +39,7 @@ artifacts.
 | Trash / GVFS (12.4.4) | amd64 live ISO, local 12.4.4 repo | plain `apt upgrade` installs `gvfs` + `gvfsd-trash`; `trash:///` lists discarded files, and PCManFM's Trash view loads without the "Operation not supported" error |
 | PCManFM helpers (12.4.5) | amd64 + i386 live ISOs, local 12.4.5 repo | plain `apt upgrade` installs `gvfs-backends`, `gvfs-fuse`, `lxpolkit`, `xarchiver`, `p7zip-full`, `xdg-user-dirs`; `archive://` and `network:///` list, Trash still works; USB stick auto-mounts at `/media/user/OLDTEST`, PCManFM shows it with a thumbnail; zip menu offers Extract; lxpolkit runs and the XDG folders are seeded into Places |
 | Languages (12.4.6) | amd64 + i386 live ISOs, local 12.4.6 repo | plain `apt upgrade` installs `locales-all` (502 locales), Noto Core/UI/CJK/emoji/mono and IBus; `olddeb-language de_DE.UTF-8 de` writes the locale and keyboard; the X session starts with `de_DE.UTF-8`, keyboard `de`, IBus (1424 engines) and PCManFM menus in German |
+| Settings (12.4.7) | amd64 + i386 live ISOs, local 12.4.7 repo | plain `apt upgrade` installs `olddeb-settings`, `policykit-1` and `systemd-timesyncd`; all six pages render with the packaged gear icon; the session's lxpolkit agent authorises `timedatectl set-timezone Europe/Berlin` through `pkexec`, and the clock switches to CET |
 
 ## Logs
 
@@ -108,6 +109,12 @@ artifacts.
 - [`language-1246-amd64.png`](verification/language-1246-amd64.png) — amd64 desktop with PCManFM menus in German
 - [`language-1246-i386.log`](verification/language-1246-i386.log) — the same on i386
 - [`language-1246-i386.png`](verification/language-1246-i386.png) — i386 desktop with PCManFM menus in German
+- [`settings-1247-amd64.log`](verification/settings-1247-amd64.log) — amd64: upgrade to 12.4.7, packaged icon resolved, six Settings pages, PolicyKit time-zone change
+- [`settings-1247-amd64.png`](verification/settings-1247-amd64.png) — the Language page, with the gear icon in launcher, title bar and panel
+- [`settings-1247-amd64-appearance.png`](verification/settings-1247-amd64-appearance.png) — the Appearance page: wallpaper, accent colour and panel controls
+- [`settings-1247-i386.log`](verification/settings-1247-i386.log) — the same upgrade and session checks on i386
+- [`settings-1247-i386.png`](verification/settings-1247-i386.png) — i386 Language page with the packaged icon
+- [`SHA256SUMS-v12.4.7`](verification/SHA256SUMS-v12.4.7) — checksums of the six 12.4.7 packages
 - [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
