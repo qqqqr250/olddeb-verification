@@ -1,0 +1,35 @@
+
+##### sources #####
+grep -rh 'qqqqr250\|olddeb' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | head -4; echo TAG-sources-END
+[?2004ldeb [trusted=yes] https://qqqqr250.github.io/olddeb/repo ./
+TAG-sources-END
+[?2004h
+
+##### policy #####
+sudo apt update > /tmp/pub-update.log 2>&1; echo RC=$?; tail -4 /tmp/pub-update.log; apt-cache policy olddeb-desktop | head -4; echo TAG-policy-END
+[?2004lRC=0
+Reading package lists...
+Building dependency tree...
+Reading state information...
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+olddeb-desktop:
+  Installed: 12.4.1
+  Candidate: 12.4.8
+  Version table:
+TAG-policy-END
+[?2004h
+
+##### simulate #####
+apt -s upgrade | grep -E '^Inst olddeb-|^[0-9]+ upgraded'; echo TAG-simulate-END
+[?2004l
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+5 upgraded, 129 newly installed, 0 to remove and 0 not upgraded.
+Inst olddeb-base [12.4.1] (12.4.8 OldDeb:olddeb [all])
+Inst olddeb-browser [12.4.1] (12.4.8 OldDeb:olddeb [amd64])
+Inst olddeb-desktop [12.4.1] (12.4.8 OldDeb:olddeb [all])
+Inst olddeb-repo [12.4.1] (12.4.8 OldDeb:olddeb [all])
+TAG-simulate-END
+[?2004h
+PASS: public repo upgrades all OldDeb packages to 12.4.8
+public repository check finished

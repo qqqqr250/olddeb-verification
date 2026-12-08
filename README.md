@@ -42,6 +42,7 @@ artifacts.
 | Settings (12.4.7) | amd64 + i386 live ISOs, local 12.4.7 repo | plain `apt upgrade` installs `olddeb-settings`, `policykit-1` and `systemd-timesyncd`; all six pages render with the packaged gear icon; the session's lxpolkit agent authorises `timedatectl set-timezone Europe/Berlin` through `pkexec`, and the clock switches to CET |
 | Display (12.4.7) | amd64 live ISO, local 12.4.7 repo | the Display page applied 1024x768 and wrote `~/.config/olddeb/display.conf`; reopening showed that mode and rotation selected; a left rotation survived an X restart through `xinitrc`; Reset to Automatic removed the file and restored 1280x800 |
 | Store (12.4.8) | amd64 + i386 live ISOs, local 12.4.8 repo, dummy 1.0/1.1 package | plain `apt upgrade` installs the store, icon and launcher entry; the curated home, category, search, details and protected-package pages render; Refresh Package Lists, installing `cowsay`, upgrading the dummy package 1.0 → 1.1 and removing `cowsay` all run through the store's helper via `pkexec` and the session's lxpolkit agent; the updates page shows the badge and the 1.0 → 1.1 row, and the helper refuses `olddeb-base` removal and invalid names |
+| Published repo (12.4.8) | fresh amd64 v12.4 live ISO, public GitHub Pages repository | `apt update` offered `olddeb-desktop` 12.4.1 → 12.4.8, and the documented `apt upgrade` planned all four OldDeb packages plus the 12.4.6/12.4.7 dependencies (129 new packages); `apt-get upgrade` correctly keeps `olddeb-base` and `olddeb-desktop` back, which is why the upgrade instructions use `apt` |
 
 ## Logs
 
@@ -130,6 +131,7 @@ artifacts.
 - [`store-1248-i386-updates.png`](verification/store-1248-i386-updates.png) — the Updates page: badge, 1.0 → 1.1 row, Upgrade and Upgrade All
 - [`store-1248-i386-details.png`](verification/store-1248-i386-details.png) — i386 details page
 - [`SHA256SUMS-v12.4.8`](verification/SHA256SUMS-v12.4.8) — checksums of the six 12.4.8 packages
+- [`public-repo-1248.log`](verification/public-repo-1248.log) — a fresh v12.4 live ISO upgrading from the published GitHub Pages repository with `apt upgrade`
 - [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
