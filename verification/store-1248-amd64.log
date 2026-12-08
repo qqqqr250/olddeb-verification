@@ -1,0 +1,235 @@
+qemu-system-x86_64 -m 3072 -smp 2 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-store-1248-amd64.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -cdrom /home/i/olddeb-test/release-v12.4-media/olddeb-12-amd64-desktop.iso -boot d
+
+##### sources #####
+printf 'deb [trusted=yes] %s ./\n' http://10.0.2.2:8000 | sudo tee /etc/apt/sources.list.d/olddeb-local.list; printf 'deb [trusted=yes] %s/v1 ./\n' http://10.0.2.2:8001 | sudo tee /etc/apt/sources.list.d/olddeb-test.list; echo TAG-sources-END
+[?2004ldeb [trusted=yes] http://10.0.2.2:8000 ./
+deb [trusted=yes] http://10.0.2.2:8001/v1 ./
+TAG-sources-END
+[?2004h
+
+##### policy #####
+sudo apt update 2>&1 | tail -4; apt-cache policy olddeb-desktop | head -4; apt-cache policy olddeb-testpkg | head -4; echo TAG-policy-END
+[?2004lReading package lists...
+Building dependency tree...
+Reading state information...
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+olddeb-desktop:
+  Installed: 12.4.1
+  Candidate: 12.4.8
+  Version table:
+olddeb-testpkg:
+  Installed: (none)
+  Candidate: 1.0
+  Version table:
+TAG-policy-END
+[?2004h
+
+##### upgrade #####
+sudo apt -y upgrade > /tmp/up.log 2>&1; echo RC=$?; grep -E 'upgraded,|newly installed' /tmp/up.log | tail -2; tail -3 /tmp/up.log; echo TAG-upgrade-END
+[?2004lRC=0
+5 upgraded, 129 newly installed, 0 to remove and 0 not upgraded.
+Setting up lxpolkit (0.5.5-2+b1) ...
+Setting up olddeb-desktop (12.4.8) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+TAG-upgrade-END
+[?2004h
+
+##### packages #####
+dpkg-query -W -f='${Package}\t${Version}\n' olddeb-base olddeb-desktop policykit-1 | sort; command -v pkexec olddeb-store; ls /usr/lib/olddeb/olddeb_store; grep -c 'olddeb-store' /usr/share/applications/olddeb-store.desktop; olddeb-store --version 2>&1; df -h / | tail -1; echo TAG-packages-END
+[?2004lolddeb-base	12.4.8
+olddeb-desktop	12.4.8
+policykit-1	122-3
+/usr/bin/pkexec
+/usr/bin/olddeb-store
+app.py	backend.py  catalog.py	__init__.py  __main__.py
+2
+olddeb-store 1.0.0
+overlay         1.5G  898M  589M  61% /
+TAG-packages-END
+[?2004h
+
+##### dummy-v1 #####
+sudo apt -y install olddeb-testpkg >/tmp/inst.log 2>&1; echo RC=$?; dpkg-query -W -f='${Package} ${Version}\n' olddeb-testpkg; sudo sed -i 's#/v1 #/v2 #' /etc/apt/sources.list.d/olddeb-test.list; cat /etc/apt/sources.list.d/olddeb-test.list; echo TAG-dummy-v1-END
+[?2004lRC=0
+olddeb-testpkg 1.0
+deb [trusted=yes] http://10.0.2.2:8001/v2 ./
+TAG-dummy-v1-END
+[?2004h
+
+##### helper-guards #####
+dpkg -L olddeb-testpkg | head -5; sudo /usr/lib/olddeb/olddeb-store-helper remove olddeb-base; echo protect-rc=$?; sudo /usr/lib/olddeb/olddeb-store-helper install 'bad;name'; echo bad-rc=$?; echo TAG-helper-guards-END
+[?2004l/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/olddeb-testpkg
+Refusing to remove system package: olddeb-base
+protect-rc=2
+Refusing unexpected package name: bad;name
+bad-rc=2
+TAG-helper-guards-END
+[?2004h
+
+##### probe-hook #####
+echo CmltcG9ydCBnaQpnaS5yZXF1aXJlX3ZlcnNpb24oIkd0ayIsICIzLjAiKQpmcm9tIGdpLnJlcG9zaXRvcnkgaW1wb3J0IEdMaWIKZnJvbSBvbGRkZWJfc3RvcmUuYXBwIGltcG9ydCBTdG9yZUFwcAoKCmRlZiBtYXJrKHBhdGgsIHRleHQ9Im9rIik6CiAgICB3aXRoIG9wZW4ocGF0aCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBoYW5kbGU6CiAgICAgICAgaGFuZGxlLndyaXRlKHRleHQgKyAiXG4iKQoKCmNsYXNzIFByb2JlKFN0b3JlQXBwKToKICAgIGRlZiBkb19hY3RpdmF0ZShzZWxmKToKICAgICAgICBzdXBlcigpLmRvX2FjdGl2YXRlKCkKICAgICAgICBHTGliLnRpbWVvdXRfYWRkKDMwMDAsIHNlbGYuc3RhcnRfdXBkYXRlKQoKICAgIGRlZiBzdGFydF91cGRhdGUoc2VsZik6CiAgICAgICAgbWFyaygiL3RtcC9zdG9yZS1zdGVwLXVwZGF0ZSIpCiAgICAgICAgc2VsZi53aW5kb3cucnVuX2FjdGlvbigiUmVmcmVzaGluZyBwYWNrYWdlIGxpc3RzXHUyMDI2IiwgInVwZGF0ZSIsIFtdKQogICAgICAgIEdMaWIudGltZW91dF9hZGQoMTAwMCwgc2VsZi53YWl0X3VwZGF0ZSkKCiAgICBkZWYgd2FpdF91cGRhdGUoc2VsZik6CiAgICAgICAgaWYgc2VsZi53aW5kb3cuYnVzeToKICAgICAgICAgICAgcmV0dXJuIFRydWUKICAgICAgICBzZWxmLndpbmRvdy5zaG93X2tleSgidXBkYXRlcyIpCiAgICAgICAgbWFyaygiL3RtcC9zdG9yZS11cGRhdGVzLXJlYWR5IikKICAgICAgICBHTGliLnRpbWVvdXRfYWRkKDMwMDAwLCBzZWxmLnN0YXJ0X2luc3RhbGwpCiAgICAgICAgcmV0dXJuIEZhbHNlCgogICAgZGVmIHN0YXJ0X2luc3RhbGwoc2VsZik6CiAgICAgICAgbWFyaygiL3RtcC9zdG9yZS1zdGVwLWluc3RhbGwiKQogICAgICAgIHNlbGYud2luZG93LnJ1bl9hY3Rpb24oIkluc3RhbGxpbmcgQ293c2F5XHUyMDI2IiwgImluc3RhbGwiLCBbImNvd3NheSJdKQogICAgICAgIEdMaWIudGltZW91dF9hZGQoMTAwMCwgc2VsZi53YWl0X2luc3RhbGwpCgogICAgZGVmIHdhaXRfaW5zdGFsbChzZWxmKToKICAgICAgICBpZiBzZWxmLndpbmRvdy5idXN5OgogICAgICAgICAgICByZXR1cm4gVHJ1ZQogICAgICAgIG1hcmsoIi90bXAvc3RvcmUtaW5zdGFsbC1kb25lIikKICAgICAgICBHTGliLnRpbWVvdXRfYWRkKDMwMDAsIHNlbGYuc3RhcnRfdXBncmFkZSkKICAgICAgICByZXR1cm4gRmFsc2UKCiAgICBkZWYgc3RhcnRfdXBncmFkZShzZWxmKToKICAgICAgICBtYXJrKCIvdG1wL3N0b3JlLXN0ZXAtdXBncmFkZSIpCiAgICAgICAgc2VsZi53aW5kb3cucnVuX2FjdGlvbigiVXBncmFkaW5nIHRlc3QgcGFja2FnZVx1MjAyNiIsICJ1cGdyYWRlLW9uZSIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBbIm9sZGRlYi10ZXN0cGtnIl0pCiAgICAgICAgR0xpYi50aW1lb3V0X2FkZCgxMDAwLCBzZWxmLndhaXRfdXBncmFkZSkKCiAgICBkZWYgd2FpdF91cGdyYWRlKHNlbGYpOgogICAgICAgIGlmIHNlbGYud2luZG93LmJ1c3k6CiAgICAgICAgICAgIHJldHVybiBUcnVlCiAgICAgICAgbWFyaygiL3RtcC9zdG9yZS11cGdyYWRlLWRvbmUiKQogICAgICAgIEdMaWIudGltZW91dF9hZGQoMzAwMCwgc2VsZi5zdGFydF9yZW1vdmUpCiAgICAgICAgcmV0dXJuIEZhbHNlCgogICAgZGVmIHN0YXJ0X3JlbW92ZShzZWxmKToKICAgICAgICBtYXJrKCIvdG1wL3N0b3JlLXN0ZXAtcmVtb3ZlIikKICAgICAgICBzZWxmLndpbmRvdy5ydW5fYWN0aW9uKCJSZW1vdmluZyBDb3dzYXlcdTIwMjYiLCAicmVtb3ZlIiwgWyJjb3dzYXkiXSkKICAgICAgICBHTGliLnRpbWVvdXRfYWRkKDEwMDAsIHNlbGYud2FpdF9yZW1vdmUpCgogICAgZGVmIHdhaXRfcmVtb3ZlKHNlbGYpOgogICAgICAgIGlmIHNlbGYud2luZG93LmJ1c3k6CiAgICAgICAgICAgIHJldHVybiBUcnVlCiAgICAgICAgbWFyaygiL3RtcC9zdG9yZS1yZW1vdmUtZG9uZSIpCiAgICAgICAgR0xpYi50aW1lb3V0X2FkZCg5MDAwLCBzZWxmLmZpbmlzaCkKICAgICAgICByZXR1cm4gRmFsc2UKCiAgICBkZWYgZmluaXNoKHNlbGYpOgogICAgICAgIG1hcmsoIi90bXAvc3RvcmUtcHJvYmUtZG9uZSIpCiAgICAgICAgc2VsZi5xdWl0KCkKICAgICAgICByZXR1cm4gRmFsc2UKCgpQcm9iZSgpLnJ1bihbInByb2JlIl0pCg== | base64 -d > /tmp/store-probe.py; echo IyEvYmluL3NoCigKICAgIHdoaWxlIFsgISAtZSAvdG1wL3N0b3JlLXByb2JlLWdvIF07IGRvIHNsZWVwIDE7IGRvbmUKICAgIFBZVEhPTlBBVEg9L3Vzci9saWIvb2xkZGViIHB5dGhvbjMgL3RtcC9zdG9yZS1wcm9iZS5weSBcCiAgICAgICAgPiAvdG1wL3N0b3JlLXByb2JlLmxvZyAyPiYxCiAgICB0b3VjaCAvdG1wL3N0b3JlLXByb2JlLWV4aXRlZAopICYK | base64 -d > /tmp/store-hook.sh; chmod 0755 /tmp/store-hook.sh; python3 -m py_compile /tmp/store-probe.py && echo probe-ok; sudo sed -i '/^exec deshell/i /tmp/store-hook.sh &' /etc/X11/xinit/xinitrc; tail -3 /etc/X11/xinit/xinitrc; echo TAG-probe-hook-END
+[?2004lprobe-ok
+
+/tmp/store-hook.sh &
+exec deshell
+TAG-probe-hook-END
+[?2004h
+
+##### session #####
+pgrep -af deshell | head -2; pgrep -a lxpolkit | head -1; pgrep -af store-hook | head -1; DISPLAY=:0 xrandr --query | grep -E 'connected|Screen' | head -4; DISPLAY=:0 python3 -c "import gi; gi.require_version('Gtk','3.0'); from gi.repository import Gtk; Gtk.init([]); t=Gtk.IconTheme.get_default(); print('store icon:', t.has_icon('olddeb-store'), t.lookup_icon('olddeb-store', 48, 0).get_filename())"; echo TAG-session-END
+[?2004l4075 python3 -m deshell
+4092 lxpolkit
+4124 [store-hook.sh] <defunct>
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+
+(-c:4255): dbind-[1;33mWARNING[0m **: [34m06:25:17.826[0m: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+store icon: True /usr/share/icons/hicolor/scalable/apps/olddeb-store.svg
+TAG-session-END
+[?2004h
+
+##### open-home #####
+DISPLAY=:0 olddeb-store >/tmp/store-home.log 2>&1 & sleep 2; pgrep -af 'python3 -m olddeb_store' | head -1; echo TAG-open-home-END
+[?2004l[1] 4268
+4268 python3 -m olddeb_store
+TAG-open-home-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-home.png
+
+##### close-home #####
+cat /tmp/store-home.log; pkill -f 'python3 -m olddeb_store' || true; sleep 2; echo TAG-close-home-END
+[?2004l
+(__main__.py:4268): dbind-WARNING **: 06:25:18.558: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[1]+  Terminated              DISPLAY=:0 olddeb-store > /tmp/store-home.log 2>&1
+TAG-close-home-END
+[?2004h
+
+##### open-search #####
+DISPLAY=:0 olddeb-store --search cowsay >/tmp/store-search.log 2>&1 & sleep 2; pgrep -af 'python3 -m olddeb_store' | head -1; echo TAG-open-search-END
+[?2004l[1] 4335
+4335 python3 -m olddeb_store --search cowsay
+TAG-open-search-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-search.png
+
+##### close-search #####
+cat /tmp/store-search.log; pkill -f 'python3 -m olddeb_store' || true; sleep 2; echo TAG-close-search-END
+[?2004l
+(__main__.py:4335): dbind-WARNING **: 06:25:34.996: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[1]+  Terminated              DISPLAY=:0 olddeb-store --search cowsay > /tmp/store-search.log 2>&1
+TAG-close-search-END
+[?2004h
+
+##### open-details #####
+DISPLAY=:0 olddeb-store cowsay >/tmp/store-details.log 2>&1 & sleep 2; pgrep -af 'python3 -m olddeb_store' | head -1; echo TAG-open-details-END
+[?2004l[1] 4409
+4409 python3 -m olddeb_store cowsay
+TAG-open-details-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-details.png
+
+##### close-details #####
+cat /tmp/store-details.log; pkill -f 'python3 -m olddeb_store' || true; sleep 2; echo TAG-close-details-END
+[?2004l
+(__main__.py:4409): dbind-WARNING **: 06:25:50.713: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[1]+  Terminated              DISPLAY=:0 olddeb-store cowsay > /tmp/store-details.log 2>&1
+TAG-close-details-END
+[?2004h
+
+##### open-protected #####
+DISPLAY=:0 olddeb-store olddeb-base >/tmp/store-protected.log 2>&1 & sleep 2; pgrep -af 'python3 -m olddeb_store' | head -1; echo TAG-open-protected-END
+[?2004l[1] 4482
+4482 python3 -m olddeb_store olddeb-base
+TAG-open-protected-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-protected.png
+
+##### close-protected #####
+cat /tmp/store-protected.log; pkill -f 'python3 -m olddeb_store' || true; sleep 2; echo TAG-close-protected-END
+[?2004l
+(__main__.py:4482): dbind-WARNING **: 06:26:06.523: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[1]+  Terminated              DISPLAY=:0 olddeb-store olddeb-base > /tmp/store-protected.log 2>&1
+TAG-close-protected-END
+[?2004h
+
+##### probe-start #####
+rm -f /tmp/store-probe-go /tmp/store-step-update /tmp/store-updates-ready /tmp/store-step-install /tmp/store-install-done /tmp/store-step-upgrade /tmp/store-upgrade-done /tmp/store-step-remove /tmp/store-remove-done /tmp/store-probe-done; touch /tmp/store-probe-go; sleep 1; pgrep -af store-probe.py | head -1; echo TAG-probe-start-END
+[?2004l4557 python3 /tmp/store-probe.py
+TAG-probe-start-END
+[?2004h
+
+##### wait-update #####
+for i in $(seq 1 120); do [ -e /tmp/store-step-update ] && { echo MARKER-YES; break; }; sleep 2; done; echo TAG-wait-update-END
+[?2004lMARKER-YES
+TAG-wait-update-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-auth-update.png
+
+##### wait-updates #####
+for i in $(seq 1 120); do [ -e /tmp/store-updates-ready ] && { echo MARKER-YES; break; }; sleep 2; done; echo TAG-wait-updates-END
+[?2004lMARKER-YES
+TAG-wait-updates-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-updates.png
+
+##### check-updates #####
+apt-cache policy olddeb-testpkg | head -3; pgrep -af store-probe.py | head -1; echo TAG-check-updates-END
+[?2004lolddeb-testpkg:
+  Installed: 1.0
+  Candidate: 1.1
+4557 python3 /tmp/store-probe.py
+TAG-check-updates-END
+[?2004h
+
+##### wait-install #####
+for i in $(seq 1 120); do [ -e /tmp/store-step-install ] && { echo MARKER-YES; break; }; sleep 2; done; echo TAG-wait-install-END
+[?2004lMARKER-YES
+TAG-wait-install-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-auth-install.png
+
+##### wait-upgrade #####
+for i in $(seq 1 120); do [ -e /tmp/store-step-upgrade ] && { echo MARKER-YES; break; }; sleep 2; done; echo TAG-wait-upgrade-END
+[?2004lMARKER-YES
+TAG-wait-upgrade-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-auth-upgrade.png
+
+##### wait-remove #####
+for i in $(seq 1 120); do [ -e /tmp/store-step-remove ] && { echo MARKER-YES; break; }; sleep 2; done; echo TAG-wait-remove-END
+[?2004lMARKER-YES
+TAG-wait-remove-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-auth-remove.png
+
+##### wait-done #####
+for i in $(seq 1 120); do [ -e /tmp/store-probe-done ] && { echo MARKER-YES; break; }; sleep 2; done; echo TAG-wait-done-END
+[?2004lMARKER-YES
+TAG-wait-done-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1248-finished.png
+
+##### probe-log #####
+for i in $(seq 1 30); do [ -e /tmp/store-probe-done ] && break; sleep 2; done; tail -20 /tmp/store-probe.log; echo TAG-probe-log-END
+[?2004l
+(store-probe.py:4557): dbind-WARNING **: 06:26:22.415: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+TAG-probe-log-END
+[?2004h
+
+##### results #####
+dpkg-query -W -f='${Package} ${Version}\n' olddeb-testpkg 2>&1; dpkg -l cowsay 2>/dev/null | tail -1; dpkg-query -W -f='${Version}\n' olddeb-desktop; apt-cache policy olddeb-testpkg | head -3; pgrep -af 'python3 -m olddeb_store' | head -2; echo TAG-results-END
+[?2004lolddeb-testpkg 1.1
+12.4.8
+olddeb-testpkg:
+  Installed: 1.1
+  Candidate: 1.1
+TAG-results-END
+[?2004h
+PASS: test package upgraded to 1.1
+PASS: cowsay removed
+
+12.4.8 store test finished on amd64

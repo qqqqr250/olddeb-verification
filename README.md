@@ -41,6 +41,7 @@ artifacts.
 | Languages (12.4.6) | amd64 + i386 live ISOs, local 12.4.6 repo | plain `apt upgrade` installs `locales-all` (502 locales), Noto Core/UI/CJK/emoji/mono and IBus; `olddeb-language de_DE.UTF-8 de` writes the locale and keyboard; the X session starts with `de_DE.UTF-8`, keyboard `de`, IBus (1424 engines) and PCManFM menus in German |
 | Settings (12.4.7) | amd64 + i386 live ISOs, local 12.4.7 repo | plain `apt upgrade` installs `olddeb-settings`, `policykit-1` and `systemd-timesyncd`; all six pages render with the packaged gear icon; the session's lxpolkit agent authorises `timedatectl set-timezone Europe/Berlin` through `pkexec`, and the clock switches to CET |
 | Display (12.4.7) | amd64 live ISO, local 12.4.7 repo | the Display page applied 1024x768 and wrote `~/.config/olddeb/display.conf`; reopening showed that mode and rotation selected; a left rotation survived an X restart through `xinitrc`; Reset to Automatic removed the file and restored 1280x800 |
+| Store (12.4.8) | amd64 + i386 live ISOs, local 12.4.8 repo, dummy 1.0/1.1 package | plain `apt upgrade` installs the store, icon and launcher entry; the curated home, category, search, details and protected-package pages render; Refresh Package Lists, installing `cowsay`, upgrading the dummy package 1.0 → 1.1 and removing `cowsay` all run through the store's helper via `pkexec` and the session's lxpolkit agent; the updates page shows the badge and the 1.0 → 1.1 row, and the helper refuses `olddeb-base` removal and invalid names |
 
 ## Logs
 
@@ -118,6 +119,17 @@ artifacts.
 - [`display-1247.log`](verification/display-1247.log) — amd64: apply 1024x768, reopen the page, save a left rotation, restart X, reset to automatic
 - [`display-1247.png`](verification/display-1247.png) — Display page with the saved 1024x768 mode and left rotation
 - [`SHA256SUMS-v12.4.7`](verification/SHA256SUMS-v12.4.7) — checksums of the six 12.4.7 packages
+- [`store-1248-amd64.log`](verification/store-1248-amd64.log) — amd64: upgrade to 12.4.8, helper guards, UI pages, PolicyKit refresh/install/upgrade/remove
+- [`store-1248-amd64.png`](verification/store-1248-amd64.png) — the curated home page with featured applications and categories
+- [`store-1248-amd64-search.png`](verification/store-1248-amd64-search.png) — full-archive search results for `cowsay`
+- [`store-1248-amd64-details.png`](verification/store-1248-amd64-details.png) — package details with version, sizes, section and description
+- [`store-1248-amd64-protected.png`](verification/store-1248-amd64-protected.png) — a protected OldDeb package, with no remove button
+- [`store-1248-amd64-auth.png`](verification/store-1248-amd64-auth.png) — the lxpolkit authentication dialog for the store helper
+- [`store-1248-i386.log`](verification/store-1248-i386.log) — the same upgrade and operations on i386
+- [`store-1248-i386.png`](verification/store-1248-i386.png) — i386 home page, with Firefox ESR marked installed
+- [`store-1248-i386-updates.png`](verification/store-1248-i386-updates.png) — the Updates page: badge, 1.0 → 1.1 row, Upgrade and Upgrade All
+- [`store-1248-i386-details.png`](verification/store-1248-i386-details.png) — i386 details page
+- [`SHA256SUMS-v12.4.8`](verification/SHA256SUMS-v12.4.8) — checksums of the six 12.4.8 packages
 - [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
