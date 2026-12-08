@@ -1,0 +1,187 @@
+
+Warning: offset specified without an explicit file system size.
+Creating a file system with 786176 blocks but this might
+not be what you want.
+
+qemu-system-x86_64 -m 1536 -smp 2 -enable-kvm -cpu core2duo -vga std -serial stdio -display none -monitor unix:/tmp/mon-store-1249-amd64.sock,server,nowait -no-reboot -netdev user,id=n0 -device e1000,netdev=n0 -drive file=/tmp/opencode/persist-store-1249-amd64.img,format=raw,if=virtio -kernel /tmp/opencode/vmlinuz-124 -initrd /tmp/opencode/initrd.img -append boot=live config components quiet loglevel=3 hostname=olddeb console=tty0 console=ttyS0,115200 live-config.nox11autologin persistence persistence-encryption=none -cdrom /home/i/olddeb-test/release-v12.4-media/olddeb-12-amd64-desktop.iso
+
+##### sources #####
+printf 'deb [trusted=yes] %s ./\n' https://qqqqr250.github.io/olddeb/repo | sudo tee /etc/apt/sources.list.d/olddeb-local.list; sudo apt update >/tmp/up.log 2>&1; tail -3 /tmp/up.log; apt-cache policy olddeb-desktop | head -4; df -h / | tail -1; echo TAG-sources-END
+[?2004ldeb [trusted=yes] https://qqqqr250.github.io/olddeb/repo ./
+W: Target Packages (Packages) is configured multiple times in /etc/apt/sources.list.d/olddeb-local.list:1 and /etc/apt/sources.list.d/olddeb.list:1
+W: Target Translations (en_US) is configured multiple times in /etc/apt/sources.list.d/olddeb-local.list:1 and /etc/apt/sources.list.d/olddeb.list:1
+W: Target Translations (en) is configured multiple times in /etc/apt/sources.list.d/olddeb-local.list:1 and /etc/apt/sources.list.d/olddeb.list:1
+olddeb-desktop:
+  Installed: 12.4.1
+  Candidate: 12.4.9
+  Version table:
+overlay         2.9G  166M  2.6G   6% /
+TAG-sources-END
+[?2004h
+
+##### upgrade #####
+sudo apt -y -o APT::Keep-Downloaded-Packages=false upgrade >/tmp/upgrade.log 2>&1; echo RC=$?; grep -E 'upgraded,|newly installed' /tmp/upgrade.log | tail -2; tail -30 /tmp/upgrade.log; df -h / | tail -1; dpkg-query -W -f='${Package} ${Version}\n' olddeb-base olddeb-desktop; dpkg -l olddeb-desktop | tail -1; command -v olddeb-store; echo TAG-upgrade-END
+[?2004lRC=0
+10 upgraded, 130 newly installed, 0 to remove and 0 not upgraded.
+Processing triggers for libgtk-3-0:amd64 (3.24.38-2~deb12u3) ...
+Processing triggers for libc-bin (2.36-9+deb12u15) ...
+Processing triggers for man-db (2.11.2-2) ...
+Setting up libgoa-1.0-0b:amd64 (3.46.0-1) ...
+Setting up gvfs-libs:amd64 (1.50.3-1+deb12u1) ...
+Setting up ibus (1.5.27-5) ...
+Created symlink /etc/systemd/user/gnome-session.target.wants/org.freedesktop.IBus.session.GNOME.service → /usr/lib/systemd/user/org.freedesktop.IBus.session.GNOME.service.
+Unit /usr/lib/systemd/user/org.freedesktop.IBus.session.GNOME.service is added as a dependency to a non-existent unit gnome-session.target.
+Setting up ibus-anthy (1.5.14-1) ...
+Setting up glib-networking:amd64 (2.74.0-4) ...
+Setting up ibus-hangul (1.5.4-2) ...
+Setting up libsoup2.4-1:amd64 (2.74.3-1+deb12u1) ...
+Setting up libsoup-3.0-0:amd64 (3.2.3-0+deb12u2) ...
+Setting up ibus-m17n (1.4.19-1) ...
+Setting up gvfs-daemons (1.50.3-1+deb12u1) ...
+Setting up ibus-table (1.16.14-1) ...
+Setting up ibus-libpinyin (1.15.1-1) ...
+Setting up libgdata22:amd64 (0.18.1-2) ...
+Setting up gvfs:amd64 (1.50.3-1+deb12u1) ...
+Setting up gvfs-backends (1.50.3-1+deb12u1) ...
+Setting up gvfs-fuse (1.50.3-1+deb12u1) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up polkitd (122-3) ...
+Creating group 'polkitd' with GID 996.
+Creating user 'polkitd' (polkit) with UID 996 and GID 996.
+Setting up pkexec (122-3) ...
+Setting up policykit-1 (122-3) ...
+Setting up lxpolkit (0.5.5-2+b1) ...
+Setting up olddeb-desktop (12.4.9) ...
+Processing triggers for libc-bin (2.36-9+deb12u15) ...
+overlay         2.9G  1.4G  1.4G  51% /
+olddeb-base 12.4.9
+olddeb-desktop 12.4.9
+ii  olddeb-desktop 12.4.9       all          OldDeb desktop session (Openbox + deshell)
+/usr/bin/olddeb-store
+TAG-upgrade-END
+[?2004h
+
+##### catalog #####
+echo CmltcG9ydCBzeXMKc3lzLnBhdGguaW5zZXJ0KDAsICIvdXNyL2xpYi9vbGRkZWIiKQpmcm9tIG9sZGRlYl9zdG9yZSBpbXBvcnQgY2F0YWxvZwpwcmludCgiYXBwcyIsIGxlbihjYXRhbG9nLkFQUFMpLCAiY2F0ZWdvcmllcyIsIGxlbihjYXRhbG9nLkNBVEVHT1JJRVMpKQppbXBvcnQgc3VicHJvY2Vzcwpwa2dzID0gW2FbInBhY2thZ2UiXSBmb3IgYSBpbiBjYXRhbG9nLkFQUFNdCm91dCA9IHN1YnByb2Nlc3MucnVuKFsiYXB0LWNhY2hlIiwgInNob3ciXSArIHBrZ3MsIGNhcHR1cmVfb3V0cHV0PVRydWUsCiAgICAgICAgICAgICAgICAgICAgIHRleHQ9VHJ1ZSkuc3Rkb3V0CmhhdmUgPSB7bGluZS5zcGxpdCgiOiIsIDEpWzFdLnN0cmlwKCkgZm9yIGxpbmUgaW4gb3V0LnNwbGl0bGluZXMoKQogICAgICAgIGlmIGxpbmUuc3RhcnRzd2l0aCgiUGFja2FnZTogIil9CnByaW50KCJhdmFpbGFibGUiLCBsZW4oaGF2ZSksICJvZiIsIGxlbihwa2dzKSkKbWlzc2luZyA9IFtwIGZvciBwIGluIHBrZ3MgaWYgcCBub3QgaW4gaGF2ZV0KcHJpbnQoIm1pc3NpbmciLCAiICIuam9pbihtaXNzaW5nKSBpZiBtaXNzaW5nIGVsc2UgIm5vbmUiKQo= | base64 -d > /tmp/catalog-check.py; PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-check.py; echo TAG-catalog-END
+[?2004lapps 218 categories 9
+available 218 of 218
+missing none
+TAG-catalog-END
+[?2004h
+
+##### session #####
+pkill -f ibus-daemon || true; pgrep -af deshell | head -1; pgrep -a lxpolkit | head -1; DISPLAY=:0 xrandr --query | grep Screen | head -1; for i in 1 2 3 4 5 6; do DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.CloseNotification $i >/dev/null 2>&1; done; echo closed; echo TAG-session-END
+[?2004l25647 python3 -m deshell
+25664 lxpolkit
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+closed
+TAG-session-END
+[?2004h
+
+##### icons #####
+echo CmltcG9ydCBnaQpnaS5yZXF1aXJlX3ZlcnNpb24oIkd0ayIsICIzLjAiKQpmcm9tIGdpLnJlcG9zaXRvcnkgaW1wb3J0IEd0awppbXBvcnQgc3lzCnN5cy5wYXRoLmluc2VydCgwLCAiL3Vzci9saWIvb2xkZGViIikKZnJvbSBvbGRkZWJfc3RvcmUgaW1wb3J0IGNhdGFsb2cKR3RrLmluaXQoW10pCnRoZW1lID0gR3RrLkljb25UaGVtZS5nZXRfZGVmYXVsdCgpCm5hbWVzID0gc29ydGVkKHthWyJpY29uIl0gZm9yIGEgaW4gY2F0YWxvZy5BUFBTfSB8CiAgICAgICAgICAgICAgIHtjWyJpY29uIl0gZm9yIGMgaW4gY2F0YWxvZy5DQVRFR09SSUVTfSkKbWlzc2luZyA9IFtuIGZvciBuIGluIG5hbWVzIGlmIG5vdCB0aGVtZS5oYXNfaWNvbihuKV0KcHJpbnQoImljb25zIiwgbGVuKG5hbWVzKSwgIm1pc3NpbmciLCAiICIuam9pbihtaXNzaW5nKSBpZiBtaXNzaW5nIGVsc2UgIm5vbmUiKQo= | base64 -d > /tmp/icon-check.py; DISPLAY=:0 PYTHONPATH=/usr/lib/olddeb python3 /tmp/icon-check.py; echo TAG-icons-END
+[?2004l
+(icon-check.py:25818): dbind-[1;33mWARNING[0m **: [34m19:17:25.150[0m: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+icons 46 missing none
+TAG-icons-END
+[?2004h
+
+##### probe #####
+echo CmltcG9ydCBvcwppbXBvcnQgZ2kKZ2kucmVxdWlyZV92ZXJzaW9uKCJHdGsiLCAiMy4wIikKZ2kucmVxdWlyZV92ZXJzaW9uKCJHZGsiLCAiMy4wIikKZnJvbSBnaS5yZXBvc2l0b3J5IGltcG9ydCBHZGssIEdMaWIKZnJvbSBvbGRkZWJfc3RvcmUuYXBwIGltcG9ydCBTdG9yZUFwcAoKCmNsYXNzIFByb2JlKFN0b3JlQXBwKToKICAgIGRlZiBkb19hY3RpdmF0ZShzZWxmKToKICAgICAgICBzdXBlcigpLmRvX2FjdGl2YXRlKCkKICAgICAgICBwYWdlID0gb3MuZW52aXJvbi5nZXQoIlBBR0UiLCAiaG9tZSIpCiAgICAgICAgaWYgcGFnZS5zdGFydHN3aXRoKCJjYXQ6Iik6CiAgICAgICAgICAgIHNlbGYud2luZG93LnNob3dfa2V5KHBhZ2UpCiAgICAgICAgZWxpZiBwYWdlID09ICJzZWFyY2giOgogICAgICAgICAgICBzZWxmLndpbmRvdy5zZWFyY2hfZW50cnkuc2V0X3RleHQoInZpZGVvIGVkaXRvciIpCiAgICAgICAgR0xpYi50aW1lb3V0X2FkZCgxNTAwLCBzZWxmLnBhcmspCgogICAgZGVmIHBhcmsoc2VsZik6CiAgICAgICAgIyBLZWVwIHRoZSBYIHBvaW50ZXIgb2ZmIHRoZSBzdG9yZSB3aW5kb3cgc28gbm8gdG9vbHRpcCBpcyBjYXB0dXJlZC4KICAgICAgICB0cnk6CiAgICAgICAgICAgIEdkay5EaXNwbGF5LmdldF9kZWZhdWx0KCkud2FycF9wb2ludGVyKAogICAgICAgICAgICAgICAgR2RrLlNjcmVlbi5nZXRfZGVmYXVsdCgpLCAyMCwgNDAwKQogICAgICAgICAgICBwcmludCgicG9pbnRlciBwYXJrZWQiLCBmbHVzaD1UcnVlKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZXhjOgogICAgICAgICAgICBwcmludCgicG9pbnRlciBwYXJrIGZhaWxlZDoiLCBleGMsIGZsdXNoPVRydWUpCiAgICAgICAgR0xpYi50aW1lb3V0X2FkZCgyMDAwLCBzZWxmLnBhcmspCiAgICAgICAgcmV0dXJuIEZhbHNlCgoKUHJvYmUoKS5ydW4oWyJwcm9iZSJdKQo= | base64 -d > /tmp/catalog-probe.py; echo probe-ready; echo TAG-probe-END
+[?2004lprobe-ready
+TAG-probe-END
+[?2004h
+
+##### page #####
+PAGE=home DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py >/tmp/catalog-probe.log 2>&1 & sleep 6; pgrep -af catalog-probe.py | head -1; echo TAG-page-END
+[?2004l[1] 25832
+25832 python3 /tmp/catalog-probe.py
+TAG-page-END
+[?2004h
+
+##### notes #####
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.CloseNotification $i >/dev/null 2>&1; done; echo notes-closed; echo TAG-notes-END
+[?2004lnotes-closed
+TAG-notes-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1249-home.png
+
+##### page-close #####
+pkill -f catalog-probe.py || true; sleep 1; pkill -f ibus-daemon || true; tail -3 /tmp/catalog-probe.log; echo TAG-page-close-END
+[?2004l[1]+  Terminated              PAGE=home DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py > /tmp/catalog-probe.log 2>&1
+pointer parked
+pointer parked
+pointer parked
+TAG-page-close-END
+[?2004h
+
+##### page #####
+PAGE=cat:utilities DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py >/tmp/catalog-probe.log 2>&1 & sleep 6; pgrep -af catalog-probe.py | head -1; echo TAG-page-END
+[?2004l[1] 25902
+25902 python3 /tmp/catalog-probe.py
+TAG-page-END
+[?2004h
+
+##### notes #####
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.CloseNotification $i >/dev/null 2>&1; done; echo notes-closed; echo TAG-notes-END
+[?2004lnotes-closed
+TAG-notes-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1249-utilities.png
+
+##### page-close #####
+pkill -f catalog-probe.py || true; sleep 1; pkill -f ibus-daemon || true; tail -3 /tmp/catalog-probe.log; echo TAG-page-close-END
+[?2004l[1]+  Terminated              PAGE=cat:utilities DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py > /tmp/catalog-probe.log 2>&1
+pointer parked
+pointer parked
+pointer parked
+TAG-page-close-END
+[?2004h
+
+##### page #####
+PAGE=cat:games DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py >/tmp/catalog-probe.log 2>&1 & sleep 6; pgrep -af catalog-probe.py | head -1; echo TAG-page-END
+[?2004l[1] 25973
+25973 python3 /tmp/catalog-probe.py
+TAG-page-END
+[?2004h
+
+##### notes #####
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.CloseNotification $i >/dev/null 2>&1; done; echo notes-closed; echo TAG-notes-END
+[?2004lnotes-closed
+TAG-notes-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1249-games.png
+
+##### page-close #####
+pkill -f catalog-probe.py || true; sleep 1; pkill -f ibus-daemon || true; tail -3 /tmp/catalog-probe.log; echo TAG-page-close-END
+[?2004l[1]+  Terminated              PAGE=cat:games DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py > /tmp/catalog-probe.log 2>&1
+pointer parked
+pointer parked
+pointer parked
+TAG-page-close-END
+[?2004h
+
+##### page #####
+PAGE=search DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py >/tmp/catalog-probe.log 2>&1 & sleep 6; pgrep -af catalog-probe.py | head -1; echo TAG-page-END
+[?2004l[1] 26042
+26042 python3 /tmp/catalog-probe.py
+TAG-page-END
+[?2004h
+
+##### notes #####
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.CloseNotification $i >/dev/null 2>&1; done; echo notes-closed; echo TAG-notes-END
+[?2004lnotes-closed
+TAG-notes-END
+[?2004h
+screenshot /home/i/olddeb-test/shots/amd64-store-1249-search.png
+
+##### page-close #####
+pkill -f catalog-probe.py || true; sleep 1; pkill -f ibus-daemon || true; tail -3 /tmp/catalog-probe.log; echo TAG-page-close-END
+[?2004l[1]+  Terminated              PAGE=search DISPLAY=:0 XMODIFIERS=@im=none PYTHONPATH=/usr/lib/olddeb python3 /tmp/catalog-probe.py > /tmp/catalog-probe.log 2>&1
+pointer parked
+pointer parked
+pointer parked
+TAG-page-close-END
+[?2004h
+
+12.4.9 catalogue test finished on amd64

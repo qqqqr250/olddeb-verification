@@ -43,6 +43,8 @@ artifacts.
 | Display (12.4.7) | amd64 live ISO, local 12.4.7 repo | the Display page applied 1024x768 and wrote `~/.config/olddeb/display.conf`; reopening showed that mode and rotation selected; a left rotation survived an X restart through `xinitrc`; Reset to Automatic removed the file and restored 1280x800 |
 | Store (12.4.8) | amd64 + i386 live ISOs, local 12.4.8 repo, dummy 1.0/1.1 package | plain `apt upgrade` installs the store, icon and launcher entry; the curated home, category, search, details and protected-package pages render; Refresh Package Lists, installing `cowsay`, upgrading the dummy package 1.0 → 1.1 and removing `cowsay` all run through the store's helper via `pkexec` and the session's lxpolkit agent; the updates page shows the badge and the 1.0 → 1.1 row, and the helper refuses `olddeb-base` removal and invalid names |
 | Published repo (12.4.8) | fresh amd64 v12.4 live ISO, public GitHub Pages repository | `apt update` offered `olddeb-desktop` 12.4.1 → 12.4.8, and the documented `apt upgrade` planned all four OldDeb packages plus the 12.4.6/12.4.7 dependencies (129 new packages); `apt-get upgrade` correctly keeps `olddeb-base` and `olddeb-desktop` back, which is why the upgrade instructions use `apt` |
+| Store catalogue (12.4.9) | amd64 + i386 live ISOs, 12.4.9 packages | plain `apt upgrade` installs `olddeb-desktop` 12.4.9; all 218 catalogue packages exist for the guest architecture, all 46 catalogue and category icon names resolve in the desktop theme, and the expanded home, Utilities, Games and search pages render |
+| Published repo (12.4.9) | fresh amd64 v12.4 live ISO, public GitHub Pages repository | `apt update` offered `olddeb-desktop` 12.4.1 → 12.4.9, and the documented `apt upgrade` installed 12.4.9 with the 12.4.6/12.4.7 dependencies; all 218 catalogue packages are available |
 
 ## Logs
 
@@ -132,6 +134,20 @@ artifacts.
 - [`store-1248-i386-details.png`](verification/store-1248-i386-details.png) — i386 details page
 - [`SHA256SUMS-v12.4.8`](verification/SHA256SUMS-v12.4.8) — checksums of the six 12.4.8 packages
 - [`public-repo-1248.log`](verification/public-repo-1248.log) — a fresh v12.4 live ISO upgrading from the published GitHub Pages repository with `apt upgrade`
+- [`store-1249-amd64.log`](verification/store-1249-amd64.log) — amd64: upgrade to 12.4.9, 218/218 packages, icon names, expanded home/Utilities/Games/search pages
+- [`store-1249-amd64-ui.log`](verification/store-1249-amd64-ui.log) — a clean screenshot pass on the upgraded amd64 system
+- [`store-1249-amd64.png`](verification/store-1249-amd64.png) — the 12.4.9 home page with 218 applications across nine categories
+- [`store-1249-amd64-utilities.png`](verification/store-1249-amd64-utilities.png) — the expanded Utilities category
+- [`store-1249-amd64-games.png`](verification/store-1249-amd64-games.png) — the expanded Games category
+- [`store-1249-amd64-search.png`](verification/store-1249-amd64-search.png) — full-archive search for `video editor`
+- [`store-1249-i386.log`](verification/store-1249-i386.log) — the same upgrade, catalogue, icon and page checks on i386
+- [`store-1249-i386-ui.log`](verification/store-1249-i386-ui.log) — a clean screenshot pass on the upgraded i386 system
+- [`store-1249-i386.png`](verification/store-1249-i386.png) — i386 home page
+- [`store-1249-i386-utilities.png`](verification/store-1249-i386-utilities.png) — i386 Utilities category
+- [`store-1249-i386-games.png`](verification/store-1249-i386-games.png) — i386 Games category
+- [`store-1249-i386-search.png`](verification/store-1249-i386-search.png) — i386 search results
+- [`SHA256SUMS-v12.4.9`](verification/SHA256SUMS-v12.4.9) — checksums of the six 12.4.9 packages
+- [`public-repo-1249.log`](verification/public-repo-1249.log) — a fresh v12.4 amd64 live ISO upgrading from the published GitHub Pages repository
 - [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
