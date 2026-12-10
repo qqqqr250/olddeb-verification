@@ -1,0 +1,23 @@
+OldDeb 12.5.0 artifact checks (2026-12-10 21:28 UTC)
+
+== rootfs amd64
+  absent  ./usr/share/applications/olddeb-install.desktop
+  absent  ./etc/polkit-1/rules.d/50-olddeb-live-installer.rules
+  absent  ./etc/sudoers.d/olddeb-live
+  present ./usr/lib/olddeb/olddeb_installer/app.py
+== rootfs i386
+  absent  ./usr/share/applications/olddeb-install.desktop
+  absent  ./etc/polkit-1/rules.d/50-olddeb-live-installer.rules
+  absent  ./etc/sudoers.d/olddeb-live
+  present ./usr/lib/olddeb/olddeb_installer/app.py
+
+== installed target (GUI wizard, amd64 ISO -> /dev/vda)
+hostname: olddeb-pc
+locale:   LANG=en_US.UTF-8 
+keyboard: XKBLAYOUT="us"
+/usr/share/applications/olddeb-install.desktop          absent
+/etc/polkit-1/rules.d/50-olddeb-live-installer.rules    absent
+/etc/sudoers.d/olddeb-live                              absent
+installer module: present
+ssh enabled: yes
+installed marker: yes

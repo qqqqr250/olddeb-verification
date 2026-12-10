@@ -45,6 +45,9 @@ artifacts.
 | Published repo (12.4.8) | fresh amd64 v12.4 live ISO, public GitHub Pages repository | `apt update` offered `olddeb-desktop` 12.4.1 → 12.4.8, and the documented `apt upgrade` planned all four OldDeb packages plus the 12.4.6/12.4.7 dependencies (129 new packages); `apt-get upgrade` correctly keeps `olddeb-base` and `olddeb-desktop` back, which is why the upgrade instructions use `apt` |
 | Store catalogue (12.4.9) | amd64 + i386 live ISOs, 12.4.9 packages | plain `apt upgrade` installs `olddeb-desktop` 12.4.9; all 218 catalogue packages exist for the guest architecture, all 46 catalogue and category icon names resolve in the desktop theme, and the expanded home, Utilities, Games and search pages render |
 | Published repo (12.4.9) | fresh amd64 v12.4 live ISO, public GitHub Pages repository | `apt update` offered `olddeb-desktop` 12.4.1 → 12.4.9, and the documented `apt upgrade` installed 12.4.9 with the 12.4.6/12.4.7 dependencies; all 218 catalogue packages are available |
+| Graphical installer (12.5.0) | amd64 live ISO, 12.5.0 packages | the desktop wizard selected the virtio disk, set hostname, password, locale, keyboard, autologin, SSH and no encryption, showed the summary, then installed through the same engine with stage progress; the installed disk had `olddeb-pc`, `en_US.UTF-8`, `us`, Openbox autologin, SSH enabled, GRUB `OldDeb`/3 s, the installer module and no live entry, PolicyKit rule or `NOPASSWD` sudoers entry |
+| Upgrade to 12.5.0 | installed 12.4.1 disk, public GitHub Pages repository | `sudo apt update && sudo apt upgrade` installed the four OldDeb 12.5.0 packages and their dependencies; the installer module appeared, the live-only files stayed absent, and the desktop still started |
+| Artifact audit (12.5.0) | raw images amd64 + i386, rootfs tarballs amd64 + i386, installed target | both raw images and both rootfs tarballs contain the installer module but not the live desktop entry, PolicyKit rule or `NOPASSWD` sudoers entry |
 
 ## Logs
 
@@ -148,6 +151,11 @@ artifacts.
 - [`store-1249-i386-search.png`](verification/store-1249-i386-search.png) — i386 search results
 - [`SHA256SUMS-v12.4.9`](verification/SHA256SUMS-v12.4.9) — checksums of the six 12.4.9 packages
 - [`public-repo-1249.log`](verification/public-repo-1249.log) — a fresh v12.4 amd64 live ISO upgrading from the published GitHub Pages repository
+- [`installer-125-amd64-summary.png`](verification/installer-125-amd64-summary.png) — the 12.5.0 wizard summary before writing the disk
+- [`installer-125-amd64-progress.png`](verification/installer-125-amd64-progress.png) — the wizard progress page while copying the system
+- [`installer-125-artifacts.log`](verification/installer-125-artifacts.log) — rootfs, raw-image and installed-target checks for the live-only files and the installer module
+- [`upgrade-12.4.1-to-12.5.0.log`](verification/upgrade-12.4.1-to-12.5.0.log) — an installed 12.4.1 system upgrading from the public repository with `apt upgrade`
+- [`SHA256SUMS-v12.5.0`](verification/SHA256SUMS-v12.5.0) — checksums of the five 12.5.0 packages
 - [`SHA256SUMS-v12.4.6`](verification/SHA256SUMS-v12.4.6) — checksums of the six 12.4.6 packages
 - [`SHA256SUMS-v12.4.4`](verification/SHA256SUMS-v12.4.4) — checksums of the six 12.4.4 packages
 - [`SHA256SUMS-v12.4`](verification/SHA256SUMS-v12.4) — checksums of the seven release assets
